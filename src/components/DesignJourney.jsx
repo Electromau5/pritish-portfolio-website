@@ -97,6 +97,17 @@ const DesignJourney = () => {
 
     const fallbackProjects = [
         {
+            id: 0,
+            title: "Notion's Property Contract",
+            subtitle: "Design Systems · Speculative",
+            year: "2026",
+            description: "Governing property sprawl in Notion's database architecture — a governance layer of tokens, interaction contracts, and an AI conformance check that makes every future property type inherit consistency by default.",
+            tags: ["Design Systems", "Governance", "AI Conformance"],
+            image: null,
+            hasCaseStudy: true,
+            caseStudyPath: '/work/notion-property-contract',
+        },
+        {
             id: 1,
             title: "Transforming Healthcare with Smart Automation",
             subtitle: "Healthcare · AI Chatbot",

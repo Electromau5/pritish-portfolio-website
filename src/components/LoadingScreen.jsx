@@ -5,8 +5,9 @@ const LoadingScreen = ({ onComplete }) => {
 
   useEffect(() => {
     const loopDuration = 4530;
-    const fadeTimer = setTimeout(() => setFading(true), loopDuration * 3);
-    const doneTimer = setTimeout(() => onComplete(), loopDuration * 3 + 500);
+    const loops = 2;
+    const fadeTimer = setTimeout(() => setFading(true), loopDuration * loops);
+    const doneTimer = setTimeout(() => onComplete(), loopDuration * loops + 500);
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(doneTimer);

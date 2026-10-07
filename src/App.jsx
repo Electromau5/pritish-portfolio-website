@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { AuthProvider } from './contexts/AuthContext';
 import Navigation from './components/Navigation';
-import LoadingScreen from './components/LoadingScreen';
 import HeroSection from './components/HeroSection';
 import DesignJourney from './components/DesignJourney';
 import AboutSection from './components/AboutSection';
@@ -12,14 +11,13 @@ import ProjectDetailPage from './components/ProjectDetailPage';
 import CaseStudyDisplay from './components/CaseStudyDisplay';
 import CaseStudyPage from './components/CaseStudyPage';
 import HandsAICaseStudyPage from './components/HandsAICaseStudyPage';
+import NotionPropertyContractPage from './components/NotionPropertyContractPage';
 import CMSApp from './cms/CMSApp';
 import AccessibilityFAB from './components/AccessibilityFAB';
 import { Routes, Route } from 'react-router-dom';
 import { migrateToArtifactsSystem } from './services/db';
 
 const UXPortfolio = () => {
-  const [loading, setLoading] = useState(true);
-  const handleLoadingComplete = useCallback(() => setLoading(false), []);
   const [scrollY, setScrollY] = useState(0);
 
   // Run database migration on app load
@@ -56,7 +54,6 @@ const UXPortfolio = () => {
 
   return (
     <>
-      {loading && <LoadingScreen onComplete={handleLoadingComplete} />}
       <ThemeProvider>
         <AuthProvider>
         <Routes>
@@ -79,6 +76,7 @@ const UXPortfolio = () => {
           <Route path="/project/:projectId" element={<ProjectDetailPage />} />
           <Route path="/work/ai-school-decisions" element={<CaseStudyPage />} />
           <Route path="/work/hands-ai" element={<HandsAICaseStudyPage />} />
+          <Route path="/work/notion-property-contract" element={<NotionPropertyContractPage />} />
           <Route path="/case-study/:slug" element={<CaseStudyDisplay />} />
           <Route path="/cms/*" element={<CMSApp />} />
         </Routes>

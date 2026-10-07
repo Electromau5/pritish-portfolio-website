@@ -32,7 +32,7 @@ const HeroSection = ({ onExploreClick }) => {
                         maxWidth: 900,
                     }}
                 >
-                    Designing enterprise AI that feels human.
+                    Founding Product Designer and Design Systems Architect
                 </h1>
 
                 <p
@@ -42,10 +42,10 @@ const HeroSection = ({ onExploreClick }) => {
                         fontWeight: 400,
                         color: 'var(--text-secondary)',
                         lineHeight: 1.5,
-                        maxWidth: 520,
+                        maxWidth: 680,
                     }}
                 >
-                    I architect design systems, drive cross-functional alignment, and lead end-to-end product strategy for complex enterprise applications.
+                    Senior design systems architect working end-to-end with AI. I design in Figma, build the system from zero, implement with Claude Code and Cursor, and ship deployed software — taking enterprise-grade AI products from concept to production. No handoffs, no mockup theater: working software is the deliverable.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4">
