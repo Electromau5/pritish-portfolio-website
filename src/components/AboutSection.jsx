@@ -37,7 +37,7 @@ const AboutSection = () => {
     return (
         <section
             id="section-1"
-            style={{ backgroundColor: 'var(--bg-subtle)', borderTop: '1px solid var(--border-subtle)', paddingTop: 96, paddingBottom: 96 }}
+            style={{ backgroundColor: 'var(--bg-page)', borderTop: '1px solid var(--border-subtle)', paddingTop: 96, paddingBottom: 96 }}
         >
             <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
                 <div className="grid md:grid-cols-[1.4fr_1fr] gap-16 items-start">
@@ -46,7 +46,7 @@ const AboutSection = () => {
                     <div>
                         <p
                             className="uppercase mb-5"
-                            style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-tertiary)', letterSpacing: '1.04px', lineHeight: 1.2 }}
+                            style={{ fontSize: 13, fontWeight: 600, color: 'var(--accent)', letterSpacing: '1.04px', lineHeight: 1.2 }}
                         >
                             About
                         </p>
@@ -83,18 +83,18 @@ const AboutSection = () => {
                                 color: 'var(--text-primary)',
                                 fontSize: 14,
                                 fontWeight: 500,
-                                borderRadius: 999,
-                                border: '1px solid var(--text-primary)',
+                                borderRadius: 8,
+                                border: '1px solid var(--border-subtle)',
                                 cursor: 'pointer',
                                 lineHeight: 1.4,
-                                transition: 'background-color 0.15s, color 0.15s',
+                                transition: 'border-color 0.15s, color 0.15s',
                             }}
                             onMouseEnter={e => {
-                                e.currentTarget.style.backgroundColor = 'var(--text-primary)';
-                                e.currentTarget.style.color = 'var(--text-inverse)';
+                                e.currentTarget.style.borderColor = 'var(--accent)';
+                                e.currentTarget.style.color = 'var(--accent)';
                             }}
                             onMouseLeave={e => {
-                                e.currentTarget.style.backgroundColor = 'transparent';
+                                e.currentTarget.style.borderColor = 'var(--border-subtle)';
                                 e.currentTarget.style.color = 'var(--text-primary)';
                             }}
                         >
@@ -106,7 +106,7 @@ const AboutSection = () => {
                     <div>
                         <p
                             className="uppercase mb-6"
-                            style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-tertiary)', letterSpacing: '1.04px', lineHeight: 1.2 }}
+                            style={{ fontSize: 13, fontWeight: 600, color: 'var(--accent)', letterSpacing: '1.04px', lineHeight: 1.2 }}
                         >
                             Career
                         </p>
@@ -121,7 +121,7 @@ const AboutSection = () => {
                                     }}
                                 >
                                     <div style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '4px 8px', marginBottom: 6 }}>
-                                        <span style={{ fontSize: 13, color: 'var(--text-tertiary)', fontWeight: 400 }}>{entry.year}</span>
+                                        <span style={{ fontSize: 13, color: 'var(--accent)', fontWeight: 600 }}>{entry.year}</span>
                                         <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-primary)' }}>{entry.company}</span>
                                         <span style={{ fontSize: 14, color: 'var(--text-secondary)', fontWeight: 400 }}>· {entry.designation}</span>
                                     </div>

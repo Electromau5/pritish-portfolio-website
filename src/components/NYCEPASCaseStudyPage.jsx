@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import {
   CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
-  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
+  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote, CaseMetaHeader, BackToCaseStudies,
 } from './caseStudySections';
 import prototype from '../data/prototypes/nycepas.json';
 import pulse from '../data/pulse/nycepas.json';
@@ -100,6 +100,8 @@ const NYCEPASCaseStudyPage = () => {
         ]}
         visual={<CaseFileDiagram c={c} />}
       />
+
+      <CaseMetaHeader c={c} tags={['GovTech', 'AI Workflow']} />
 
       <OverviewSection
         c={c}
@@ -275,6 +277,8 @@ const NYCEPASCaseStudyPage = () => {
         subtitle="HANDS AI — an intelligent assistant for complex caseloads."
         path="/work/hands-ai"
       />
+
+      <BackToCaseStudies c={c} />
 
       <CaseStudyFooter c={c} />
 

@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import { getDesignSystem, designSystems } from '../data/designSystems';
 import {
   GUTTER, Section, CaseStudyNav, CaseStudyHero, ProblemSection, PrinciplesSection, SolutionSection,
-  NextProjectSection, CaseStudyFooter,
+  NextProjectSection, CaseStudyFooter, CaseMetaHeader, BackToCaseStudies,
 } from './caseStudySections';
 
 const DraftBanner = ({ c, note }) => (
@@ -49,6 +49,9 @@ const DesignSystemCaseStudyPage = () => {
           ]}
         />
       </div>
+
+      {/* Role is still "To confirm" for these drafts, so only the system's existing tags are shown */}
+      <CaseMetaHeader c={c} tags={ds.tags} />
 
       <ProblemSection
         c={c}
@@ -131,6 +134,8 @@ const DesignSystemCaseStudyPage = () => {
         subtitle={next.summary.split(' — ')[0] + '.'}
         path={`/design-systems/${next.slug}`}
       />
+
+      <BackToCaseStudies c={c} />
 
       <CaseStudyFooter c={c} />
     </div>

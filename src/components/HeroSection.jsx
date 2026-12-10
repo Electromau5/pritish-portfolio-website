@@ -11,9 +11,9 @@ const HeroSection = ({ onExploreClick }) => {
                 <p
                     className="mb-8 uppercase"
                     style={{
-                        fontSize: 13,
-                        fontWeight: 500,
-                        color: 'var(--text-tertiary)',
+                        fontSize: 15,
+                        fontWeight: 600,
+                        color: 'var(--accent)',
                         letterSpacing: '1.04px',
                         lineHeight: 1.2,
                     }}
@@ -53,18 +53,18 @@ const HeroSection = ({ onExploreClick }) => {
                         onClick={onExploreClick}
                         style={{
                             padding: '12px 24px',
-                            backgroundColor: 'var(--text-primary)',
-                            color: 'var(--text-inverse)',
+                            backgroundColor: 'var(--accent)',
+                            color: 'var(--accent-contrast)',
                             fontSize: 14,
-                            fontWeight: 500,
-                            borderRadius: 999,
-                            border: 'none',
+                            fontWeight: 600,
+                            borderRadius: 8,
+                            border: '1px solid transparent',
                             cursor: 'pointer',
                             lineHeight: 1.4,
                             transition: 'background-color 0.15s',
                         }}
-                        onMouseEnter={e => e.currentTarget.style.backgroundColor = '#333'}
-                        onMouseLeave={e => e.currentTarget.style.backgroundColor = 'var(--text-primary)'}
+                        onMouseEnter={e => e.currentTarget.style.backgroundColor = 'var(--accent-hover)'}
+                        onMouseLeave={e => e.currentTarget.style.backgroundColor = 'var(--accent)'}
                     >
                         View work
                     </button>
@@ -76,20 +76,20 @@ const HeroSection = ({ onExploreClick }) => {
                             color: 'var(--text-primary)',
                             fontSize: 14,
                             fontWeight: 500,
-                            borderRadius: 999,
-                            border: '1px solid var(--text-primary)',
+                            borderRadius: 8,
+                            border: '1px solid var(--border-subtle)',
                             cursor: 'pointer',
                             lineHeight: 1.4,
                             textDecoration: 'none',
-                            transition: 'background-color 0.15s, color 0.15s',
+                            transition: 'border-color 0.15s, color 0.15s',
                             display: 'inline-block',
                         }}
                         onMouseEnter={e => {
-                            e.currentTarget.style.backgroundColor = 'var(--text-primary)';
-                            e.currentTarget.style.color = 'var(--text-inverse)';
+                            e.currentTarget.style.borderColor = 'var(--accent)';
+                            e.currentTarget.style.color = 'var(--accent)';
                         }}
                         onMouseLeave={e => {
-                            e.currentTarget.style.backgroundColor = 'transparent';
+                            e.currentTarget.style.borderColor = 'var(--border-subtle)';
                             e.currentTarget.style.color = 'var(--text-primary)';
                         }}
                     >

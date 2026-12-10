@@ -287,7 +287,7 @@ export const CaseStudyNav = ({ c, navigate }) => (
           target={href.startsWith('/resume') ? '_blank' : undefined}
           rel={href.startsWith('/resume') ? 'noopener noreferrer' : undefined}
           style={{ fontSize: 14, fontWeight: 500, color: c.muted, textDecoration: 'none' }}
-          onMouseEnter={e => (e.currentTarget.style.color = c.primary)}
+          onMouseEnter={e => (e.currentTarget.style.color = c.accent)}
           onMouseLeave={e => (e.currentTarget.style.color = c.muted)}
         >
           {label}
@@ -326,6 +326,60 @@ export const CaseStudyHero = ({ c, eyebrow, eyebrowRight, title, lede, meta, vis
       </div>
     )}
   </section>
+);
+
+// Tag pills + Role / Timeline / Team row, rendered right after the hero.
+// Pass only what the case study actually states — every item is optional and omitted when absent.
+// tags: [string], role / timeline / team: string
+export const CaseMetaHeader = ({ c, tags, role, timeline, team }) => {
+  const meta = [['Role', role], ['Timeline', timeline], ['Team', team]].filter(([, value]) => value);
+  const hasTags = tags && tags.length > 0;
+  if (!hasTags && meta.length === 0) return null;
+  return (
+    <section className={`${GUTTER} pb-12 md:pb-16`} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+      {hasTags && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          {tags.map((tag, i) => (
+            <span
+              key={tag}
+              style={{
+                padding: '6px 14px', borderRadius: 999, fontSize: 13, fontWeight: 500, lineHeight: 1.4,
+                backgroundColor: i === 0 ? c.accentSubtle : c.bgSubtle,
+                border: `1px solid ${i === 0 ? c.accentSubtle : c.border}`,
+                color: i === 0 ? c.accent : c.secondary,
+              }}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+      {meta.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-16" style={{ borderTop: `1px solid ${c.border}`, paddingTop: 24 }}>
+          {meta.map(([label, value]) => (
+            <div key={label} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <span style={{ fontSize: 12, fontWeight: 600, color: c.muted, letterSpacing: '0.24px', textTransform: 'uppercase' }}>{label}</span>
+              <span style={{ fontSize: 15, fontWeight: 500, color: c.primary, lineHeight: 1.4 }}>{value}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+};
+
+// "Back to case studies" link for the bottom of a case study page (Featured Work is #section-3 on the homepage).
+export const BackToCaseStudies = ({ c, href = '/#section-3' }) => (
+  <div className={`${GUTTER} py-8`} style={{ borderTop: `1px solid ${c.border}` }}>
+    <a
+      href={href}
+      style={{ fontSize: 15, fontWeight: 600, color: c.accent, textDecoration: 'none' }}
+      onMouseEnter={e => (e.currentTarget.style.textDecoration = 'underline')}
+      onMouseLeave={e => (e.currentTarget.style.textDecoration = 'none')}
+    >
+      ← Back to case studies
+    </a>
+  </div>
 );
 
 // paragraphs: [string], stats: [{ stat, label, desc }]

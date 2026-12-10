@@ -92,8 +92,8 @@ const AccessibilityFAB = () => {
                     aria-label="Accessibility options"
                     style={{
                         width: 300,
-                        backgroundColor: '#fbfbf9',
-                        border: '1px solid #e7e6e2',
+                        backgroundColor: '#ffffff',
+                        border: '1px solid #dfe4ea',
                         borderRadius: 16,
                         boxShadow: '0 8px 40px rgba(0,0,0,0.12)',
                         overflow: 'hidden',
@@ -101,15 +101,15 @@ const AccessibilityFAB = () => {
                     }}
                 >
                     {/* Header */}
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', borderBottom: '1px solid #e7e6e2' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', borderBottom: '1px solid #dfe4ea' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                            <Accessibility size={16} color="#1a1a1a" />
-                            <span style={{ fontSize: 14, fontWeight: 600, color: '#1a1a1a' }}>Accessibility</span>
+                            <Accessibility size={16} color="#16181d" />
+                            <span style={{ fontSize: 14, fontWeight: 600, color: '#16181d' }}>Accessibility</span>
                         </div>
                         <button
                             onClick={() => setOpen(false)}
                             aria-label="Close accessibility panel"
-                            style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4, color: '#9a9a96', display: 'flex', alignItems: 'center' }}
+                            style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4, color: '#737b87', display: 'flex', alignItems: 'center' }}
                         >
                             <X size={16} />
                         </button>
@@ -118,8 +118,8 @@ const AccessibilityFAB = () => {
                     {/* Text Size */}
                     <div style={{ padding: '20px 20px 16px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 12 }}>
-                            <Type size={13} color="#9a9a96" />
-                            <span style={{ fontSize: 11, fontWeight: 600, color: '#9a9a96', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Text Size</span>
+                            <Type size={13} color="#737b87" />
+                            <span style={{ fontSize: 11, fontWeight: 600, color: '#737b87', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Text Size</span>
                         </div>
                         <div style={{ display: 'flex', gap: 8 }}>
                             {ZOOM_LEVELS.map((level, i) => {
@@ -134,9 +134,9 @@ const AccessibilityFAB = () => {
                                             flex: 1,
                                             padding: '10px 4px',
                                             borderRadius: 10,
-                                            border: active ? '1.5px solid #1a1a1a' : '1px solid #e7e6e2',
-                                            backgroundColor: active ? '#1a1a1a' : 'transparent',
-                                            color: active ? '#fafaf8' : '#6e6e6b',
+                                            border: active ? '1.5px solid #16181d' : '1px solid #dfe4ea',
+                                            backgroundColor: active ? '#16181d' : 'transparent',
+                                            color: active ? '#ffffff' : '#5b6370',
                                             fontSize: ZOOM_FONT_SIZES[i],
                                             fontWeight: 600,
                                             cursor: 'pointer',
@@ -152,19 +152,19 @@ const AccessibilityFAB = () => {
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6 }}>
                             {ZOOM_LEVELS.map(level => (
-                                <span key={level.id} style={{ flex: 1, textAlign: 'center', fontSize: 10, color: '#9a9a96' }}>{level.title}</span>
+                                <span key={level.id} style={{ flex: 1, textAlign: 'center', fontSize: 10, color: '#737b87' }}>{level.title}</span>
                             ))}
                         </div>
                     </div>
 
                     {/* Divider */}
-                    <div style={{ height: 1, backgroundColor: '#e7e6e2', margin: '0 20px' }} />
+                    <div style={{ height: 1, backgroundColor: '#dfe4ea', margin: '0 20px' }} />
 
                     {/* Colour Vision */}
                     <div style={{ padding: '16px 20px 20px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 12 }}>
-                            <Eye size={13} color="#9a9a96" />
-                            <span style={{ fontSize: 11, fontWeight: 600, color: '#9a9a96', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Colour Vision</span>
+                            <Eye size={13} color="#737b87" />
+                            <span style={{ fontSize: 11, fontWeight: 600, color: '#737b87', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Colour Vision</span>
                         </div>
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                             {COLOR_MODES.map(mode => {
@@ -181,8 +181,8 @@ const AccessibilityFAB = () => {
                                             gap: 10,
                                             padding: '10px 12px',
                                             borderRadius: 10,
-                                            border: active ? '1.5px solid #1a1a1a' : '1px solid #e7e6e2',
-                                            backgroundColor: active ? '#f4f3f0' : 'transparent',
+                                            border: active ? '1.5px solid #16181d' : '1px solid #dfe4ea',
+                                            backgroundColor: active ? '#f4f6f8' : 'transparent',
                                             cursor: 'pointer',
                                             textAlign: 'left',
                                             transition: 'all 0.15s',
@@ -190,8 +190,8 @@ const AccessibilityFAB = () => {
                                     >
                                         <span aria-hidden="true" style={{ width: 20, height: 20, borderRadius: '50%', background: mode.swatch, flexShrink: 0, border: '1px solid rgba(0,0,0,0.08)' }} />
                                         <div>
-                                            <div style={{ fontSize: 12, fontWeight: 600, color: '#1a1a1a', lineHeight: 1.2 }}>{mode.label}</div>
-                                            <div style={{ fontSize: 10, color: '#9a9a96', lineHeight: 1.3 }}>{mode.description}</div>
+                                            <div style={{ fontSize: 12, fontWeight: 600, color: '#16181d', lineHeight: 1.2 }}>{mode.label}</div>
+                                            <div style={{ fontSize: 10, color: '#737b87', lineHeight: 1.3 }}>{mode.description}</div>
                                         </div>
                                     </button>
                                 );
@@ -200,13 +200,13 @@ const AccessibilityFAB = () => {
                     </div>
 
                     {/* Divider */}
-                    <div style={{ height: 1, backgroundColor: '#e7e6e2', margin: '0 20px' }} />
+                    <div style={{ height: 1, backgroundColor: '#dfe4ea', margin: '0 20px' }} />
 
                     {/* Appearance */}
                     <div style={{ padding: '16px 20px 20px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 12 }}>
-                            {isDark ? <Moon size={13} color="#9a9a96" /> : <Sun size={13} color="#9a9a96" />}
-                            <span style={{ fontSize: 11, fontWeight: 600, color: '#9a9a96', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Appearance</span>
+                            {isDark ? <Moon size={13} color="#737b87" /> : <Sun size={13} color="#737b87" />}
+                            <span style={{ fontSize: 11, fontWeight: 600, color: '#737b87', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Appearance</span>
                         </div>
                         <div style={{ display: 'flex', gap: 8 }}>
                             {[
@@ -228,9 +228,9 @@ const AccessibilityFAB = () => {
                                             gap: 6,
                                             padding: '10px 12px',
                                             borderRadius: 10,
-                                            border: active ? '1.5px solid #1a1a1a' : '1px solid #e7e6e2',
-                                            backgroundColor: active ? '#1a1a1a' : 'transparent',
-                                            color: active ? '#fafaf8' : '#6e6e6b',
+                                            border: active ? '1.5px solid #16181d' : '1px solid #dfe4ea',
+                                            backgroundColor: active ? '#16181d' : 'transparent',
+                                            color: active ? '#ffffff' : '#5b6370',
                                             fontSize: 13,
                                             fontWeight: 600,
                                             cursor: 'pointer',
@@ -250,7 +250,7 @@ const AccessibilityFAB = () => {
                     <div style={{ padding: '0 20px 16px', display: 'flex', justifyContent: 'center' }}>
                         <button
                             onClick={handleReset}
-                            style={{ fontSize: 12, color: '#9a9a96', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: 2, padding: 4 }}
+                            style={{ fontSize: 12, color: '#737b87', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: 2, padding: 4 }}
                         >
                             Reset to defaults
                         </button>
@@ -267,8 +267,8 @@ const AccessibilityFAB = () => {
                     width: 52,
                     height: 52,
                     borderRadius: '50%',
-                    backgroundColor: open ? '#6e6e6b' : '#1a1a1a',
-                    color: '#fafaf8',
+                    backgroundColor: open ? '#5b6370' : '#16181d',
+                    color: '#ffffff',
                     border: 'none',
                     cursor: 'pointer',
                     display: 'flex',

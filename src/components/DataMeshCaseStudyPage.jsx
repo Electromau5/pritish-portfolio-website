@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import {
   CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
-  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
+  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote, CaseMetaHeader, BackToCaseStudies,
 } from './caseStudySections';
 import prototype from '../data/prototypes/data-mesh.json';
 import pulse from '../data/pulse/data-mesh.json';
@@ -96,6 +96,8 @@ const DataMeshCaseStudyPage = () => {
         ]}
         visual={<TopologyDiagram c={c} />}
       />
+
+      <CaseMetaHeader c={c} tags={['Media Infrastructure', 'Observability']} />
 
       <OverviewSection
         c={c}
@@ -256,6 +258,8 @@ const DataMeshCaseStudyPage = () => {
         subtitle="NYCEPAS — AI-assisted pension administration for NYCERS."
         path="/work/nycepas"
       />
+
+      <BackToCaseStudies c={c} />
 
       <CaseStudyFooter c={c} />
     </div>

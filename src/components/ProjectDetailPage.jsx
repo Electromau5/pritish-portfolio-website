@@ -3,27 +3,27 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useTheme } from '../contexts/ThemeContext';
 
 const cLight = {
-  primary:      '#1d2029',
-  secondary:    '#494c56',
-  muted:        '#64748b',
-  accent:       '#059669',
-  accentSubtle: '#e6fbf4',
-  border:       '#e2e8f0',
-  borderDark:   '#cbd5e1',
+  primary:      '#16181d',
+  secondary:    '#454b57',
+  muted:        '#5b6370',
+  accent:       '#e8490f',
+  accentSubtle: '#fdeee8',
+  border:       '#dfe4ea',
+  borderDark:   '#c5ccd6',
   bg:           '#ffffff',
-  bgSubtle:     '#f8fafc',
+  bgSubtle:     '#f4f6f8',
 };
 
 const cDark = {
-  primary:      '#f4f4f4',
-  secondary:    '#848484',
-  muted:        '#848484',
-  accent:       '#34d399',
-  accentSubtle: '#1a1919',
-  border:       '#2c2b2b',
-  borderDark:   '#2c2b2b',
-  bg:           '#0f0e0e',
-  bgSubtle:     '#1a1919',
+  primary:      '#f2f3f5',
+  secondary:    '#9a9fa8',
+  muted:        '#9a9fa8',
+  accent:       '#ff6b3d',
+  accentSubtle: '#2a1a14',
+  border:       '#2a2d33',
+  borderDark:   '#3a3e46',
+  bg:           '#0f1012',
+  bgSubtle:     '#17191c',
 };
 
 const PROJECTS = {
@@ -270,7 +270,7 @@ const ProjectDetailPage = () => {
               target={href.startsWith('/resume') ? '_blank' : undefined}
               rel={href.startsWith('/resume') ? 'noopener noreferrer' : undefined}
               style={{ fontSize: 14, fontWeight: 500, color: c.muted, textDecoration: 'none' }}
-              onMouseEnter={e => (e.currentTarget.style.color = c.primary)}
+              onMouseEnter={e => (e.currentTarget.style.color = c.accent)}
               onMouseLeave={e => (e.currentTarget.style.color = c.muted)}
             >
               {label}

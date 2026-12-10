@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import {
   CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
-  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
+  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote, CaseMetaHeader, BackToCaseStudies,
 } from './caseStudySections';
 import prototype from '../data/prototypes/ai-school-decisions.json';
 import pulse from '../data/pulse/ai-school-decisions.json';
@@ -70,6 +70,8 @@ const CaseStudyPage = () => {
         ]}
         visual={<ConceptScreen c={c} />}
       />
+
+      <CaseMetaHeader c={c} tags={['Data & AI Products']} />
 
       <OverviewSection
         c={c}
@@ -205,6 +207,8 @@ const CaseStudyPage = () => {
         subtitle="HANDS AI — an intelligent assistant for complex caseloads."
         path="/work/hands-ai"
       />
+
+      <BackToCaseStudies c={c} />
 
       <CaseStudyFooter c={c} />
     </div>

@@ -43,17 +43,27 @@ const UXPortfolio = () => {
   }, []);
 
   const scrollToSection = (sectionIndex) => {
-    // 0: Hero, 1: About, 2: Skills, 3: Featured Work, 4: Contact
+    // Section ids are stable identifiers, not page order (existing /#section-N links keep working):
+    // 0: Hero, 1: About, 2: Design Philosophy, 3: Featured Work (case studies), 4: Contact, 5: Skills & Expertise
+    // Page order: Hero (0) → Design Philosophy (2) → Featured Work (3) → Skills & Expertise (5) → About (1) → Contact (4)
     const section = document.getElementById(`section-${sectionIndex}`);
     section?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  // Honour /#section-N links from the case study pages (sections render after the initial page load)
+  useEffect(() => {
+    if (window.location.pathname !== '/' || !/^#section-\d+$/.test(window.location.hash)) return;
+    const id = window.location.hash.slice(1);
+    const timer = setTimeout(() => document.getElementById(id)?.scrollIntoView(), 100);
+    return () => clearTimeout(timer);
+  }, []);
+
   const handleExploreClick = () => {
-    scrollToSection(1); // Scrolls to AboutSection
+    scrollToSection(3); // "View work" scrolls to Featured Work
   };
 
   const handleScrollDown = () => {
-    scrollToSection(1); // Scrolls to AboutSection
+    scrollToSection(2); // Next section after the hero: Design Philosophy
   };
 
   return (
@@ -65,11 +75,12 @@ const UXPortfolio = () => {
             path="/"
             element={
               <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-page)', color: 'var(--text-primary)' }}>
-                <Navigation onNavigate={scrollToSection} name="Pritish Sai" />
+                <Navigation onNavigate={scrollToSection} name="Pritish Sai" email="pritish@example.com" />
                 <HeroSection onExploreClick={handleExploreClick} />
+                <SkillsSection band="philosophy" />
                 <DesignJourney />
+                <SkillsSection band="skills" />
                 <AboutSection />
-                <SkillsSection />
                 <ContactSection
                   email="pritish@example.com"
                   linkedinUrl="https://linkedin.com/in/pritishpatel"

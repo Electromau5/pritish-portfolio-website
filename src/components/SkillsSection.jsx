@@ -44,68 +44,164 @@ const expertiseAreas = [
     },
 ];
 
-const SkillsSection = () => {
-    return (
-        <section
-            id="section-2"
-            style={{ backgroundColor: 'var(--bg-page)', borderTop: '1px solid var(--border-subtle)', paddingTop: 96, paddingBottom: 96 }}
+// Design Philosophy = the first three expertise areas (cards);
+// Skills & Expertise = the remaining areas (short items). Same content, shown once each.
+const philosophyAreas = expertiseAreas.slice(0, 3);
+const skillAreas = expertiseAreas.slice(3);
+
+const BandHeader = ({ eyebrow, title }) => (
+    <div style={{ marginBottom: 56 }}>
+        <p
+            className="uppercase mb-4"
+            style={{ fontSize: 13, fontWeight: 600, color: 'var(--accent)', letterSpacing: '1.04px', lineHeight: 1.2 }}
         >
-            <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-                <div style={{ marginBottom: 64 }}>
-                    <p
-                        className="uppercase mb-4"
-                        style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-tertiary)', letterSpacing: '1.04px', lineHeight: 1.2 }}
-                    >
-                        Expertise
-                    </p>
-                    <h2
+            {eyebrow}
+        </p>
+        <h2
+            style={{
+                fontSize: 'clamp(32px, 4vw, 48px)',
+                fontWeight: 600,
+                color: 'var(--text-primary)',
+                lineHeight: 1.1,
+                letterSpacing: '-1px',
+                margin: 0,
+            }}
+        >
+            {title}
+        </h2>
+    </div>
+);
+
+const bandStyle = {
+    backgroundColor: 'var(--bg-subtle)',
+    borderTop: '1px solid var(--border-subtle)',
+    paddingTop: 96,
+    paddingBottom: 96,
+};
+
+const PhilosophyBand = () => (
+    <section id="section-2" style={bandStyle}>
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
+            <BandHeader eyebrow="Expertise" title="Design Philosophy" />
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {philosophyAreas.map((area, index) => (
+                    <div
+                        key={area.title}
                         style={{
-                            fontSize: 'clamp(32px, 4vw, 48px)',
-                            fontWeight: 600,
-                            color: 'var(--text-primary)',
-                            lineHeight: 1.1,
-                            letterSpacing: '-1px',
-                            margin: 0,
+                            backgroundColor: 'var(--bg-page)',
+                            border: '1px solid var(--border-subtle)',
+                            borderRadius: 12,
+                            padding: '32px 28px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 20,
                         }}
                     >
-                        Core Capabilities
-                    </h2>
-                </div>
-
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px" style={{ backgroundColor: 'var(--border-subtle)' }}>
-                    {expertiseAreas.map((area, index) => (
-                        <div
-                            key={index}
-                            style={{ backgroundColor: 'var(--bg-page)', padding: '32px 28px' }}
+                        <span
+                            aria-hidden="true"
+                            style={{
+                                width: 40,
+                                height: 40,
+                                borderRadius: 10,
+                                backgroundColor: 'var(--accent-subtle)',
+                                color: 'var(--accent)',
+                                fontSize: 14,
+                                fontWeight: 600,
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                            }}
                         >
-                            <h3
-                                style={{
-                                    fontSize: 16,
-                                    fontWeight: 600,
-                                    color: 'var(--text-primary)',
-                                    lineHeight: 1.4,
-                                    marginBottom: 20,
-                                }}
-                            >
-                                {area.title}
-                            </h3>
-                            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-                                {area.skills.map((skill, i) => (
-                                    <li
-                                        key={i}
-                                        style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.5, display: 'flex', alignItems: 'flex-start', gap: 10 }}
-                                    >
-                                        <span style={{ color: 'var(--text-tertiary)', marginTop: 1, flexShrink: 0 }}>—</span>
-                                        {skill}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))}
-                </div>
+                            {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <h3
+                            style={{
+                                fontSize: 20,
+                                fontWeight: 600,
+                                color: 'var(--text-primary)',
+                                lineHeight: 1.3,
+                                margin: 0,
+                            }}
+                        >
+                            {area.title}
+                        </h3>
+                        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                            {area.skills.map((skill) => (
+                                <li
+                                    key={skill}
+                                    style={{
+                                        padding: '6px 12px',
+                                        borderRadius: 999,
+                                        backgroundColor: 'var(--accent-subtle)',
+                                        color: 'var(--accent)',
+                                        fontSize: 13,
+                                        fontWeight: 500,
+                                        lineHeight: 1.4,
+                                    }}
+                                >
+                                    {skill}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
             </div>
-        </section>
-    );
-};
+        </div>
+    </section>
+);
+
+const SkillsBand = () => (
+    <section id="section-5" style={bandStyle}>
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
+            <BandHeader eyebrow="Core Capabilities" title="Skills & Expertise" />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
+                {skillAreas.map((area) => (
+                    <div key={area.title} style={{ borderTop: '2px solid var(--accent)', paddingTop: 20 }}>
+                        <h3
+                            style={{
+                                fontSize: 18,
+                                fontWeight: 600,
+                                color: 'var(--text-primary)',
+                                lineHeight: 1.4,
+                                margin: '0 0 16px',
+                            }}
+                        >
+                            {area.title}
+                        </h3>
+                        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                            {area.skills.map((skill) => (
+                                <li
+                                    key={skill}
+                                    style={{
+                                        padding: '6px 12px',
+                                        borderRadius: 999,
+                                        backgroundColor: 'var(--bg-page)',
+                                        border: '1px solid var(--border-subtle)',
+                                        color: 'var(--text-secondary)',
+                                        fontSize: 13,
+                                        fontWeight: 500,
+                                        lineHeight: 1.4,
+                                    }}
+                                >
+                                    {skill}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+);
+
+// band: "philosophy" | "skills" — omit to render both bands back to back.
+const SkillsSection = ({ band }) => (
+    <>
+        {band !== 'skills' && <PhilosophyBand />}
+        {band !== 'philosophy' && <SkillsBand />}
+    </>
+);
 
 export default SkillsSection;

@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import {
   CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
-  TargetMetricsSection, NextProjectSection, Section, GUTTER,
+  TargetMetricsSection, NextProjectSection, Section, GUTTER, CaseMetaHeader, BackToCaseStudies,
 } from './caseStudySections';
 import prototype from '../data/prototypes/hands-ai.json';
 import pulse from '../data/pulse/hands-ai.json';
@@ -76,6 +76,8 @@ const HandsAICaseStudyPage = () => {
           </div>
         }
       />
+
+      <CaseMetaHeader c={c} tags={['AI Product', 'Social Services']} />
 
       <OverviewSection
         c={c}
@@ -272,6 +274,8 @@ const HandsAICaseStudyPage = () => {
         subtitle="An AI-powered tool helping families navigate complex school data."
         path="/work/ai-school-decisions"
       />
+
+      <BackToCaseStudies c={c} />
 
       <footer className={`${GUTTER} pt-16 md:pt-20 pb-11`} style={{ borderTop: `1px solid ${c.border}`, display: 'flex', flexDirection: 'column', gap: 48 }}>
         <h2 style={{ fontSize: 'clamp(34px, 5vw, 60px)', fontWeight: 600, color: c.primary, letterSpacing: '-0.6px', lineHeight: 1.18, margin: 0 }}>

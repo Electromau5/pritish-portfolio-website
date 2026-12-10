@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import {
   CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
-  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
+  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote, CaseMetaHeader, BackToCaseStudies,
 } from './caseStudySections';
 import prototype from '../data/prototypes/verizon-project-inbox.json';
 import pulse from '../data/pulse/verizon-project-inbox.json';
@@ -90,6 +90,8 @@ const VerizonProjectInboxPage = () => {
         ]}
         visual={<InboxDiagram c={c} />}
       />
+
+      <CaseMetaHeader c={c} tags={['Enterprise', 'Work Coordination']} />
 
       <OverviewSection
         c={c}
@@ -265,6 +267,8 @@ const VerizonProjectInboxPage = () => {
         subtitle="One real-time view of NBCUniversal’s media supply chain."
         path="/work/data-mesh"
       />
+
+      <BackToCaseStudies c={c} />
 
       <CaseStudyFooter c={c} />
     </div>

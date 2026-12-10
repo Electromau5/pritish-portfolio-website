@@ -18,7 +18,8 @@ const ContactSection = ({
         <footer
             id="section-4"
             style={{
-                backgroundColor: 'var(--bg-inverse)',
+                backgroundColor: 'var(--bg-subtle)',
+                borderTop: '1px solid var(--border-subtle)',
                 paddingTop: 100,
                 paddingBottom: 40,
             }}
@@ -28,8 +29,8 @@ const ContactSection = ({
                     className="uppercase mb-5"
                     style={{
                         fontSize: 13,
-                        fontWeight: 500,
-                        color: 'var(--text-tertiary)',
+                        fontWeight: 600,
+                        color: 'var(--accent)',
                         letterSpacing: '1.04px',
                         lineHeight: 1.2,
                     }}
@@ -45,14 +46,14 @@ const ContactSection = ({
                         style={{
                             fontSize: 'clamp(40px, 5.5vw, 64px)',
                             fontWeight: 600,
-                            color: 'var(--text-inverse)',
+                            color: 'var(--text-primary)',
                             lineHeight: 1.05,
                             letterSpacing: '-1.28px',
                             marginBottom: 20,
-                            transition: 'opacity 0.15s',
+                            transition: 'color 0.15s',
                         }}
-                        onMouseEnter={e => e.currentTarget.style.opacity = '0.8'}
-                        onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+                        onMouseEnter={e => e.currentTarget.style.color = 'var(--accent)'}
+                        onMouseLeave={e => e.currentTarget.style.color = 'var(--text-primary)'}
                     >
                         Let's work<br />together.
                     </h2>
@@ -61,20 +62,26 @@ const ContactSection = ({
                 <p
                     style={{
                         fontSize: 20,
-                        fontWeight: 400,
-                        color: 'var(--text-inverse)',
+                        fontWeight: 500,
                         lineHeight: 1.5,
                         marginBottom: 48,
                     }}
                 >
-                    {email}
+                    <a
+                        href={`mailto:${email}`}
+                        style={{ color: 'var(--accent)', textDecoration: 'none', transition: 'color 0.15s' }}
+                        onMouseEnter={e => e.currentTarget.style.color = 'var(--accent-hover)'}
+                        onMouseLeave={e => e.currentTarget.style.color = 'var(--accent)'}
+                    >
+                        {email}
+                    </a>
                 </p>
 
                 {/* Spacer */}
                 <div style={{ height: 48 }} />
 
                 {/* Bottom bar */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, borderTop: '1px solid var(--border-subtle)', paddingTop: 28 }}>
                     <p
                         style={{
                             fontSize: 13,
@@ -97,13 +104,13 @@ const ContactSection = ({
                                 style={{
                                     fontSize: 14,
                                     fontWeight: 500,
-                                    color: 'var(--text-inverse)',
+                                    color: 'var(--text-primary)',
                                     textDecoration: 'none',
                                     lineHeight: 1.4,
-                                    transition: 'opacity 0.15s',
+                                    transition: 'color 0.15s',
                                 }}
-                                onMouseEnter={e => e.currentTarget.style.opacity = '0.6'}
-                                onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+                                onMouseEnter={e => e.currentTarget.style.color = 'var(--accent)'}
+                                onMouseLeave={e => e.currentTarget.style.color = 'var(--text-primary)'}
                             >
                                 {link.label}
                             </a>

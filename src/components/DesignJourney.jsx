@@ -2,15 +2,16 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import db from '../services/db';
 
-const Tag = ({ label }) => (
+const Tag = ({ label, accent }) => (
     <span
         style={{
-            padding: '8px 14px',
-            border: '1px solid var(--border-subtle)',
+            padding: '6px 12px',
+            backgroundColor: accent ? 'var(--accent-subtle)' : 'var(--bg-subtle)',
+            border: `1px solid ${accent ? 'transparent' : 'var(--border-subtle)'}`,
             borderRadius: 999,
-            fontSize: 14,
+            fontSize: 13,
             fontWeight: 500,
-            color: 'var(--text-secondary)',
+            color: accent ? 'var(--accent)' : 'var(--text-secondary)',
             lineHeight: 1.4,
             whiteSpace: 'nowrap',
         }}
@@ -19,27 +20,45 @@ const Tag = ({ label }) => (
     </span>
 );
 
+// Wide card: cover image beside (stacked on mobile) title, summary and tag pills.
 const ProjectCard = ({ project, onClick }) => (
     <article
         onClick={onClick}
-        style={{ display: 'flex', flexDirection: 'column', gap: 24, cursor: (project.hasCaseStudy || project.caseStudyPath) ? 'pointer' : 'default' }}
+        className="flex flex-col md:flex-row"
+        style={{
+            backgroundColor: 'var(--bg-page)',
+            border: '1px solid var(--border-subtle)',
+            borderRadius: 16,
+            overflow: 'hidden',
+            cursor: (project.hasCaseStudy || project.caseStudyPath) ? 'pointer' : 'default',
+            transition: 'border-color 0.15s, box-shadow 0.15s',
+        }}
+        onMouseEnter={e => {
+            e.currentTarget.style.borderColor = 'var(--accent)';
+            e.currentTarget.style.boxShadow = '0 8px 24px rgba(22, 24, 29, 0.08)';
+        }}
+        onMouseLeave={e => {
+            e.currentTarget.style.borderColor = 'var(--border-subtle)';
+            e.currentTarget.style.boxShadow = 'none';
+        }}
     >
         <div
+            className="h-[240px] md:h-auto md:min-h-[340px] md:w-[46%]"
             style={{
                 backgroundColor: 'var(--bg-subtle)',
-                borderRadius: 16,
                 overflow: 'hidden',
-                height: 420,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0,
+                position: 'relative',
             }}
         >
             {project.image ? (
                 <img
                     src={project.image}
                     alt={project.title}
+                    className="md:absolute md:inset-0"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
             ) : (
@@ -49,8 +68,11 @@ const ProjectCard = ({ project, onClick }) => (
             )}
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: 'var(--text-tertiary)', lineHeight: 1.4 }}>
+        <div
+            className="p-6 md:p-10"
+            style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 16, flex: 1, minWidth: 0 }}
+        >
+            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10, fontSize: 13, fontWeight: 500, color: 'var(--text-tertiary)', lineHeight: 1.4 }}>
                 <span>{project.year}</span>
                 <span>·</span>
                 <span>{project.subtitle}</span>
@@ -58,11 +80,11 @@ const ProjectCard = ({ project, onClick }) => (
 
             <h3
                 style={{
-                    fontSize: 24,
-                    fontWeight: 500,
+                    fontSize: 'clamp(22px, 2.4vw, 30px)',
+                    fontWeight: 600,
                     color: 'var(--text-primary)',
-                    lineHeight: 1.24,
-                    letterSpacing: '-0.12px',
+                    lineHeight: 1.2,
+                    letterSpacing: '-0.3px',
                     margin: 0,
                 }}
             >
@@ -82,8 +104,8 @@ const ProjectCard = ({ project, onClick }) => (
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, paddingTop: 4 }}>
-                {project.tags.map((tag) => (
-                    <Tag key={tag} label={tag} />
+                {project.tags.map((tag, i) => (
+                    <Tag key={tag} label={tag} accent={i === 0} />
                 ))}
             </div>
         </div>
@@ -224,7 +246,7 @@ const DesignJourney = () => {
                 <div style={{ marginBottom: 64 }}>
                     <p
                         className="uppercase mb-4"
-                        style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-tertiary)', letterSpacing: '1.04px', lineHeight: 1.2 }}
+                        style={{ fontSize: 13, fontWeight: 600, color: 'var(--accent)', letterSpacing: '1.04px', lineHeight: 1.2 }}
                     >
                         Selected Work
                     </p>
@@ -242,7 +264,7 @@ const DesignJourney = () => {
                     </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+                <div className="grid grid-cols-1 gap-8">
                     {projects.map((project) => (
                         <ProjectCard
                             key={project.id}
