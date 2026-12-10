@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { cLight } from './caseStudyTheme';
 import {
-  CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
+  CaseStudyNav, CaseStudyHero, SummaryCards, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
   TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
 } from './caseStudySections';
@@ -95,6 +95,13 @@ const DataMeshCaseStudyPage = () => {
           { label: 'SUPPLY CHAIN', value: 'Ingest → Transcode → Packaging → CDN → Last mile' },
         ]}
         visual={<TopologyDiagram c={c} />}
+      />
+
+      {/* Summary cards reuse this page's own headlines. No Result card: the metrics here are targets, not measured results. */}
+      <SummaryCards
+        c={c}
+        problem="The signal was always there — scattered across a dozen tools."
+        whatIDid="A media-native topology that general-purpose APM doesn’t understand."
       />
 
       <OverviewSection

@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { cLight } from './caseStudyTheme';
 import {
-  CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
+  CaseStudyNav, CaseStudyHero, SummaryCards, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
   TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
 } from './caseStudySections';
@@ -99,6 +99,13 @@ const NYCEPASCaseStudyPage = () => {
           { label: 'PLATFORM', value: 'Web app over the legacy mainframe, paper files & unit tools' },
         ]}
         visual={<CaseFileDiagram c={c} />}
+      />
+
+      {/* Summary cards reuse this page's own headlines. No Result card: the metrics here are targets, not measured results. */}
+      <SummaryCards
+        c={c}
+        problem="Four business units, one member, and no shared view of the case."
+        whatIDid="A governed rules core with AI layered on top."
       />
 
       <OverviewSection

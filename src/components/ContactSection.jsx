@@ -1,5 +1,6 @@
 import React from 'react';
 
+// Closing CTA band + footer bar.
 const ContactSection = ({
     email = "pritish@example.com",
     linkedinUrl = "https://linkedin.com/in/pritishpatel",
@@ -17,15 +18,16 @@ const ContactSection = ({
     return (
         <footer
             id="section-4"
+            className="pt-24 md:pt-36"
             style={{
-                backgroundColor: 'var(--bg-inverse)',
-                paddingTop: 100,
+                backgroundColor: 'var(--bg-subtle)',
+                borderTop: '1px solid var(--border-subtle)',
                 paddingBottom: 40,
             }}
         >
             <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
                 <p
-                    className="uppercase mb-5"
+                    className="uppercase mb-6"
                     style={{
                         fontSize: 13,
                         fontWeight: 500,
@@ -43,43 +45,59 @@ const ContactSection = ({
                 >
                     <h2
                         style={{
-                            fontSize: 'clamp(40px, 5.5vw, 64px)',
+                            fontSize: 'clamp(48px, 9vw, 128px)',
                             fontWeight: 600,
-                            color: 'var(--text-inverse)',
-                            lineHeight: 1.05,
-                            letterSpacing: '-1.28px',
-                            marginBottom: 20,
-                            transition: 'opacity 0.15s',
+                            color: 'var(--text-primary)',
+                            lineHeight: 0.98,
+                            letterSpacing: '-0.04em',
+                            margin: 0,
+                            marginBottom: 48,
                         }}
-                        onMouseEnter={e => e.currentTarget.style.opacity = '0.8'}
-                        onMouseLeave={e => e.currentTarget.style.opacity = '1'}
                     >
                         Let's work<br />together.
                     </h2>
                 </a>
 
-                <p
+                <a
+                    href={`mailto:${email}`}
                     style={{
-                        fontSize: 20,
-                        fontWeight: 400,
-                        color: 'var(--text-inverse)',
-                        lineHeight: 1.5,
-                        marginBottom: 48,
+                        display: 'inline-block',
+                        padding: '16px 32px',
+                        backgroundColor: 'var(--button-bg)',
+                        color: 'var(--button-text)',
+                        fontSize: 17,
+                        fontWeight: 500,
+                        borderRadius: 999,
+                        lineHeight: 1.4,
+                        textDecoration: 'none',
+                        transition: 'background-color 0.15s',
+                        maxWidth: '100%',
+                        overflowWrap: 'anywhere',
                     }}
+                    onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'var(--button-bg-hover)')}
+                    onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'var(--button-bg)')}
                 >
                     {email}
-                </p>
-
-                {/* Spacer */}
-                <div style={{ height: 48 }} />
+                </a>
 
                 {/* Bottom bar */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
+                <div
+                    className="mt-24 md:mt-32"
+                    style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        flexWrap: 'wrap',
+                        gap: 16,
+                        borderTop: '1px solid var(--text-primary)',
+                        paddingTop: 28,
+                    }}
+                >
                     <p
                         style={{
                             fontSize: 13,
                             fontWeight: 400,
-                            color: 'var(--text-tertiary)',
+                            color: 'var(--text-secondary)',
                             lineHeight: 1.4,
                             margin: 0,
                         }}
@@ -87,7 +105,7 @@ const ContactSection = ({
                         © 2025 Pritish Sai — Product Designer
                     </p>
 
-                    <div style={{ display: 'flex', gap: 24 }}>
+                    <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
                         {socialLinks.map((link) => (
                             <a
                                 key={link.label}
@@ -97,13 +115,13 @@ const ContactSection = ({
                                 style={{
                                     fontSize: 14,
                                     fontWeight: 500,
-                                    color: 'var(--text-inverse)',
+                                    color: 'var(--text-primary)',
                                     textDecoration: 'none',
+                                    textUnderlineOffset: 6,
                                     lineHeight: 1.4,
-                                    transition: 'opacity 0.15s',
                                 }}
-                                onMouseEnter={e => e.currentTarget.style.opacity = '0.6'}
-                                onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+                                onMouseEnter={e => (e.currentTarget.style.textDecoration = 'underline')}
+                                onMouseLeave={e => (e.currentTarget.style.textDecoration = 'none')}
                             >
                                 {link.label}
                             </a>

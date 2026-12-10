@@ -44,27 +44,29 @@ const expertiseAreas = [
     },
 ];
 
+// "Process" section: the expertise areas presented as numbered steps.
 const SkillsSection = () => {
     return (
         <section
             id="section-2"
-            style={{ backgroundColor: 'var(--bg-page)', borderTop: '1px solid var(--border-subtle)', paddingTop: 96, paddingBottom: 96 }}
+            className="py-24 md:py-36"
+            style={{ backgroundColor: 'var(--bg-subtle)', borderTop: '1px solid var(--border-subtle)' }}
         >
             <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-                <div style={{ marginBottom: 64 }}>
+                <div className="mb-14 md:mb-20">
                     <p
-                        className="uppercase mb-4"
+                        className="uppercase mb-5"
                         style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-tertiary)', letterSpacing: '1.04px', lineHeight: 1.2 }}
                     >
-                        Expertise
+                        Process
                     </p>
                     <h2
                         style={{
-                            fontSize: 'clamp(32px, 4vw, 48px)',
+                            fontSize: 'clamp(40px, 6vw, 72px)',
                             fontWeight: 600,
                             color: 'var(--text-primary)',
-                            lineHeight: 1.1,
-                            letterSpacing: '-1px',
+                            lineHeight: 1.05,
+                            letterSpacing: '-0.03em',
                             margin: 0,
                         }}
                     >
@@ -72,37 +74,53 @@ const SkillsSection = () => {
                     </h2>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px" style={{ backgroundColor: 'var(--border-subtle)' }}>
+                <ol style={{ listStyle: 'none', padding: 0, margin: 0, borderBottom: '1px solid var(--text-primary)' }}>
                     {expertiseAreas.map((area, index) => (
-                        <div
+                        <li
                             key={index}
-                            style={{ backgroundColor: 'var(--bg-page)', padding: '32px 28px' }}
+                            className="grid grid-cols-[56px_1fr] md:grid-cols-[120px_1fr_1fr] gap-x-6 md:gap-x-12 gap-y-5 py-8 md:py-12"
+                            style={{ borderTop: '1px solid var(--text-primary)' }}
                         >
-                            <h3
+                            <span
                                 style={{
-                                    fontSize: 16,
+                                    fontSize: 'clamp(28px, 3.4vw, 44px)',
                                     fontWeight: 600,
                                     color: 'var(--text-primary)',
-                                    lineHeight: 1.4,
-                                    marginBottom: 20,
+                                    lineHeight: 1,
+                                    letterSpacing: '-0.02em',
+                                    fontVariantNumeric: 'tabular-nums',
+                                }}
+                            >
+                                {String(index + 1).padStart(2, '0')}
+                            </span>
+                            <h3
+                                style={{
+                                    fontSize: 'clamp(22px, 2.4vw, 30px)',
+                                    fontWeight: 600,
+                                    color: 'var(--text-primary)',
+                                    lineHeight: 1.2,
+                                    letterSpacing: '-0.01em',
+                                    margin: 0,
                                 }}
                             >
                                 {area.title}
                             </h3>
-                            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                            <ul
+                                className="col-start-2 md:col-start-3"
+                                style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}
+                            >
                                 {area.skills.map((skill, i) => (
                                     <li
                                         key={i}
-                                        style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.5, display: 'flex', alignItems: 'flex-start', gap: 10 }}
+                                        style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.5 }}
                                     >
-                                        <span style={{ color: 'var(--text-tertiary)', marginTop: 1, flexShrink: 0 }}>—</span>
                                         {skill}
                                     </li>
                                 ))}
                             </ul>
-                        </div>
+                        </li>
                     ))}
-                </div>
+                </ol>
             </div>
         </section>
     );

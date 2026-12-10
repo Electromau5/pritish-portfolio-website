@@ -12,7 +12,7 @@ const ThemeToggle = () => {
             aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
         >
             {isDark ? (
-                <Sun size={20} className="text-yellow-500" />
+                <Sun size={20} className="text-gray-200" />
             ) : (
                 <Moon size={20} className="text-gray-600" />
             )}

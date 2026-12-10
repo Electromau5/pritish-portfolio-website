@@ -492,7 +492,7 @@ const ProblemSolutionBlock = ({ data, colors, template }) => {
       <div className="mb-12">
         <div className="grid md:grid-cols-2 gap-8">
           <div>
-            <div className="inline-block px-3 py-1 bg-red-50 rounded text-sm text-red-700 mb-4 uppercase tracking-wide">
+            <div className="inline-block px-3 py-1 bg-stone-50 rounded text-sm text-stone-700 mb-4 uppercase tracking-wide">
               Problem
             </div>
             <h3 className="text-2xl font-medium text-gray-900 mb-4">{data.problemTitle}</h3>
@@ -503,7 +503,7 @@ const ProblemSolutionBlock = ({ data, colors, template }) => {
             </div>
           </div>
           <div>
-            <div className="inline-block px-3 py-1 bg-green-50 rounded text-sm text-green-700 mb-4 uppercase tracking-wide">
+            <div className="inline-block px-3 py-1 bg-stone-50 rounded text-sm text-stone-700 mb-4 uppercase tracking-wide">
               Solution
             </div>
             <h3 className="text-2xl font-medium text-gray-900 mb-4">{data.solutionTitle}</h3>
@@ -521,8 +521,8 @@ const ProblemSolutionBlock = ({ data, colors, template }) => {
   if (template === 'moritz') {
     return (
       <div className="mb-12">
-        <div className="mb-8 pl-6 border-l-4 border-red-500">
-          <div className="inline-block px-3 py-1 bg-red-50 rounded text-sm text-red-700 mb-4 uppercase tracking-wide">
+        <div className="mb-8 pl-6 border-l-4 border-stone-500">
+          <div className="inline-block px-3 py-1 bg-stone-50 rounded text-sm text-stone-700 mb-4 uppercase tracking-wide">
             Problem
           </div>
           <h3 className="text-xl font-medium text-gray-900 mb-4">{data.problemTitle}</h3>
@@ -532,8 +532,8 @@ const ProblemSolutionBlock = ({ data, colors, template }) => {
             ))}
           </div>
         </div>
-        <div className="pl-6 border-l-4 border-green-500">
-          <div className="inline-block px-3 py-1 bg-green-50 rounded text-sm text-green-700 mb-4 uppercase tracking-wide">
+        <div className="pl-6 border-l-4 border-stone-500">
+          <div className="inline-block px-3 py-1 bg-stone-50 rounded text-sm text-stone-700 mb-4 uppercase tracking-wide">
             Solution
           </div>
           <h3 className="text-xl font-medium text-gray-900 mb-4">{data.solutionTitle}</h3>
@@ -550,8 +550,8 @@ const ProblemSolutionBlock = ({ data, colors, template }) => {
   if (template === 'lola') {
     return (
       <div className="mb-16">
-        <div className="bg-gradient-to-r from-red-50 to-transparent rounded-xl p-8 mb-8">
-          <div className="inline-block px-3 py-1 bg-red-100 rounded text-sm text-red-800 mb-4 uppercase tracking-wide">
+        <div className="bg-gradient-to-r from-stone-50 to-transparent rounded-xl p-8 mb-8">
+          <div className="inline-block px-3 py-1 bg-stone-100 rounded text-sm text-stone-800 mb-4 uppercase tracking-wide">
             Problem
           </div>
           <h3 className="text-2xl font-semibold text-gray-900 mb-4">{data.problemTitle}</h3>
@@ -561,8 +561,8 @@ const ProblemSolutionBlock = ({ data, colors, template }) => {
             ))}
           </div>
         </div>
-        <div className="bg-gradient-to-r from-green-50 to-transparent rounded-xl p-8">
-          <div className="inline-block px-3 py-1 bg-green-100 rounded text-sm text-green-800 mb-4 uppercase tracking-wide">
+        <div className="bg-gradient-to-r from-stone-50 to-transparent rounded-xl p-8">
+          <div className="inline-block px-3 py-1 bg-stone-100 rounded text-sm text-stone-800 mb-4 uppercase tracking-wide">
             Solution
           </div>
           <h3 className="text-2xl font-semibold text-gray-900 mb-4">{data.solutionTitle}</h3>
@@ -581,7 +581,7 @@ const ProblemSolutionBlock = ({ data, colors, template }) => {
       <div className="mb-12">
         <div className="bg-white rounded-xl shadow-lg p-8 mb-8">
           <div className="text-center mb-6">
-            <div className="inline-block px-4 py-2 bg-red-50 rounded-full text-sm text-red-700 uppercase tracking-wide">
+            <div className="inline-block px-4 py-2 bg-stone-50 rounded-full text-sm text-stone-700 uppercase tracking-wide">
               Problem
             </div>
           </div>
@@ -594,7 +594,7 @@ const ProblemSolutionBlock = ({ data, colors, template }) => {
         </div>
         <div className="bg-white rounded-xl shadow-lg p-8">
           <div className="text-center mb-6">
-            <div className="inline-block px-4 py-2 bg-green-50 rounded-full text-sm text-green-700 uppercase tracking-wide">
+            <div className="inline-block px-4 py-2 bg-stone-50 rounded-full text-sm text-stone-700 uppercase tracking-wide">
               Solution
             </div>
           </div>
@@ -612,8 +612,8 @@ const ProblemSolutionBlock = ({ data, colors, template }) => {
   // Default (Pratibha)
   return (
     <div className="mb-12">
-      <div className="bg-red-50 border border-red-200 rounded-xl p-6 mb-6">
-        <div className="inline-block px-3 py-1 bg-red-100 rounded text-sm text-red-800 mb-4 uppercase tracking-wide">
+      <div className="bg-stone-50 border border-stone-200 rounded-xl p-6 mb-6">
+        <div className="inline-block px-3 py-1 bg-stone-100 rounded text-sm text-stone-800 mb-4 uppercase tracking-wide">
           Problem
         </div>
         <h3 className="text-2xl font-light text-gray-900 mb-4">{data.problemTitle}</h3>
@@ -623,8 +623,8 @@ const ProblemSolutionBlock = ({ data, colors, template }) => {
           ))}
         </div>
       </div>
-      <div className="bg-green-50 border border-green-200 rounded-xl p-6">
-        <div className="inline-block px-3 py-1 bg-green-100 rounded text-sm text-green-800 mb-4 uppercase tracking-wide">
+      <div className="bg-stone-50 border border-stone-200 rounded-xl p-6">
+        <div className="inline-block px-3 py-1 bg-stone-100 rounded text-sm text-stone-800 mb-4 uppercase tracking-wide">
           Solution
         </div>
         <h3 className="text-2xl font-light text-gray-900 mb-4">{data.solutionTitle}</h3>
@@ -754,7 +754,7 @@ const UserResearchBlock = ({ data, template }) => {
   if (template === 'moritz') {
     return (
       <div className="mb-12 pl-6 border-l-2 border-gray-200">
-        <div className="inline-block px-3 py-1 bg-blue-50 rounded text-sm text-blue-700 mb-4 uppercase tracking-wide">
+        <div className="inline-block px-3 py-1 bg-stone-50 rounded text-sm text-stone-700 mb-4 uppercase tracking-wide">
           User Research
         </div>
         <h2 className="text-2xl font-medium text-gray-900 mb-6">{data.title || 'User Research'}</h2>
@@ -766,8 +766,8 @@ const UserResearchBlock = ({ data, template }) => {
         {data.findings && data.findings.length > 0 && (
           <div className="mt-6 space-y-3">
             {data.findings.map((finding, idx) => (
-              <div key={idx} className="flex items-start space-x-3 p-4 bg-blue-50 rounded-lg">
-                <div className="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold flex-shrink-0 text-xs">
+              <div key={idx} className="flex items-start space-x-3 p-4 bg-stone-50 rounded-lg">
+                <div className="w-6 h-6 rounded-full bg-stone-900 flex items-center justify-center text-white font-bold flex-shrink-0 text-xs">
                   {idx + 1}
                 </div>
                 <p className="text-sm text-gray-700">{finding}</p>
@@ -783,7 +783,7 @@ const UserResearchBlock = ({ data, template }) => {
     return (
       <div className="mb-12">
         <div className="text-center mb-8">
-          <div className="inline-block px-4 py-2 bg-blue-50 rounded-full text-sm text-blue-700 uppercase tracking-wide mb-4">
+          <div className="inline-block px-4 py-2 bg-stone-50 rounded-full text-sm text-stone-700 uppercase tracking-wide mb-4">
             User Research
           </div>
           <h2 className="text-3xl font-light text-gray-900">{data.title || 'User Research'}</h2>
@@ -796,12 +796,12 @@ const UserResearchBlock = ({ data, template }) => {
         {data.findings && data.findings.length > 0 && (
           <div className="mt-8 grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
             {data.findings.map((finding, idx) => (
-              <div key={idx} className="bg-blue-50 rounded-xl p-6 text-left">
+              <div key={idx} className="bg-stone-50 rounded-xl p-6 text-left">
                 <div className="flex items-center space-x-3 mb-2">
-                  <div className="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold text-xs">
+                  <div className="w-6 h-6 rounded-full bg-stone-900 flex items-center justify-center text-white font-bold text-xs">
                     {idx + 1}
                   </div>
-                  <span className="text-xs text-blue-700 uppercase tracking-wide">Finding</span>
+                  <span className="text-xs text-stone-700 uppercase tracking-wide">Finding</span>
                 </div>
                 <p className="text-sm text-gray-700">{finding}</p>
               </div>
@@ -815,7 +815,7 @@ const UserResearchBlock = ({ data, template }) => {
   if (template === 'lola') {
     return (
       <div className="mb-16">
-        <div className="inline-block px-3 py-1 bg-blue-100 rounded text-sm text-blue-800 mb-4 uppercase tracking-wide">
+        <div className="inline-block px-3 py-1 bg-stone-100 rounded text-sm text-stone-800 mb-4 uppercase tracking-wide">
           User Research
         </div>
         <h2 className="text-3xl font-medium text-gray-900 mb-6">{data.title || 'User Research'}</h2>
@@ -825,12 +825,12 @@ const UserResearchBlock = ({ data, template }) => {
           ))}
         </div>
         {data.findings && data.findings.length > 0 && (
-          <div className="bg-gradient-to-r from-blue-50 to-transparent rounded-xl p-8">
+          <div className="bg-gradient-to-r from-stone-50 to-transparent rounded-xl p-8">
             <h3 className="text-xl font-semibold text-gray-900 mb-4">Key Findings</h3>
             <div className="space-y-3">
               {data.findings.map((finding, idx) => (
                 <div key={idx} className="flex items-start space-x-3">
-                  <span className="w-2 h-2 bg-blue-600 rounded-full mt-2"></span>
+                  <span className="w-2 h-2 bg-stone-900 rounded-full mt-2"></span>
                   <p className="text-gray-700">{finding}</p>
                 </div>
               ))}
@@ -844,7 +844,7 @@ const UserResearchBlock = ({ data, template }) => {
   // Default (Pratibha / Simon Pan)
   return (
     <div className="mb-12">
-      <div className="inline-block px-3 py-1 bg-blue-50 rounded text-sm text-blue-700 mb-4 uppercase tracking-wide">
+      <div className="inline-block px-3 py-1 bg-stone-50 rounded text-sm text-stone-700 mb-4 uppercase tracking-wide">
         User Research
       </div>
       <h2 className="text-3xl font-light text-gray-900 mb-6">{data.title || 'User Research'}</h2>
@@ -856,9 +856,9 @@ const UserResearchBlock = ({ data, template }) => {
       {data.findings && data.findings.length > 0 && (
         <div className="mt-6 grid md:grid-cols-2 gap-4">
           {data.findings.map((finding, idx) => (
-            <div key={idx} className="bg-blue-50 border border-blue-200 rounded-xl p-5">
+            <div key={idx} className="bg-stone-50 border border-stone-200 rounded-xl p-5">
               <div className="flex items-start space-x-3">
-                <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold flex-shrink-0 text-sm">
+                <div className="w-8 h-8 rounded-full bg-stone-900 flex items-center justify-center text-white font-bold flex-shrink-0 text-sm">
                   {idx + 1}
                 </div>
                 <p className="text-sm text-gray-700 mt-1">{finding}</p>
@@ -1551,7 +1551,7 @@ const MoritzLayout = ({ caseStudy, colors, isPreview, navigate, sectionRefs }) =
 
         {/* Tags */}
         <div className="flex flex-wrap gap-2 mb-4">
-          <span className="px-3 py-1 bg-yellow-400 text-gray-900 text-sm font-medium rounded">Case Study</span>
+          <span className="px-3 py-1 bg-stone-200 text-gray-900 text-sm font-medium rounded">Case Study</span>
           <span className="px-3 py-1 bg-gray-100 text-gray-600 text-sm rounded">UX Research</span>
           <span className="px-3 py-1 bg-gray-100 text-gray-600 text-sm rounded">Product Design</span>
         </div>
@@ -2100,7 +2100,7 @@ const CaseStudyDisplay = ({ caseStudyData, isPreview = false }) => {
             <button
               data-chat-toggle
               onClick={() => setIsChatOpen(true)}
-              className="w-14 h-14 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200 flex items-center justify-center"
+              className="w-14 h-14 rounded-full bg-stone-900 text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200 flex items-center justify-center"
               title="Add sections with AI"
             >
               <Sparkles size={24} />
@@ -2109,7 +2109,7 @@ const CaseStudyDisplay = ({ caseStudyData, isPreview = false }) => {
 
         {/* Unsaved changes indicator */}
         {hasLocalChanges && (
-          <div className="fixed bottom-6 left-6 bg-amber-50 border border-amber-200 text-amber-800 px-4 py-2 rounded-lg shadow-lg z-40 text-sm">
+          <div className="fixed bottom-6 left-6 bg-stone-50 border border-stone-200 text-stone-800 px-4 py-2 rounded-lg shadow-lg z-40 text-sm">
             Unsaved changes - sections will reset on page refresh
           </div>
         )}

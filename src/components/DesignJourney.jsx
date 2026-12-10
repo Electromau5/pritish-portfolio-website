@@ -5,12 +5,13 @@ import db from '../services/db';
 const Tag = ({ label }) => (
     <span
         style={{
-            padding: '8px 14px',
+            padding: '7px 14px',
+            backgroundColor: 'var(--bg-subtle)',
             border: '1px solid var(--border-subtle)',
             borderRadius: 999,
-            fontSize: 14,
+            fontSize: 13,
             fontWeight: 500,
-            color: 'var(--text-secondary)',
+            color: 'var(--text-primary)',
             lineHeight: 1.4,
             whiteSpace: 'nowrap',
         }}
@@ -19,17 +20,42 @@ const Tag = ({ label }) => (
     </span>
 );
 
+const cardLabelStyle = {
+    fontSize: 12,
+    fontWeight: 600,
+    color: 'var(--text-tertiary)',
+    letterSpacing: '0.96px',
+    textTransform: 'uppercase',
+    lineHeight: 1.2,
+    margin: 0,
+};
+
+// One labelled block on a work card. Renders nothing when the card data has no value for it.
+const CardFact = ({ label, children }) => (
+    children ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, borderTop: '1px solid var(--border-subtle)', paddingTop: 16 }}>
+            <p style={cardLabelStyle}>{label}</p>
+            <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text-primary)', lineHeight: 1.6, margin: 0 }}>{children}</p>
+        </div>
+    ) : null
+);
+
+// Large work card: summary info up front. "My role" and "Result" only render when the
+// project data carries a `role` / `result` string — nothing is filled in otherwise.
 const ProjectCard = ({ project, onClick }) => (
     <article
         onClick={onClick}
-        style={{ display: 'flex', flexDirection: 'column', gap: 24, cursor: (project.hasCaseStudy || project.caseStudyPath) ? 'pointer' : 'default' }}
+        className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-8 lg:gap-16 items-start py-12 md:py-16"
+        style={{ borderTop: '1px solid var(--text-primary)', cursor: (project.hasCaseStudy || project.caseStudyPath) ? 'pointer' : 'default' }}
     >
         <div
             style={{
                 backgroundColor: 'var(--bg-subtle)',
-                borderRadius: 16,
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 20,
                 overflow: 'hidden',
-                height: 420,
+                aspectRatio: '3 / 2',
+                width: '100%',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -49,37 +75,42 @@ const ProjectCard = ({ project, onClick }) => (
             )}
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: 'var(--text-tertiary)', lineHeight: 1.4 }}>
                 <span>{project.year}</span>
                 <span>·</span>
                 <span>{project.subtitle}</span>
             </div>
 
-            <h3
-                style={{
-                    fontSize: 24,
-                    fontWeight: 500,
-                    color: 'var(--text-primary)',
-                    lineHeight: 1.24,
-                    letterSpacing: '-0.12px',
-                    margin: 0,
-                }}
-            >
-                {project.title}
-            </h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <p style={cardLabelStyle}>What it is</p>
+                <h3
+                    style={{
+                        fontSize: 'clamp(28px, 3vw, 40px)',
+                        fontWeight: 600,
+                        color: 'var(--text-primary)',
+                        lineHeight: 1.12,
+                        letterSpacing: '-0.02em',
+                        margin: 0,
+                    }}
+                >
+                    {project.title}
+                </h3>
+                <p
+                    style={{
+                        fontSize: 17,
+                        fontWeight: 400,
+                        color: 'var(--text-secondary)',
+                        lineHeight: 1.6,
+                        margin: 0,
+                    }}
+                >
+                    {project.description}
+                </p>
+            </div>
 
-            <p
-                style={{
-                    fontSize: 16,
-                    fontWeight: 400,
-                    color: 'var(--text-secondary)',
-                    lineHeight: 1.6,
-                    margin: 0,
-                }}
-            >
-                {project.description}
-            </p>
+            <CardFact label="My role">{project.role}</CardFact>
+            <CardFact label="Result">{project.result}</CardFact>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, paddingTop: 4 }}>
                 {project.tags.map((tag) => (
@@ -218,23 +249,24 @@ const DesignJourney = () => {
     return (
         <section
             id="section-3"
-            style={{ backgroundColor: 'var(--bg-page)', borderTop: '1px solid var(--border-subtle)', paddingTop: 96, paddingBottom: 96 }}
+            className="py-24 md:py-36"
+            style={{ backgroundColor: 'var(--bg-page)', borderTop: '1px solid var(--border-subtle)' }}
         >
             <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-                <div style={{ marginBottom: 64 }}>
+                <div className="mb-14 md:mb-20">
                     <p
-                        className="uppercase mb-4"
+                        className="uppercase mb-5"
                         style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-tertiary)', letterSpacing: '1.04px', lineHeight: 1.2 }}
                     >
                         Selected Work
                     </p>
                     <h2
                         style={{
-                            fontSize: 'clamp(32px, 4vw, 48px)',
+                            fontSize: 'clamp(40px, 6vw, 72px)',
                             fontWeight: 600,
                             color: 'var(--text-primary)',
-                            lineHeight: 1.1,
-                            letterSpacing: '-1px',
+                            lineHeight: 1.05,
+                            letterSpacing: '-0.03em',
                             margin: 0,
                         }}
                     >
@@ -242,7 +274,7 @@ const DesignJourney = () => {
                     </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+                <div style={{ borderBottom: '1px solid var(--text-primary)' }}>
                     {projects.map((project) => (
                         <ProjectCard
                             key={project.id}

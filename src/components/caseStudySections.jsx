@@ -4,7 +4,7 @@ import React from 'react';
 // Every component takes the page's colour object `c` (cLight / cDark) so it follows the page theme.
 
 // Horizontal page gutter: 20px on phones, 64px from md up (matches the case study pages on desktop)
-export const GUTTER = 'px-5 md:px-16';
+export const GUTTER = 'px-6 md:px-12 lg:px-20 max-w-[1440px] mx-auto w-full';
 
 export const SectionLabel = ({ c, children, muted }) => (
   <span style={{ fontSize: 13, fontWeight: 600, color: muted ? c.muted : c.accent, letterSpacing: '0.26px', textTransform: 'uppercase' }}>
@@ -328,6 +328,40 @@ export const CaseStudyHero = ({ c, eyebrow, eyebrowRight, title, lede, meta, vis
   </section>
 );
 
+// At-a-glance summary placed right after the hero: up to three cards — Problem, What I did, Result.
+// Only the cards whose value is passed are rendered; with no values the section renders nothing.
+export const SummaryCards = ({ c, problem, whatIDid, result }) => {
+  const cards = [
+    ['Problem', problem],
+    ['What I did', whatIDid],
+    ['Result', result],
+  ].filter(([, value]) => Boolean(value));
+  if (cards.length === 0) return null;
+
+  const cols = cards.length === 3 ? 'md:grid-cols-3' : cards.length === 2 ? 'md:grid-cols-2' : '';
+  return (
+    <section className={`${GUTTER} pb-16 md:pb-24`}>
+      <div className={`grid grid-cols-1 ${cols} gap-4 md:gap-6`}>
+        {cards.map(([label, value], i) => (
+          <div
+            key={label}
+            style={{
+              backgroundColor: c.bgSubtle, border: `1px solid ${c.border}`, borderRadius: 20,
+              padding: 'clamp(24px, 3vw, 40px)', display: 'flex', flexDirection: 'column', gap: 20,
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
+              <span style={{ fontSize: 13, fontWeight: 600, color: c.primary, fontVariantNumeric: 'tabular-nums' }}>{String(i + 1).padStart(2, '0')}</span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: c.muted, letterSpacing: '0.52px', textTransform: 'uppercase' }}>{label}</span>
+            </div>
+            <p style={{ fontSize: 'clamp(20px, 2vw, 26px)', fontWeight: 600, color: c.primary, lineHeight: 1.3, letterSpacing: '-0.01em', margin: 0 }}>{value}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
 // paragraphs: [string], stats: [{ stat, label, desc }]
 export const OverviewSection = ({ c, label, title, paragraphs, stats }) => (
   <section className={`${GUTTER} py-16 md:py-20 flex flex-col lg:flex-row gap-12 lg:gap-16`} style={{ borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}` }}>
@@ -429,7 +463,7 @@ export const NextProjectSection = ({ c, navigate, title, subtitle, path }) => (
           backgroundColor: c.accent,
           border: 'none', cursor: 'pointer',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 24, color: '#ffffff',
+          fontSize: 24, color: c.bg,
           transition: 'opacity 0.15s',
         }}
         onMouseEnter={e => (e.currentTarget.style.opacity = '0.85')}

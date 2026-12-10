@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { cLight } from './caseStudyTheme';
 import {
-  CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
+  CaseStudyNav, CaseStudyHero, SummaryCards, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
   TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
 } from './caseStudySections';
@@ -89,6 +89,13 @@ const VerizonProjectInboxPage = () => {
           { label: 'SYSTEMS', value: 'Jira · Confluence · Spreadsheets · Email & Slack' },
         ]}
         visual={<InboxDiagram c={c} />}
+      />
+
+      {/* Summary cards reuse this page's own headlines. No Result card: the metrics here are targets, not measured results. */}
+      <SummaryCards
+        c={c}
+        problem="The teams had the talent. They lacked a shared way to see who owned what."
+        whatIDid="A per-person inbox on top of shared project state."
       />
 
       <OverviewSection

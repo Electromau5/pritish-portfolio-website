@@ -1,25 +1,26 @@
 // Colour tokens shared by the case study pages (light / dark).
+// Monochrome palette: warm cream surfaces, black text, no accent hue.
 
 export const cLight = {
-  primary:      '#1d2029',
-  secondary:    '#494c56',
-  muted:        '#64748b',
-  accent:       '#059669',
-  accentSubtle: '#e6fbf4',
-  border:       '#e2e8f0',
-  borderDark:   '#cbd5e1',
-  bg:           '#ffffff',
-  bgSubtle:     '#f8fafc',
+  primary:      '#111111',
+  secondary:    '#57534e',
+  muted:        '#78716c',
+  accent:       '#111111',
+  accentSubtle: '#f3efe7',
+  border:       '#e6e0d5',
+  borderDark:   '#d3cbbd',
+  bg:           '#faf7f2',
+  bgSubtle:     '#f3efe7',
 };
 
 export const cDark = {
   primary:      '#f4f4f4',
-  secondary:    '#848484',
-  muted:        '#848484',
-  accent:       '#34d399',
-  accentSubtle: '#1a1919',
-  border:       '#2c2b2b',
-  borderDark:   '#2c2b2b',
-  bg:           '#0f0e0e',
-  bgSubtle:     '#1a1919',
+  secondary:    '#a3a3a3',
+  muted:        '#8a8a8a',
+  accent:       '#f4f4f4',
+  accentSubtle: '#1c1c1c',
+  border:       '#2a2a2a',
+  borderDark:   '#3a3a3a',
+  bg:           '#0c0c0c',
+  bgSubtle:     '#161616',
 };

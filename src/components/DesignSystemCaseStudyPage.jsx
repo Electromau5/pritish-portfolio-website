@@ -3,7 +3,7 @@ import { useNavigate, useParams, Navigate } from 'react-router-dom';
 import { cLight } from './caseStudyTheme';
 import { getDesignSystem, designSystems } from '../data/designSystems';
 import {
-  GUTTER, Section, CaseStudyNav, CaseStudyHero, ProblemSection, PrinciplesSection, SolutionSection,
+  GUTTER, Section, CaseStudyNav, CaseStudyHero, SummaryCards, ProblemSection, PrinciplesSection, SolutionSection,
   NextProjectSection, CaseStudyFooter,
 } from './caseStudySections';
 
@@ -49,6 +49,13 @@ const DesignSystemCaseStudyPage = () => {
           ]}
         />
       </div>
+
+      {/* Summary cards reuse the fields this page already renders (why.title, summary). No Result card: these are drafts and several outcomes are still "To confirm". */}
+      <SummaryCards
+        c={c}
+        problem={ds.why.title}
+        whatIDid={ds.summary}
+      />
 
       <ProblemSection
         c={c}

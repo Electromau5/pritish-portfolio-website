@@ -37,10 +37,11 @@ const AboutSection = () => {
     return (
         <section
             id="section-1"
-            style={{ backgroundColor: 'var(--bg-subtle)', borderTop: '1px solid var(--border-subtle)', paddingTop: 96, paddingBottom: 96 }}
+            className="py-24 md:py-36"
+            style={{ backgroundColor: 'var(--bg-page)', borderTop: '1px solid var(--border-subtle)' }}
         >
             <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-                <div className="grid md:grid-cols-[1.4fr_1fr] gap-16 items-start">
+                <div className="grid md:grid-cols-[1.4fr_1fr] gap-16 lg:gap-24 items-start">
 
                     {/* Left: bio */}
                     <div>
@@ -52,12 +53,12 @@ const AboutSection = () => {
                         </p>
                         <h2
                             style={{
-                                fontSize: 'clamp(28px, 3.5vw, 44px)',
+                                fontSize: 'clamp(36px, 4.6vw, 60px)',
                                 fontWeight: 600,
                                 color: 'var(--text-primary)',
-                                lineHeight: 1.1,
-                                letterSpacing: '-0.88px',
-                                marginBottom: 32,
+                                lineHeight: 1.06,
+                                letterSpacing: '-0.03em',
+                                marginBottom: 40,
                             }}
                         >
                             Six years from enterprise systems to shipped AI products.
@@ -78,25 +79,19 @@ const AboutSection = () => {
                         <button
                             onClick={() => document.getElementById('section-3')?.scrollIntoView({ behavior: 'smooth' })}
                             style={{
-                                padding: '12px 24px',
-                                backgroundColor: 'transparent',
-                                color: 'var(--text-primary)',
-                                fontSize: 14,
+                                padding: '14px 28px',
+                                backgroundColor: 'var(--button-bg)',
+                                color: 'var(--button-text)',
+                                fontSize: 15,
                                 fontWeight: 500,
                                 borderRadius: 999,
-                                border: '1px solid var(--text-primary)',
+                                border: '1px solid var(--button-bg)',
                                 cursor: 'pointer',
                                 lineHeight: 1.4,
-                                transition: 'background-color 0.15s, color 0.15s',
+                                transition: 'background-color 0.15s',
                             }}
-                            onMouseEnter={e => {
-                                e.currentTarget.style.backgroundColor = 'var(--text-primary)';
-                                e.currentTarget.style.color = 'var(--text-inverse)';
-                            }}
-                            onMouseLeave={e => {
-                                e.currentTarget.style.backgroundColor = 'transparent';
-                                e.currentTarget.style.color = 'var(--text-primary)';
-                            }}
+                            onMouseEnter={e => { e.currentTarget.style.backgroundColor = 'var(--button-bg-hover)'; }}
+                            onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'var(--button-bg)'; }}
                         >
                             View my work
                         </button>

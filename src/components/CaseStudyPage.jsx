@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { cLight } from './caseStudyTheme';
 import {
-  CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
+  CaseStudyNav, CaseStudyHero, SummaryCards, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
   TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
 } from './caseStudySections';
@@ -69,6 +69,13 @@ const CaseStudyPage = () => {
           { label: 'PLATFORM', value: 'Web app · analytics dashboard' },
         ]}
         visual={<ConceptScreen c={c} />}
+      />
+
+      {/* Summary cards reuse this page's own headlines. No Result card: this is a concept with pilot targets, not measured results. */}
+      <SummaryCards
+        c={c}
+        problem="Educators have the data. They lack a shared way to read it."
+        whatIDid="One workspace from signal to documented action."
       />
 
       <OverviewSection

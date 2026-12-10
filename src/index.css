@@ -14,25 +14,33 @@
 
 @layer base {
   :root {
-    --bg-page: #fbfbf9;
-    --bg-subtle: #f4f3f0;
-    --bg-inverse: #121212;
-    --text-primary: #1a1a1a;
-    --text-secondary: #6e6e6b;
-    --text-tertiary: #9a9a96;
-    --text-inverse: #fafaf8;
-    --border-subtle: #e7e6e2;
+    --bg-page: #faf7f2;
+    --bg-subtle: #f3efe7;
+    --bg-inverse: #111111;
+    --text-primary: #111111;
+    --text-secondary: #57534e;
+    --text-tertiary: #8a847b;
+    --text-inverse: #ffffff;
+    --border-subtle: #e6e0d5;
+    --accent: #111111;
+    --button-bg: #111111;
+    --button-text: #ffffff;
+    --button-bg-hover: #333333;
   }
 
   html.dark {
-    --bg-page: #040406;
-    --bg-subtle: #0b0c0f;
-    --bg-inverse: #ededed;
-    --text-primary: #e5e5e5;
-    --text-secondary: #919194;
-    --text-tertiary: #656569;
-    --text-inverse: #050507;
-    --border-subtle: #18191d;
+    --bg-page: #0c0c0c;
+    --bg-subtle: #161616;
+    --bg-inverse: #f4f4f4;
+    --text-primary: #f4f4f4;
+    --text-secondary: #a3a3a3;
+    --text-tertiary: #737373;
+    --text-inverse: #0c0c0c;
+    --border-subtle: #2a2a2a;
+    --accent: #f4f4f4;
+    --button-bg: #f4f4f4;
+    --button-text: #0c0c0c;
+    --button-bg-hover: #d4d4d4;
   }
 
   html,

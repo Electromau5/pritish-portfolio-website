@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { cLight } from './caseStudyTheme';
 import {
-  CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
+  CaseStudyNav, CaseStudyHero, SummaryCards, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
   TargetMetricsSection, NextProjectSection, Section, GUTTER,
 } from './caseStudySections';
@@ -75,6 +75,13 @@ const HandsAICaseStudyPage = () => {
             </div>
           </div>
         }
+      />
+
+      {/* Summary cards reuse this page's own headlines. No Result card: the metrics here are targets / unverified. */}
+      <SummaryCards
+        c={c}
+        problem="Risk was in the data. Nobody could see it in time."
+        whatIDid="An explained morning queue and a caseload you can question."
       />
 
       <OverviewSection
