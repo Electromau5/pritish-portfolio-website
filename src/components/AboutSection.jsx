@@ -60,18 +60,18 @@ const AboutSection = () => {
                                 marginBottom: 32,
                             }}
                         >
-                            A decade of designing enterprise applications.
+                            Six years from enterprise systems to shipped AI products.
                         </h2>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 20, marginBottom: 40 }}>
                             <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
-                                I began my career in enterprise design at Verizon, focusing on large-scale systems that serve complex workflows and use-cases. At the DOE, I shifted toward Enterprise AI, where the role of design expanded beyond usability to shaping how people work with intelligent systems.
+                                I started in enterprise design at Verizon, building for complex, regulated workflows — then moved into AI at the NYC Department of Education, NYCERS, and CMA Global, where design stopped being about usability and started being about how people work with intelligent systems.
                             </p>
                             <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
-                                My belief has evolved: the best AI doesn't feel like AI — it feels human. It guides, supports, and empowers without overwhelming. Human-AI collaboration should enhance decision-making, not replace it.
+                                Along the way I stopped handing off mockups. Now I design in Figma, build the design system from zero, and implement with AI-assisted tooling (Claude Code, Cursor) through to deployed software. Shipped products include GuardRail AI (AI trust and safety), Token Intelligence (design-system governance), and Bakufu (AI agent fleet governance).
                             </p>
                             <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
-                                I focus on designing AI-powered tools that are scalable, intuitive, and grounded in user research. By collaborating closely with engineers, I ensure these systems meet real needs while staying adaptable in fast-moving environments.
+                                My conviction: enterprise AI adoption is a design problem. Operators don't distrust AI because it's new — they distrust it because they can't verify it. So I design the trust layer: transparent reasoning, human-in-the-loop review, confidence signals, audit trails. The best AI doesn't replace judgment; it earns it.
                             </p>
                         </div>
 

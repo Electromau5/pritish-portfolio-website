@@ -1,0 +1,49 @@
+{
+  "slug": "hands-ai",
+  "figmaUrl": "https://www.figma.com/design/3VHOm6u72jABRY24G3HLdJ/CMA-Global---Emma---AI-Chatbot?node-id=7385-2",
+  "artDirection": "Warm Compass: cream and sage surfaces with deep teal ink, warm coral for attention and gentle plum for AI; rounded Figtree and Nunito Sans type; Emma is a small abstract compass mark; the signature is the morning queue as family cards with soft risk halos and a why-Emma-flagged-this drawer with low confidence labelled.",
+  "screens": [
+    {
+      "name": "Splash",
+      "file": "/images/hands-ai/prototype/01-splash.png",
+      "nodeId": "7387:10",
+      "caption": "Emma opens on a calm compass mark with orbiting dots and the promise that Emma prioritizes and the caseworker decides."
+    },
+    {
+      "name": "Home — Today",
+      "file": "/images/hands-ai/prototype/02-home-today.png",
+      "nodeId": "7389:15",
+      "caption": "The morning queue is a stack of family cards with risk halos, and the top card opens a plain-language drawer explaining why Emma flagged it."
+    },
+    {
+      "name": "Family Detail",
+      "file": "/images/hands-ai/prototype/03-family-detail.png",
+      "nodeId": "7391:124",
+      "caption": "Possible factors are shown with confidence meters, a weekly contact chart and a confirm-the-interpretation card, never a verdict."
+    },
+    {
+      "name": "Ask Emma",
+      "file": "/images/hands-ai/prototype/04-ask-emma.png",
+      "nodeId": "7393:193",
+      "caption": "Emma shows how she read a natural-language question, flags the ambiguous phrase, and waits for confirmation before searching."
+    },
+    {
+      "name": "Search Results",
+      "file": "/images/hands-ai/prototype/05-search-results.png",
+      "nodeId": "7394:269",
+      "caption": "Results are ranked with confidence labels, and a partial-results banner and a dashed low-confidence row show what Emma could not verify."
+    },
+    {
+      "name": "Team View",
+      "file": "/images/hands-ai/prototype/06-team-view.png",
+      "nodeId": "7395:406",
+      "caption": "The supervisor sees counts, review progress and a fairness check by group, without ranking caseworkers or exposing family details."
+    },
+    {
+      "name": "Privacy & Fairness",
+      "file": "/images/hands-ai/prototype/07-privacy-fairness.png",
+      "nodeId": "7396:502",
+      "caption": "A plain-language note lists what Emma looks at, what she never uses, how fairness is checked and the controls caseworkers keep."
+    }
+  ]
+}

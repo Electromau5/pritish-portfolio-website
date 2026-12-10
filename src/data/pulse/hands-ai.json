@@ -1,0 +1,1042 @@
+{
+ "id": "18794d65-f0f6-41cc-8217-edb74b06e1f8",
+ "name": "HANDS AI",
+ "hypothesis": {
+  "problem": "Caseworkers manage large, complex caseloads of vulnerable families across fragmented systems, where risk is invisible until it has already escalated. They spend their limited time hunting through disconnected records to reconstruct who needs attention, instead of intervening. There is no reliable way to know each morning which families are trending toward a negative outcome, and no fast way to ask a plain-language question of their own data \u2014 so families slip through the cracks not for lack of skill, but for lack of visibility and time.",
+  "segments": [],
+  "solution": "HANDS AI is an AI assistant \u2014 Emma \u2014 that transforms how caseworkers manage complex caseloads. It continuously analyzes participant data to predict which families are at highest risk of negative outcomes and surfaces them before problems escalate. Each morning Emma delivers a prioritized queue of families needing attention with a clear explanation for every flag, and caseworkers can ask questions of their entire caseload in natural language instead of navigating fragmented systems \u2014 turning reactive record-keeping into proactive, focused care.",
+  "hook": "Every morning, know which families need you most \u2014 and exactly why \u2014 and ask your whole caseload anything in plain language.",
+  "antiCustomer": "Programs with caseloads small enough that a caseworker can hold every family in their head and review them manually, and organizations without integrated participant data for Emma to analyze \u2014 where there simply aren't enough signals to predict risk or search across."
+ },
+ "advantage": {
+  "capability": "HANDS AI pairs two purpose-built capabilities: a risk-prediction engine that scores every family from engagement patterns, approaching deadlines, and behavioral signals and explains why each is flagged; and a natural-language search layer that interprets a caseworker's plain-language question and returns precisely relevant results across otherwise fragmented systems. It is designed for the specific shape of social-services casework \u2014 explainable, prevention-first, and query-driven \u2014 not a generic CRM bent to fit.",
+  "motivation": "In this work, an unseen risk isn't a missed KPI \u2014 it's a child's missed recertification, a family that disengages, an outcome that could have been prevented. Caseworkers are capable and overloaded; the scarce resource is attention. Directing that attention to the right families earlier is the difference between reacting to crises and preventing them.",
+  "insight": "The signals that predict a family's negative outcome are already flowing through the data \u2014 missed appointments, dropping engagement, deadlines quietly approaching. They were just never surfaced as a prioritized, explained queue, and never made answerable in plain language. Caseworkers were spending their expertise on hunting and navigating instead of on helping."
+ },
+ "principles": [
+  "Explain every flag \u2014 a family is never surfaced without a clear, human-readable reason",
+  "Prevention over reaction \u2014 surface risk before it escalates, not after",
+  "Meet caseworkers in plain language \u2014 ask questions the way you'd ask a colleague",
+  "Emma prioritizes, the caseworker decides \u2014 the assistant recommends, the human judges",
+  "Protect the family \u2014 dignity, privacy, and fairness in every prediction",
+  "Outcome > Output"
+ ],
+ "clickTest": {
+  "riskiestAssumption": "Caseworkers will trust Emma's risk queue and explanations enough to actually reprioritize their day around it \u2014 rather than dismissing the scores and working their caseload the way they always have \u2014 and the flagged families will genuinely be the ones heading toward negative outcomes.",
+  "testMethod": "Run Emma's prioritized queue for a cohort of caseworkers over eight to twelve weeks alongside business-as-usual, logging which families were flagged and why, which flags caseworkers acted on, and the outcomes for flagged vs. unflagged families \u2014 with caseworkers always making the final call.",
+  "successMetric": "Flagged families are meaningfully more likely to have been heading toward a negative outcome, caseworkers act on the queue on most mornings, and earlier intervention on flagged families measurably improves engagement or prevents missed deadlines versus the baseline."
+ },
+ "blueprint": {
+  "milestones": [
+   "Unify fragmented participant data into a model Emma can analyze and search",
+   "Ship the risk-prediction engine scoring every family from engagement, deadlines, and behavioral signals",
+   "Deliver the explainable morning queue \u2014 prioritized families each with a clear 'why flagged'",
+   "Launch natural-language search that interprets caseworker questions across the full caseload",
+   "Add the supervisor team view and validate predictions and fairness against real outcomes"
+  ],
+  "blockers": [
+   "Earning caseworker trust in risk scores through consistently accurate, explainable flags",
+   "Integrating fragmented, inconsistent source systems into one reliable participant model",
+   "Ensuring fairness, privacy, and dignity \u2014 avoiding biased or stigmatizing predictions"
+  ],
+  "timelineNotes": "Sequenced to earn trust before scale: the explainable morning queue must prove itself against real outcomes before caseworkers reorganize their day around it. Risk prediction ships before broad search because a wrong, unexplained flag erodes trust fastest, and trust is the whole product. The supervisor view and formal fairness validation come once the frontline loop is proven, so team-level decisions rest on signals caseworkers already believe."
+ },
+ "journey": {
+  "persona": "Alicia Torres, Family Support Specialist carrying a caseload of ~25 families",
+  "goal": "Start each day knowing which families are at highest risk and why, and get answers about her caseload instantly \u2014 so her limited hours reach the families who need her most, before problems escalate.",
+  "stages": [
+   {
+    "id": "88801136-c890-48b5-9e09-f07f6f9ac559",
+    "name": "Morning triage",
+    "steps": [
+     "Alicia logs in to plan her day across 25 families",
+     "She skims notes, calendars, and multiple systems to guess who needs attention",
+     "She relies on memory and gut feel to decide her priorities",
+     "She hopes she isn't overlooking a family quietly slipping"
+    ],
+    "emotion": "Overwhelmed and uncertain where to start",
+    "painPoints": [
+     "No reliable signal for who is actually at highest risk today",
+     "Priorities depend on memory and whoever contacted her last",
+     "Quietly disengaging families are invisible until crisis"
+    ],
+    "opportunities": [
+     "A prioritized morning queue of the families needing attention",
+     "A clear, plain-language reason for each flagged family"
+    ]
+   },
+   {
+    "id": "0c09865c-d00d-4567-8f6a-2536433b7b5b",
+    "name": "Understanding why a family is flagged",
+    "steps": [
+     "Alicia sees a family flagged as high risk",
+     "She digs through records to understand what's driving the concern",
+     "She reconstructs the story from scattered appointment and engagement data"
+    ],
+    "emotion": "Wanting to trust it but needing to see the reasoning",
+    "painPoints": [
+     "A score with no explanation is easy to dismiss",
+     "Reconstructing the 'why' means hunting across systems",
+     "Hard to act confidently without understanding the driver"
+    ],
+    "opportunities": [
+     "Every flag comes with its contributing signals spelled out",
+     "One glance shows why this family, why now"
+    ]
+   },
+   {
+    "id": "27c912cd-056e-4994-bd81-5863bafbd299",
+    "name": "Finding families that match a concern",
+    "steps": [
+     "Alicia needs all families with missed appointments in the last 90 days",
+     "She exports data and builds a manual filter or spreadsheet",
+     "She separately checks who has a child turning one without scheduled recertification"
+    ],
+    "emotion": "Frustrated by rigid, fragmented tools",
+    "painPoints": [
+     "Answering a simple question means navigating multiple systems",
+     "Rigid screens can't express the query she actually has",
+     "Deadline-driven needs (recert, milestones) are easy to miss"
+    ],
+    "opportunities": [
+     "Ask in plain language and get precise results instantly",
+     "Catch approaching deadlines before they're missed"
+    ]
+   },
+   {
+    "id": "63a15366-0444-4a10-9f47-781596e772fb",
+    "name": "Reaching and supporting families",
+    "steps": [
+     "Alicia prioritizes outreach to the highest-risk families first",
+     "She schedules visits and nudges upcoming recertifications",
+     "She documents interactions back into the systems"
+    ],
+    "emotion": "Purposeful \u2014 her time is going to the right places",
+    "painPoints": [
+     "Without prioritization, effort is spread thin and reactive",
+     "Documentation is duplicated across tools",
+     "Hard to tell whether early outreach actually helped"
+    ],
+    "opportunities": [
+     "Focus outreach where risk is highest and earliest",
+     "Close the loop so the queue reflects her actions"
+    ]
+   },
+   {
+    "id": "052f80b6-41d5-41ef-832c-83b3b300553d",
+    "name": "Reflecting and staying ahead",
+    "steps": [
+     "At day's end Alicia checks whether any family slipped her attention",
+     "She worries about the ones she didn't get to",
+     "She wonders whether tomorrow's picture will be accurate"
+    ],
+    "emotion": "Relieved when nothing was missed, anxious when unsure",
+    "painPoints": [
+     "No confidence the whole caseload's risk is accounted for",
+     "Fear of an invisible family heading toward crisis",
+     "Each day restarts the manual triage from scratch"
+    ],
+    "opportunities": [
+     "A trustworthy, continuously-updated view of caseload risk",
+     "Confidence that rising risk will surface tomorrow morning"
+    ]
+   }
+  ]
+ },
+ "empathyMap": {
+  "says": [
+   "\"Who on my caseload needs me most today?\"",
+   "\"Okay, but why is this family flagged?\"",
+   "\"Show me everyone with a missed appointment lately.\"",
+   "\"Which kids are turning one and still need recertification?\"",
+   "\"I don't want to find out too late.\""
+  ],
+  "thinks": [
+   "Someone is quietly slipping and I can't see it yet",
+   "A score I can't explain isn't one I'll act on",
+   "I'm spending my day hunting instead of helping",
+   "If I miss a deadline, a family loses services",
+   "I have the skills \u2014 I just can't see everything at once"
+  ],
+  "does": [
+   "Triages 25 families from memory and gut each morning",
+   "Digs across systems to reconstruct a family's story",
+   "Builds spreadsheets to answer simple caseload questions",
+   "Prioritizes whoever contacted her most recently"
+  ],
+  "feels": [
+   "Overwhelmed by caseload size and fragmented tools",
+   "Anxious about invisible, escalating risk",
+   "Frustrated by rigid systems that can't answer her questions",
+   "Protective of the families in her care"
+  ],
+  "pains": [
+   "No reliable signal for who is at highest risk today",
+   "Flags without explanations she can trust and act on",
+   "Simple questions require navigating fragmented systems",
+   "Approaching deadlines slip by unnoticed"
+  ],
+  "gains": [
+   "A prioritized, explained morning queue",
+   "Plain-language answers about her whole caseload",
+   "Early warning before problems escalate",
+   "Confidence her time reaches the right families first"
+  ]
+ },
+ "persona": {
+  "name": "Alicia Torres",
+  "role": "Family Support Specialist (Home Visitor)",
+  "age": "35",
+  "location": "Louisville, KY",
+  "quote": "I don't need a system to tell me a family is in crisis \u2014 I need it to tell me who's heading there, and why, while I can still help.",
+  "bio": "Alicia has spent eight years as a home-visiting family support specialist, carrying a caseload of around 25 families with young children. She's skilled, deeply committed, and chronically short on time \u2014 every morning she reconstructs her priorities from memory, scattered notes, and a handful of disconnected systems, hoping she isn't overlooking a family quietly disengaging. She's been burned by finding out too late: a missed recertification that cost a family services, an appointment pattern that only looked alarming in hindsight. What she wants isn't a smarter dashboard to learn; it's an assistant that watches the whole caseload with her, tells her who needs attention and why, and lets her ask a straight question and get a straight answer \u2014 so her expertise goes to the families instead of to the hunt.",
+  "goals": [
+   "Reach the highest-risk families before problems escalate",
+   "Understand why a family is flagged so she can act with confidence",
+   "Answer questions about her caseload without wrestling systems",
+   "Never let an approaching deadline or milestone slip unseen"
+  ],
+  "frustrations": [
+   "Risk is invisible until a family is already in crisis",
+   "Risk scores without explanations she can trust",
+   "Fragmented systems that can't answer a simple question",
+   "Triaging 25 families from memory every single morning"
+  ],
+  "behaviors": [
+   "Reconstructs her priorities from memory and notes each day",
+   "Cross-checks multiple systems to understand one family",
+   "Builds manual spreadsheets to filter her caseload",
+   "Prioritizes by recency of contact rather than true risk"
+  ],
+  "tools": [
+   "Case management system",
+   "Spreadsheets",
+   "Calendar",
+   "Phone",
+   "Email",
+   "Paper notes",
+   "Mileage log"
+  ],
+  "motivations": [
+   "Preventing negative outcomes for vulnerable families",
+   "Being the caseworker who catches things early",
+   "Spending her hours helping, not hunting",
+   "Keeping families enrolled and on track"
+  ],
+  "personality": [
+   "Compassionate",
+   "Diligent",
+   "Resourceful",
+   "Skeptical of black boxes",
+   "Protective"
+  ],
+  "photoUrl": "",
+  "photoCredit": null
+ },
+ "personas": [
+  {
+   "id": "db6a03f3-6d98-4682-9727-59621e1d844e",
+   "label": "Frontline caseworkers & home visitors",
+   "type": "primary",
+   "description": "Family support specialists who each carry a caseload of families and are responsible for engagement, appointments, milestones, and recertification deadlines. They are the ones who must decide, every day, where their limited hours go.",
+   "painPoint": "Risk is buried across fragmented systems and only becomes visible once a family is already in crisis. They can't quickly see who's trending downward or ask a simple question of their caseload without clicking through rigid screens.",
+   "resolution": "A prioritized morning queue that surfaces the highest-risk families with a plain explanation for each, plus natural-language search across their whole caseload \u2014 so their time goes to the families who need it most, earlier.",
+   "name": "Alicia Torres",
+   "role": "Family Support Specialist (home visitor) at a HANDS home-visiting program run out of a county health department",
+   "age": "35",
+   "location": "Louisville, KY",
+   "bio": "Alicia has spent eight years as a home visitor and carries about 25 families with young children. Each morning she rebuilds her priorities from memory, paper notes and the state data system, and she usually calls whoever contacted her last. She has learned about risk too late twice: a missed recertification that cost a family services, and a run of missed appointments that only looked alarming afterwards.",
+   "adoptionStage": "mainstream",
+   "quote": "I don't need a system to tell me a family is in crisis. I need it to tell me who's heading there, and why, while I can still help.",
+   "motivations": [
+    "Wants to reach a family the week their engagement starts dropping, not after they disengage",
+    "Wants fewer hours spent exporting and filtering records, more hours in homes",
+    "Wants no more recertifications missed because a child's first birthday crept up unseen",
+    "Will use Emma only if it explains each flag well enough that she can defend acting on it to her supervisor"
+   ],
+   "techComfort": "Moderate. She uses the state data system, Excel and her phone every day, but she learned them by repetition, not exploration. She will not read a manual or configure filters; anything that takes more than one plain question or one tap from the queue gets skipped on a busy morning.",
+   "skills": [
+    "Reading a family's situation in a home visit that no record captures",
+    "Building trust with parents who are wary of agencies",
+    "Knowing program rules on recertification and milestone deadlines by heart"
+   ],
+   "tools": [
+    "The program's mandated state participant data system (name not given in the project)",
+    "A personal Excel tracker of her 25 families, rebuilt from exports",
+    "Outlook calendar for visits and recertification dates",
+    "Paper visit notes and a mileage log kept in her car"
+   ],
+   "activities": [
+    "Planning the day's visits and calls each morning",
+    "Driving to and conducting home visits",
+    "Documenting each visit in the state system, often at night",
+    "Chasing recertification paperwork and milestone screenings",
+    "Weekly case review with her supervisor"
+   ],
+   "scenarios": [
+    "Monday morning, 25 families, no clear signal of who needs her first",
+    "A family has missed three appointments over 60 days and nobody has connected the pattern",
+    "A child turns one next month and recertification is not scheduled",
+    "Her supervisor asks which families had missed appointments in the last 90 days and she has to export and filter by hand"
+   ],
+   "preconceptions": [
+    "Risk scores she cannot see the reasons for are guesses, and she will ignore them",
+    "New systems mean more data entry on top of the old system, not less",
+    "Search in case systems fails unless you know the exact field names",
+    "Her own judgment from home visits beats any model built on records"
+   ],
+   "diversity": [
+    "New caseworkers rely on the system more because they lack the memory of each family that veterans have",
+    "Caseloads range in size, and the pain grows sharply above about 20 families (estimate)",
+    "Rural home visitors spend more of the day driving, so morning planning time is shorter",
+    "Some caseworkers document the same day, others days later, so the data Emma reads is fresher for some caseloads than others"
+   ],
+   "behaviors": [
+    "Rebuilds her priority list each morning from memory, notes and the state system",
+    "Opens several screens in the state system to piece together one family's story",
+    "Exports caseload data to Excel to answer questions the system cannot",
+    "Calls families in order of most recent contact, not risk"
+   ],
+   "frustrations": [
+    "Risk only shows up in the records once a family is already in crisis",
+    "She cannot see who is trending downward across 25 families at a glance",
+    "Asking a simple question of her caseload means clicking through rigid screens or exporting to Excel",
+    "Deadlines like recertifications are tracked in her head and her calendar, not by the system"
+   ],
+   "goals": [
+    "Reach the highest-risk families before problems escalate",
+    "Understand why a family is flagged so she can act with confidence",
+    "Answer questions about her caseload without wrestling systems",
+    "Never let an approaching deadline or milestone slip unseen"
+   ],
+   "personality": [
+    "Compassionate",
+    "Diligent",
+    "Resourceful",
+    "Skeptical of black boxes",
+    "Protective"
+   ],
+   "photoUrl": "",
+   "draft": true
+  },
+  {
+   "id": "7cb4f97e-81aa-4bf4-a4df-8ec3b2a18303",
+   "label": "Supervisors & program managers",
+   "type": "secondary",
+   "description": "Supervisors accountable for outcomes across a team of caseworkers and for program-level performance, deadlines, and compliance.",
+   "painPoint": "They lack an early, explainable view of where risk is concentrating across the team, and rely on lagging reports that reveal problems only after outcomes have already slipped.",
+   "resolution": "A team-level view of risk and workload built from the same explainable signals caseworkers see \u2014 so supervisors can target support and catch escalation trends before they become outcomes.",
+   "name": "Denise Caldwell",
+   "role": "Program Supervisor for a team of home visitors in a county health department's HANDS program",
+   "age": "48",
+   "location": "Lexington, KY",
+   "bio": "Denise was a home visitor for ten years before moving into supervision, and now oversees eight caseworkers and about 200 families (estimate). She learns where risk is building from monthly reports and weekly case reviews, both of which describe what already happened. When the state flags a missed recertification or a drop in enrollment, she has to trace it back caseworker by caseworker.",
+   "adoptionStage": "early-adopter",
+   "quote": "By the time it shows up in my monthly report, the family's already gone. I want to see it while my team can still do something.",
+   "motivations": [
+    "Wants to see which caseworker's caseload is heating up before it shows in monthly numbers",
+    "Wants fewer surprises in state compliance reviews on recertification and milestone deadlines",
+    "Wants case reviews spent on the families at risk, not on reading through every case",
+    "Needs every flag explained so she can defend reassigning work or visits to her team and to program leadership"
+   ],
+   "techComfort": "Moderate to high for reporting, low for configuring. She reads Excel and dashboard reports fluently and is comfortable in the state system, but she will not build queries or reports herself; she expects views to arrive ready-made.",
+   "skills": [
+    "Reflective supervision and running weekly case reviews",
+    "Spotting burnout or overload in a caseworker before it shows in the numbers",
+    "Knowing state program requirements and what triggers a compliance finding"
+   ],
+   "tools": [
+    "Monthly program reports exported from the state participant data system",
+    "A team workload tracker in Excel, updated by hand",
+    "Weekly one-on-one case review notes",
+    "Email and phone check-ins with caseworkers in the field"
+   ],
+   "activities": [
+    "Weekly case reviews with each caseworker",
+    "Reading and reconciling monthly program and compliance reports",
+    "Rebalancing caseloads when a caseworker leaves or gets overloaded",
+    "Answering program leadership and state questions about outcomes and deadlines"
+   ],
+   "scenarios": [
+    "A monthly report shows recertifications slipped for one caseworker, weeks after the deadlines passed",
+    "A caseworker goes on leave and Denise has to decide which of her families need coverage first",
+    "Program leadership asks why enrollment dropped last quarter and she has to rebuild the story from exports",
+    "In case review she has 30 minutes and cannot tell which of 25 families to discuss"
+   ],
+   "preconceptions": [
+    "Dashboards show what happened last month, not what is about to happen",
+    "A risk model that cannot explain itself will be challenged by her caseworkers and by families' advocates",
+    "Predictive tools can be unfair to families, and she will be the one answering for it",
+    "Her caseworkers already have too many systems, and one more will lower documentation quality"
+   ],
+   "diversity": [
+    "Supervisors who still carry a small caseload of their own have less time for team-level review",
+    "Team sizes vary, and the reporting gap widens as teams grow",
+    "Some programs answer to state compliance reviews more often than others, which changes what she watches first",
+    "Newer supervisors promoted from within know the families well; supervisors hired from outside depend more on reports"
+   ],
+   "behaviors": [
+    "Reads monthly program reports and works backwards to the caseworker behind each problem",
+    "Keeps a manual Excel tracker of each caseworker's load and open deadlines",
+    "Asks caseworkers in case review who they are worried about, then relies on their memory",
+    "Rebalances caseloads after a problem surfaces, not before"
+   ],
+   "frustrations": [
+    "Reports show where risk was, weeks after outcomes slipped",
+    "No single view of where risk is concentrating across her team",
+    "Cannot tell whether a caseworker's load is heavy because of family count or family risk",
+    "Case reviews run on caseworker memory instead of shared, explained signals"
+   ],
+   "photoUrl": "",
+   "draft": true
+  }
+ ],
+ "competitors": [
+  {
+   "id": "37cf2a6c-dcf5-491c-bc2f-dffc24fe6857",
+   "name": "Bonterra (Apricot / ETO)",
+   "website": "bonterratech.com",
+   "description": "A widely used case-management platform for social-services and nonprofit programs, strong at data collection, forms, and outcome reporting. It is a system of record, not a predictive assistant \u2014 it stores and reports on participant data but doesn't proactively surface which families are heading toward a negative outcome or answer plain-language questions.",
+   "features": [
+    "Participant case records and forms",
+    "Outcome tracking and reporting",
+    "Program and grant management",
+    "Configurable data collection"
+   ],
+   "targetMarket": "Nonprofits and social-services programs managing participants and outcomes",
+   "painPoints": [
+    "Reactive record-keeping, not predictive risk",
+    "Reporting is lagging, not an early-warning queue",
+    "No natural-language search across the caseload",
+    "Risk insight depends on manual analysis"
+   ],
+   "pricing": "Enterprise SaaS licensing",
+   "positioning": "Strong system of record; not a predictive, explainable assistant"
+  },
+  {
+   "id": "cecd42f3-dfd1-4789-a4f4-783571894540",
+   "name": "Casebook",
+   "website": "casebook.net",
+   "description": "A modern, human-services case-management platform focused on usable records, intake, and workflows for caseworkers. More contemporary than legacy tools, but still centered on managing records rather than predicting risk or interpreting natural-language questions across fragmented data.",
+   "features": [
+    "Person-centered case records",
+    "Intake and workflow management",
+    "Reporting and analytics",
+    "Modern, usable interface"
+   ],
+   "targetMarket": "Human-services agencies and caseworkers",
+   "painPoints": [
+    "Workflow and records focus, limited prediction",
+    "No explainable morning risk queue",
+    "Search is structured, not conversational",
+    "Early-warning insight isn't the core design"
+   ],
+   "pricing": "SaaS licensing",
+   "positioning": "Usable modern case management; not risk-predictive or query-driven"
+  },
+  {
+   "id": "ef257842-bc87-4a82-99e6-5c178948bc57",
+   "name": "Salesforce Public Sector / Nonprofit Cloud",
+   "website": "salesforce.com",
+   "description": "A powerful, configurable CRM platform adapted for public-sector and nonprofit case management, with add-on AI (Einstein). Capable and extensible, but it must be heavily configured for a specific program, and out of the box it offers no home-visiting risk model or caseworker-tuned natural-language search.",
+   "features": [
+    "Configurable case and program management",
+    "Add-on AI/analytics (Einstein)",
+    "Integrations and automation",
+    "Enterprise scale and governance"
+   ],
+   "targetMarket": "Larger agencies with resources to configure a CRM platform",
+   "painPoints": [
+    "Heavy configuration and cost to fit a specific program",
+    "No domain-tuned family risk model out of the box",
+    "AI is generic, not explainable casework prioritization",
+    "Complexity for frontline caseworkers"
+   ],
+   "pricing": "Per-seat licensing + implementation services",
+   "positioning": "Powerful configurable platform; not a domain-native predictive assistant"
+  },
+  {
+   "id": "793b8837-e1a7-4751-a2ab-9320e1154d75",
+   "name": "Legacy state system + spreadsheets (status quo)",
+   "website": "n/a",
+   "description": "The incumbent reality for many programs: a mandated legacy data system plus caseworkers' own spreadsheets, notes, and memory. Reliable as a record but fragmented and entirely reactive \u2014 risk is invisible until crisis, and answering a simple question means exporting and filtering by hand.",
+   "features": [
+    "Mandated system of record",
+    "Familiar to long-tenured staff",
+    "No new tool to adopt",
+    "Flexible per-caseworker workarounds"
+   ],
+   "targetMarket": "The program's own current operations",
+   "painPoints": [
+    "Fragmented; no unified caseload view",
+    "Purely reactive \u2014 no risk prediction",
+    "Simple questions require manual export and filtering",
+    "Approaching deadlines slip through unseen"
+   ],
+   "pricing": "Sunk cost + hidden cost in missed outcomes",
+   "positioning": "Entrenched and reactive; the root of the visibility problem"
+  },
+  {
+   "id": "3ede3a4a-8b3d-4e76-8d48-e8baefb917c6",
+   "name": "Generic BI dashboards (Tableau / Power BI)",
+   "website": "n/a",
+   "description": "Business-intelligence tools layered over program data to build reports and dashboards. Useful for aggregate program metrics, but built for analysts, not caseworkers \u2014 they don't produce a per-family explainable risk queue and can't be asked a plain-language question about an individual caseload.",
+   "features": [
+    "Dashboards and visualizations",
+    "Aggregate program reporting",
+    "Data connectors",
+    "Drill-down analytics"
+   ],
+   "targetMarket": "Program analysts and administrators",
+   "painPoints": [
+    "Analyst-oriented, not caseworker-facing",
+    "Aggregate metrics, not per-family explained risk",
+    "No natural-language querying of a caseload",
+    "Requires setup and interpretation to be useful daily"
+   ],
+   "pricing": "Per-seat BI licensing",
+   "positioning": "Good for aggregate reporting; not a frontline predictive assistant"
+  }
+ ],
+ "importanceMatrix": {
+  "items": [
+   {
+    "id": "7055bd79-ea51-45bf-ae3a-3d46cb7ec2bd",
+    "label": "Per-family risk score",
+    "description": "A risk score for every family from engagement patterns, deadlines, and behavioral signals",
+    "importance": 0.98,
+    "solutionEffectiveness": 0.88
+   },
+   {
+    "id": "f73d0921-90ba-4b90-b8df-3435fbcc28e8",
+    "label": "Explainable flags",
+    "description": "A clear, human-readable reason for why each family is flagged",
+    "importance": 0.97,
+    "solutionEffectiveness": 0.9
+   },
+   {
+    "id": "819d38ce-4764-4ea6-80ff-f5b8e8980556",
+    "label": "Prioritized morning queue",
+    "description": "Each morning, a ranked queue of families needing attention",
+    "importance": 0.95,
+    "solutionEffectiveness": 0.9
+   },
+   {
+    "id": "2f1f7589-533b-47c4-b035-365937490f37",
+    "label": "Natural-language search",
+    "description": "Ask questions of the caseload in plain language and get precise results",
+    "importance": 0.93,
+    "solutionEffectiveness": 0.87
+   },
+   {
+    "id": "4b194dbd-b62b-496b-8eaf-531d4d2042f0",
+    "label": "Deadline & milestone awareness",
+    "description": "Surface approaching recertifications and milestones before they're missed",
+    "importance": 0.9,
+    "solutionEffectiveness": 0.85
+   },
+   {
+    "id": "3318f774-54e7-46b7-aa72-1a770e30fc9e",
+    "label": "Unified participant data",
+    "description": "One reliable model across otherwise fragmented systems",
+    "importance": 0.92,
+    "solutionEffectiveness": 0.72
+   },
+   {
+    "id": "9c674cd7-be64-477d-9bee-a0b5bee5cac0",
+    "label": "Prediction accuracy vs. outcomes",
+    "description": "Flagged families really are the ones trending toward negative outcomes",
+    "importance": 0.96,
+    "solutionEffectiveness": 0.75
+   },
+   {
+    "id": "bb850b5d-2353-4455-bfd7-ce91435759cd",
+    "label": "Fairness & privacy",
+    "description": "Predictions that are unbiased, private, and non-stigmatizing",
+    "importance": 0.94,
+    "solutionEffectiveness": 0.78
+   },
+   {
+    "id": "79746e6a-e567-49ea-809b-0bd4d1b8b3b3",
+    "label": "Supervisor team view",
+    "description": "Team-level risk and workload from the same explainable signals",
+    "importance": 0.82,
+    "solutionEffectiveness": 0.82
+   }
+  ],
+  "generatedAt": "2026-08-12T00:00:00.000Z"
+ },
+ "userFlow": {
+  "persona": "Alicia Torres, Family Support Specialist",
+  "goal": "Open HANDS AI, work Emma's prioritized queue with confidence, and answer a real caseload question in plain language \u2014 reaching the right families before problems escalate.",
+  "entryPoint": "Alicia opens HANDS AI at the start of her day to plan her caseload.",
+  "exitPoint": "She's worked the highest-risk families, answered a deadline question, and leaves confident nothing on her caseload is silently escalating.",
+  "generatedAt": "2026-08-12T00:00:00.000Z",
+  "steps": [
+   {
+    "id": "d5124bb1-fa2e-4f9c-9586-09b634cc8125",
+    "label": "Emma presents the prioritized morning queue",
+    "type": "system-action",
+    "description": "On login, Emma shows a ranked queue of the families most in need of attention today, each scored from engagement patterns, approaching deadlines, and behavioral signals.",
+    "systemState": "A prioritized queue of flagged families with risk scores, ordered by urgency.",
+    "branches": [
+     {
+      "condition": "If a family is high-risk",
+      "outcome": "It appears at the top of the queue for immediate attention"
+     },
+     {
+      "condition": "If risk is stable across the caseload",
+      "outcome": "Emma shows a lighter queue and flags upcoming deadlines instead"
+     }
+    ],
+    "friction": "Alicia won't reorganize her day around a score she doesn't yet trust",
+    "navContext": "HANDS AI \u2014 morning queue",
+    "errorPath": "Low-confidence or sparse-data flags are labeled as such rather than ranked as certain"
+   },
+   {
+    "id": "dbad14a0-ff0d-44b5-9cb2-a976c8f0cb57",
+    "label": "Review the explanation for a flagged family",
+    "type": "user-action",
+    "description": "Alicia opens a flagged family and Emma spells out the contributing signals \u2014 missed appointments, declining engagement, an approaching recertification \u2014 in plain language.",
+    "systemState": "Family detail shows the 'why flagged' with each contributing signal listed.",
+    "branches": [
+     {
+      "condition": "If the explanation matches her judgment",
+      "outcome": "She acts on it and moves the family into her outreach plan"
+     },
+     {
+      "condition": "If she disagrees with the flag",
+      "outcome": "She dismisses or downgrades it and Emma records the correction"
+     }
+    ],
+    "friction": "An unexplained score is dismissed; the reasoning is what earns action",
+    "navContext": "Queue \u2192 family detail",
+    "errorPath": "If a driving signal is uncertain, it's shown as a possible factor, not asserted as fact"
+   },
+   {
+    "id": "a3ed7c0c-cdfe-41ee-b4dc-4aeee448c5f8",
+    "label": "Ask a natural-language question of the caseload",
+    "type": "user-action",
+    "description": "Alicia types a plain-language question \u2014 'Show me families with missed appointments in the last 90 days' \u2014 and Emma interprets it and returns precisely relevant results across the fragmented systems.",
+    "systemState": "A precise result set matching the natural-language query, drawn from unified data.",
+    "branches": [
+     {
+      "condition": "If the query is clear",
+      "outcome": "Emma returns the exact matching families"
+     },
+     {
+      "condition": "If the query is ambiguous",
+      "outcome": "Emma asks a brief clarifying question before answering"
+     }
+    ],
+    "friction": "She expects it to fail like rigid search has before",
+    "navContext": "HANDS AI \u2014 search",
+    "errorPath": "If Emma is unsure it understood, it shows its interpretation so Alicia can confirm rather than returning wrong results silently"
+   },
+   {
+    "id": "01cf5aad-d545-4fc5-9fc4-024051e85b88",
+    "label": "Catch an approaching deadline before it slips",
+    "type": "user-decision",
+    "description": "Alicia asks, 'Which families have children turning one next month who haven't scheduled recertification?' Emma returns the at-risk list and she decides who to contact first.",
+    "systemState": "A deadline-driven list of families needing action, ready to prioritize.",
+    "branches": [
+     {
+      "condition": "If families are at risk of missing recertification",
+      "outcome": "Alicia schedules outreach before the deadline passes"
+     },
+     {
+      "condition": "If all are on track",
+      "outcome": "She confirms and moves on, deadline handled"
+     }
+    ],
+    "friction": "She has to believe the list is complete to rely on it",
+    "navContext": "Search \u2192 deadline results",
+    "errorPath": "Families with incomplete data are flagged for review rather than omitted as 'on track'"
+   },
+   {
+    "id": "2a472b73-d302-45df-91fc-42aa35a17098",
+    "label": "Act, document, and close the loop",
+    "type": "user-action",
+    "description": "Alicia conducts outreach and visits for the prioritized families, documents the interactions, and Emma updates each family's risk as new engagement comes in \u2014 so tomorrow's queue reflects today's work.",
+    "systemState": "Family risk and queue update as actions and new data are recorded.",
+    "branches": [
+     {
+      "condition": "If engagement improves",
+      "outcome": "The family's risk lowers and it drops down the queue"
+     },
+     {
+      "condition": "If a family stays disengaged",
+      "outcome": "It remains flagged, keeping it in view until resolved"
+     }
+    ],
+    "friction": "She won't trust the loop until the queue visibly reflects her actions",
+    "navContext": "Family detail \u2192 document \u2192 queue update",
+    "errorPath": "If new data is delayed, the family's status shows as pending-update rather than falsely improved"
+   }
+  ]
+ },
+ "experienceMap": {
+  "overview": "A caseworker's day with Emma \u2014 from an overwhelming morning triage to a confident close-out \u2014 mapped across the touchpoints HANDS AI must serve for both caseworkers and supervisors.",
+  "phases": [
+   {
+    "id": "5f3aefdf-bbbb-452a-ae18-7b60b47a4df3",
+    "name": "Triage",
+    "channel": "HANDS AI \u2014 morning queue",
+    "touchpoints": [
+     "Open HANDS AI to plan the day",
+     "See the prioritized queue of at-risk families",
+     "Start from the highest-risk family, not from memory"
+    ],
+    "experience": "The anxious guess-and-hope triage becomes a ranked, trustworthy starting point.",
+    "emotion": "Grounded instead of overwhelmed",
+    "insights": [
+     "The morning queue is where trust is won or lost each day"
+    ]
+   },
+   {
+    "id": "e790d8ea-b126-47c4-a05f-9e6a9cf1d745",
+    "name": "Understand",
+    "channel": "Queue \u2014 family explanation",
+    "touchpoints": [
+     "Open a flagged family",
+     "Read the plain-language 'why flagged'",
+     "Confirm or correct the flag"
+    ],
+    "experience": "A bare score becomes an explained, actionable concern she can stand behind.",
+    "emotion": "Confident instead of skeptical",
+    "insights": [
+     "Explanations convert a dismissible number into a decision she'll act on"
+    ]
+   },
+   {
+    "id": "4585432c-456b-4747-99ec-628356fdb73a",
+    "name": "Ask",
+    "channel": "HANDS AI \u2014 natural-language search",
+    "touchpoints": [
+     "Type a plain-language question",
+     "Get precise matching families",
+     "Surface approaching deadlines and milestones"
+    ],
+    "experience": "Wrestling fragmented systems becomes asking a question and getting an answer.",
+    "emotion": "Empowered and quick",
+    "insights": [
+     "Every failed query erodes trust; interpretation accuracy is everything"
+    ]
+   },
+   {
+    "id": "fe44862e-5aac-4b72-98c0-3553f1fcee0d",
+    "name": "Act",
+    "channel": "Outreach, visits & documentation",
+    "touchpoints": [
+     "Prioritize outreach to highest-risk families",
+     "Schedule visits and nudge recertifications",
+     "Document interactions back into the record"
+    ],
+    "experience": "Effort concentrates where risk is highest and earliest, not spread thin.",
+    "emotion": "Purposeful and effective",
+    "insights": [
+     "Closing the loop is what keeps the queue accurate tomorrow"
+    ]
+   },
+   {
+    "id": "5bbc20bc-33e6-47df-aa0f-dfae9cdb51bd",
+    "name": "Reflect",
+    "channel": "HANDS AI \u2014 end-of-day & supervisor view",
+    "touchpoints": [
+     "Confirm no rising-risk family was missed",
+     "Emma updates risk from the day's engagement",
+     "Supervisor sees team-level risk trends"
+    ],
+    "experience": "The day ends with confidence the whole caseload's risk is accounted for.",
+    "emotion": "Reassured and ahead",
+    "insights": [
+     "Continuous updating is what turns a daily tool into an early-warning system"
+    ]
+   }
+  ]
+ },
+ "serviceBlueprint": {
+  "overview": "How HANDS AI coordinates caseworkers, supervisors, source systems, and Emma's models to turn fragmented participant data into proactive, explainable care.",
+  "steps": [
+   {
+    "id": "63e3f489-fad5-430a-9079-c78d7c7afa5c",
+    "name": "Analyze participant data",
+    "customerAction": "Caseworker opens HANDS AI to start the day",
+    "frontstage": "Emma presents a ready, prioritized morning queue",
+    "backstage": "Continuous ingestion and scoring across unified participant data",
+    "support": "Data integration layer, risk-prediction model",
+    "evidence": "A prioritized queue that reflects current caseload risk"
+   },
+   {
+    "id": "cfa3c987-5ba3-40f3-8952-93c5c9537b34",
+    "name": "Score and explain risk",
+    "customerAction": "Caseworker reviews a flagged family",
+    "frontstage": "Family detail shows the risk and its plain-language reasons",
+    "backstage": "Model surfaces the contributing signals behind each score",
+    "support": "Explainability layer, signal store",
+    "evidence": "A clear 'why flagged' for every surfaced family"
+   },
+   {
+    "id": "41dc08e1-8816-495c-beaf-99c7070c0f1f",
+    "name": "Interpret natural-language questions",
+    "customerAction": "Caseworker asks a question in plain language",
+    "frontstage": "Emma returns precisely relevant families",
+    "backstage": "Query interpretation maps intent onto unified data",
+    "support": "NL query engine, unified data model",
+    "evidence": "Accurate results without navigating fragmented systems"
+   },
+   {
+    "id": "9b9d5967-d566-45bc-8b3f-59d6ed1a1421",
+    "name": "Surface approaching deadlines",
+    "customerAction": "Caseworker checks upcoming recertifications and milestones",
+    "frontstage": "Emma lists families with deadlines at risk",
+    "backstage": "Deadline and milestone tracking joined to family records",
+    "support": "Deadline engine, calendar/eligibility data",
+    "evidence": "A deadline list caught before anything slips"
+   },
+   {
+    "id": "dff6cb21-58bc-49a2-b6ea-5550953e5612",
+    "name": "Support the family",
+    "customerAction": "Caseworker conducts outreach and visits",
+    "frontstage": "Prioritized outreach and documentation in-context",
+    "backstage": "Interactions recorded and fed back into scoring",
+    "support": "Documentation flow, feedback loop into model",
+    "evidence": "Focused intervention on the right families, earlier"
+   },
+   {
+    "id": "43da6a19-9382-4c1c-912b-8bd28bb512db",
+    "name": "Update, validate & oversee",
+    "customerAction": "Caseworker closes the day; supervisor reviews the team",
+    "frontstage": "End-of-day confidence view and supervisor team view",
+    "backstage": "Risk re-scored from new data; predictions validated for accuracy and fairness",
+    "support": "Continuous re-scoring, validation & fairness monitoring",
+    "evidence": "An updated queue and a defensible, monitored model"
+   }
+  ]
+ },
+ "storyboard": {
+  "scenario": "Alicia starts an overwhelming morning with 25 families and no clear priorities, then uses Emma to catch a quietly disengaging family and a looming recertification before either becomes a crisis.",
+  "persona": "Alicia Torres, Family Support Specialist",
+  "frames": [
+   {
+    "id": "815f3bdd-9293-4630-8571-e29d92e411b6",
+    "panel": 1,
+    "description": "Monday morning: Alicia faces 25 families across three systems and a stack of notes, unsure who actually needs her first.",
+    "dialogue": "\"Where do I even start today?\"",
+    "emotion": "Overwhelmed"
+   },
+   {
+    "id": "06360f2f-39f3-4783-a68f-2dad6625fb98",
+    "panel": 2,
+    "description": "She opens HANDS AI; Emma presents a prioritized queue with the highest-risk families ranked at the top.",
+    "dialogue": "\"It already knows who needs me most.\"",
+    "emotion": "Relieved"
+   },
+   {
+    "id": "e1da2e9f-0d94-439a-acd6-51288b533209",
+    "panel": 3,
+    "description": "A family she hadn't worried about is flagged; Emma explains: three missed appointments and dropping engagement over 60 days.",
+    "dialogue": "\"I would've missed that until it was a crisis.\"",
+    "emotion": "Alarmed but validated"
+   },
+   {
+    "id": "8818b1cf-79cf-461d-9f4f-fabe06e0d280",
+    "panel": 4,
+    "description": "Alicia types, 'Which families have children turning one next month who haven't scheduled recertification?' Emma returns the exact list.",
+    "dialogue": "\"A straight question, a straight answer \u2014 finally.\"",
+    "emotion": "Empowered"
+   },
+   {
+    "id": "322f9694-8d9c-410a-83a5-bfb89b5dad2b",
+    "panel": 5,
+    "description": "She schedules outreach to the disengaging family and the recertification cases before any deadline passes.",
+    "dialogue": "\"I'm ahead of these instead of behind them.\"",
+    "emotion": "Confident"
+   },
+   {
+    "id": "4663e593-8f19-47ae-a8e1-53a7e93b7ee6",
+    "panel": 6,
+    "description": "By day's end Emma has updated the queue from her visits, and Alicia logs off sure no rising risk is hiding on her caseload.",
+    "dialogue": "\"For once, I know nothing slipped through.\"",
+    "emotion": "Reassured"
+   }
+  ]
+ },
+ "informationArchitecture": {
+  "overview": "HANDS AI is organized around Emma's two core capabilities \u2014 a predictive, explainable morning queue and natural-language search \u2014 over a unified participant data model, with a family view, deadlines, and a supervisor overview.",
+  "nodes": [
+   {
+    "id": "n1",
+    "label": "HANDS AI (Emma)",
+    "level": 0,
+    "parentId": null,
+    "description": "Root \u2014 an AI assistant that predicts family risk and answers caseload questions"
+   },
+   {
+    "id": "n2",
+    "label": "Morning Queue",
+    "level": 1,
+    "parentId": "n1",
+    "description": "The prioritized daily queue of families needing attention"
+   },
+   {
+    "id": "n3",
+    "label": "Risk Score",
+    "level": 2,
+    "parentId": "n2",
+    "description": "Per-family score from engagement, deadlines, and behavioral signals"
+   },
+   {
+    "id": "n4",
+    "label": "Why Flagged",
+    "level": 2,
+    "parentId": "n2",
+    "description": "Plain-language explanation of the signals behind each flag"
+   },
+   {
+    "id": "n5",
+    "label": "Priority Ranking",
+    "level": 2,
+    "parentId": "n2",
+    "description": "Families ordered by urgency of attention needed"
+   },
+   {
+    "id": "n6",
+    "label": "Intelligent Search",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Natural-language querying of the caseload"
+   },
+   {
+    "id": "n7",
+    "label": "Query Understanding",
+    "level": 2,
+    "parentId": "n6",
+    "description": "Interprets plain-language questions into precise queries"
+   },
+   {
+    "id": "n8",
+    "label": "Results",
+    "level": 2,
+    "parentId": "n6",
+    "description": "Precisely relevant families returned across fragmented data"
+   },
+   {
+    "id": "n9",
+    "label": "Deadlines & Milestones",
+    "level": 2,
+    "parentId": "n6",
+    "description": "Recertifications and milestones approaching for families"
+   },
+   {
+    "id": "n10",
+    "label": "Family View",
+    "level": 1,
+    "parentId": "n1",
+    "description": "The individual family's record and risk context"
+   },
+   {
+    "id": "n11",
+    "label": "Engagement History",
+    "level": 2,
+    "parentId": "n10",
+    "description": "Appointments, contacts, and participation over time"
+   },
+   {
+    "id": "n12",
+    "label": "Signals & Behavior",
+    "level": 2,
+    "parentId": "n10",
+    "description": "Behavioral signals contributing to the family's risk"
+   },
+   {
+    "id": "n13",
+    "label": "Participant Data Model",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Unified data across otherwise fragmented source systems"
+   },
+   {
+    "id": "n14",
+    "label": "Supervisor View",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Team-level risk and workload from the same explainable signals"
+   },
+   {
+    "id": "n15",
+    "label": "Trust & Fairness",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Explainability, privacy, and fairness monitoring for predictions"
+   }
+  ]
+ },
+ "insights": {
+  "northStar": "Negative family outcomes prevented through earlier, risk-prioritized intervention \u2014 with every flag explainable.",
+  "metrics": [
+   {
+    "id": "e544e367-c8fe-48a3-afbf-f7f6d4ae5f21",
+    "category": "Quality",
+    "name": "Prediction accuracy",
+    "description": "Flagged families that were genuinely trending toward a negative outcome",
+    "target": "High precision/recall validated against real outcomes",
+    "measurement": "Flagged vs. actual outcomes over time"
+   },
+   {
+    "id": "31aa4046-bc4e-4261-82dc-7ad1c04add00",
+    "category": "Detection",
+    "name": "Early-warning lead time",
+    "description": "How much sooner risk is surfaced versus reactive discovery",
+    "target": "Surface risk weeks before escalation",
+    "measurement": "Time from flag to would-be crisis point"
+   },
+   {
+    "id": "2ecb57fd-eeca-43b8-844c-14b2ac054f57",
+    "category": "Adoption",
+    "name": "Queue action rate",
+    "description": "Mornings caseworkers act on Emma's prioritized queue",
+    "target": "\u2265 80% of working mornings",
+    "measurement": "Actions taken on queued families"
+   },
+   {
+    "id": "7969e544-0dfa-404a-b81a-d873474fec47",
+    "category": "Engagement",
+    "name": "Search success rate",
+    "description": "Natural-language queries that return the right results first try",
+    "target": "\u2265 90%",
+    "measurement": "Query interpretation and result feedback"
+   },
+   {
+    "id": "26436bbb-0de1-4681-978d-07607d544cc7",
+    "category": "Coverage",
+    "name": "Deadlines caught in time",
+    "description": "Approaching recertifications/milestones surfaced before they're missed",
+    "target": "\u2265 95% caught pre-deadline",
+    "measurement": "Deadline flags vs. missed deadlines"
+   },
+   {
+    "id": "d338f441-dd3f-424b-b5c2-1ad10f7e760f",
+    "category": "Trust",
+    "name": "Flag explainability & fairness",
+    "description": "Flags caseworkers rate as clearly explained and fair",
+    "target": "\u2265 90% rated clear and fair",
+    "measurement": "Caseworker feedback and fairness audits"
+   }
+  ]
+ },
+ "figma": {
+  "fileUrl": "",
+  "fileId": "",
+  "generationStatus": "idle"
+ },
+ "sources": [
+  {
+   "id": "2b6f9b64-3d36-4053-a6a8-fd3cd3985568",
+   "type": "founder-input",
+   "title": "HANDS AI summary",
+   "content": "An AI assistant that transforms how caseworkers manage complex caseloads. It continuously analyzes participant data to predict which families are at highest risk of negative outcomes \u2014 surfacing them before problems escalate. Two core capabilities: Risk Prediction \u2014 Emma calculates a risk score for every family based on engagement patterns, approaching deadlines, and behavioral signals. Each morning, caseworkers see a prioritized queue of families requiring attention, with clear explanations of why each family is flagged. Intelligent Search \u2014 instead of navigating fragmented systems, caseworkers ask questions in natural language: 'Show me families with missed appointments in the last 90 days' or 'Which families have children turning one next month who haven't scheduled recertification?' Emma interprets the query and returns precisely relevant results.",
+   "addedAt": "2026-08-12T00:00:00.000Z"
+  }
+ ]
+}

@@ -1,0 +1,1042 @@
+{
+ "id": "4cce3155-6182-4b6f-8d9d-8a7578a61d21",
+ "name": "Verizon My Project Inbox",
+ "hypothesis": {
+  "problem": "Verizon's engineering teams were coordinating critical work through scattered spreadsheets, buried email threads, and outdated tracking tools. With no shared system, projects collided, ownership blurred, and contributors had no dependable way to see what they were responsible for \u2014 or who else was involved. The bottleneck was never engineering capability; it was the absence of a single, trustworthy surface for coordination, which quietly taxed every capable team with rework, missed dependencies, and delivery slippage.",
+  "segments": [],
+  "solution": "My Project Inbox is a shared coordination system that gives every Verizon engineer and manager one dependable place to see the projects they own or contribute to, exactly what they're responsible for, what's blocking or dependent on them, and who else is involved. It replaces spreadsheet-and-email sprawl with a single source of coordination truth \u2014 personalized per contributor, but shared across the team so everyone works from the same state.",
+  "hook": "Open one inbox and know exactly what you own, what's next, and who else is in it.",
+  "antiCustomer": "Small, co-located teams where a daily standup already keeps everyone aligned, and organizations already standardized on a well-adopted, well-governed work platform where the coordination layer isn't the thing breaking down."
+ },
+ "advantage": {
+  "capability": "My Project Inbox is built around a per-person inbox model layered on a shared project state: work is aggregated across every project into a single view for each contributor, while ownership, dependencies, and collaborators stay consistent for everyone looking at the same project. It's a coordination layer, not another tracker \u2014 it makes responsibility and involvement explicit rather than implied.",
+  "motivation": "At Verizon's scale, coordination overhead is the tax on otherwise capable teams. Blurred ownership and colliding projects don't just annoy people \u2014 they cause duplicated work, missed hand-offs, and slipped delivery on critical initiatives. The cost is measured in engineer hours and lost time-to-market, not just morale.",
+  "insight": "The teams already had the talent and the tools to do the work. What they lacked was a shared way to see who owned what and who was involved. Coordination clarity \u2014 not more tracking features \u2014 was the actual product, because the failure mode was social and organizational, not technical."
+ },
+ "principles": [
+  "Clarity of ownership over activity noise \u2014 always show who is responsible, explicitly",
+  "One shared truth, personalized per contributor \u2014 same project state, a view built around you",
+  "Coordination is the product \u2014 surface responsibility and involvement, not vanity tracking",
+  "Meet engineers where they work \u2014 the inbox is the daily starting point, not another destination",
+  "Boring reliability > flashy features",
+  "Outcome > Output"
+ ],
+ "clickTest": {
+  "riskiestAssumption": "Engineers and leads will adopt My Project Inbox as their daily coordination starting point \u2014 trusting it to reflect true project state \u2014 instead of falling back to the spreadsheets and email threads they already know, which would leave the tool a stale second copy.",
+  "testMethod": "Pilot with a few engineering teams by making My Project Inbox the coordination surface for a set of active, cross-team projects for eight weeks. Retire the parallel spreadsheets for those projects, and track daily opens, ownership clarity, and coordination breakdowns against the prior baseline.",
+  "successMetric": "A large majority of contributors open their inbox daily as their first coordination step, ownership-related collisions and 'who owns this?' escalations drop noticeably, and contributors report they can reliably see what they own and who's involved by the end of the pilot."
+ },
+ "blueprint": {
+  "milestones": [
+   "Model shared project state with explicit ownership, dependencies, and collaborators",
+   "Ship the personal inbox that aggregates every contributor's owned and contributed work across projects",
+   "Add the shared project view for leads, built from the same source as the inbox",
+   "Surface collisions and ambiguous ownership proactively before they cause slippage",
+   "Integrate with the tools engineers already live in so the inbox stays effortlessly current"
+  ],
+  "blockers": [
+   "Earning trust that the inbox reflects true state, so teams retire their shadow spreadsheets",
+   "Keeping data current without adding manual update burden to already-busy engineers",
+   "Integrating with fragmented existing trackers and email/chat without recreating the sprawl"
+  ],
+  "timelineNotes": "Sequenced to earn trust before breadth: the shared state model and the personal inbox must feel dependable for a beachhead of teams before expanding org-wide. The inbox ships before the manager view because contributor adoption is what makes the shared state real; a lead view over stale data would just be a prettier tracker. Integrations come once the core coordination loop is trusted, so the inbox stays current without new manual work."
+ },
+ "journey": {
+  "persona": "Marcus Chen, Staff Software Engineer contributing across four projects",
+  "goal": "Start the day knowing exactly what he owns, what's blocking others, and who's involved \u2014 without reconstructing it from email and spreadsheets.",
+  "stages": [
+   {
+    "id": "b2120e99-fbfd-4e98-97a0-c5f9609954a9",
+    "name": "Morning orientation",
+    "steps": [
+     "Marcus opens his laptop to figure out what to work on today",
+     "He scans three project spreadsheets, his inbox, and two chat channels",
+     "He tries to reconcile conflicting statuses across the trackers",
+     "He mentally reconstructs what he personally owns this week"
+    ],
+    "emotion": "Scattered and behind before he starts",
+    "painPoints": [
+     "His real responsibilities are spread across other people's documents",
+     "Statuses in different tools disagree",
+     "No single view of what he owns across all four projects"
+    ],
+    "opportunities": [
+     "A personal inbox aggregating everything he owns across projects",
+     "One prioritized, trustworthy starting point each morning"
+    ]
+   },
+   {
+    "id": "96ae5b8c-63a6-4273-8126-9f1fa992cbc7",
+    "name": "Understanding responsibility",
+    "steps": [
+     "Marcus figures out which items are his versus a teammate's",
+     "He pings colleagues to confirm ambiguous ownership",
+     "He discovers two projects both assume he owns the same integration"
+    ],
+    "emotion": "Uncertain and frustrated by ambiguity",
+    "painPoints": [
+     "Ownership is implicit and lives in people's heads",
+     "Colliding assumptions surface only when something conflicts",
+     "Confirming who owns what costs a chain of messages"
+    ],
+    "opportunities": [
+     "Explicit, visible ownership on every item",
+     "Early flags when two projects claim the same owner or work"
+    ]
+   },
+   {
+    "id": "a5fa3918-7bd0-4383-b79c-fa18745d683f",
+    "name": "Coordinating with collaborators",
+    "steps": [
+     "He identifies who else is involved on a shared deliverable",
+     "He chases the person blocking his task across email and chat",
+     "He updates several trackers so others know his status"
+    ],
+    "emotion": "Bogged down in coordination overhead",
+    "painPoints": [
+     "Hard to see who else is on a piece of work",
+     "Dependencies and blockers are invisible until they bite",
+     "Status updates must be duplicated across tools"
+    ],
+    "opportunities": [
+     "Clear collaborators and dependencies per item",
+     "Update once; everyone sees the same state"
+    ]
+   },
+   {
+    "id": "6630ed55-7724-41f9-b49a-d51d43acd2bd",
+    "name": "Doing the work",
+    "steps": [
+     "Marcus finally settles into focused engineering work",
+     "He's interrupted by a lead asking for a status he already posted",
+     "He context-switches back and loses momentum"
+    ],
+    "emotion": "Capable but constantly interrupted",
+    "painPoints": [
+     "Coordination tax eats into deep work time",
+     "Repeated status requests because status isn't visible",
+     "Context-switching between tools breaks focus"
+    ],
+    "opportunities": [
+     "Self-serve visibility so leads don't need to ask",
+     "Less tool-switching, more focus time"
+    ]
+   },
+   {
+    "id": "829fcd2a-ba6b-425f-a3ed-27e74f65e607",
+    "name": "End-of-day close-out",
+    "steps": [
+     "He tries to remember which trackers he still needs to update",
+     "He worries something he owns slipped without him noticing",
+     "He leaves unsure whether tomorrow's picture is accurate"
+    ],
+    "emotion": "Unsettled \u2014 unsure nothing fell through",
+    "painPoints": [
+     "No confidence that everything he owns is captured",
+     "Fear of invisible dropped responsibilities",
+     "Tomorrow starts with the same reconstruction"
+    ],
+    "opportunities": [
+     "One place that reliably reflects everything he owns",
+     "Confidence nothing is invisible or dropped"
+    ]
+   }
+  ]
+ },
+ "empathyMap": {
+  "says": [
+   "\"Wait \u2014 is that mine or yours?\"",
+   "\"Which spreadsheet has the current status?\"",
+   "\"Who else is even working on this?\"",
+   "\"I already posted that update somewhere.\"",
+   "\"What am I actually on the hook for this week?\""
+  ],
+  "thinks": [
+   "My real responsibilities are buried in other people's docs",
+   "Something I own is probably slipping right now",
+   "Two projects think I'm doing the same thing",
+   "I spend more time coordinating than building",
+   "If I miss an email, I miss a responsibility"
+  ],
+  "does": [
+   "Cross-checks multiple spreadsheets and chat channels each morning",
+   "Pings colleagues to confirm who owns what",
+   "Duplicates status updates across several tools",
+   "Rebuilds his to-do picture from scratch daily"
+  ],
+  "feels": [
+   "Capable at the work but taxed by the coordination",
+   "Anxious that something he owns is invisible",
+   "Frustrated by ambiguous, implicit ownership",
+   "Drained by constant context-switching"
+  ],
+  "pains": [
+   "No single view of what he owns across projects",
+   "Ownership is implicit and collisions surface late",
+   "Status is duplicated and inconsistent across tools",
+   "Coordination overhead eats into focus time"
+  ],
+  "gains": [
+   "One trustworthy inbox of everything he owns",
+   "Explicit ownership and visible collaborators",
+   "Update status once and everyone sees it",
+   "Confidence nothing he's responsible for is slipping"
+  ]
+ },
+ "persona": {
+  "name": "Marcus Chen",
+  "role": "Staff Software Engineer",
+  "age": "38",
+  "location": "Basking Ridge, NJ",
+  "quote": "I don't need another tracker. I need one place that tells me what's mine and who's in it with me.",
+  "bio": "Marcus is a staff engineer at Verizon who contributes to four concurrent projects and is the de facto glue between two of them. He's technically strong and trusted, but a real slice of his week goes to coordination \u2014 reconciling three spreadsheets every morning, confirming ownership over chat, and re-posting the same status in different tools so nobody asks. He's been burned by colliding assumptions, like the time two projects both counted on him to own the same integration and neither found out until a release week. What he wants isn't more features; it's a dependable, shared picture of who owns what and who's involved, so his talent goes into building instead of bookkeeping.",
+  "goals": [
+   "Know exactly what he owns across all his projects at a glance",
+   "Never let a responsibility slip because it was invisible",
+   "Spend more of his day building and less of it coordinating",
+   "See who else is involved and who's blocking him without chasing"
+  ],
+  "frustrations": [
+   "Real responsibilities buried in other people's spreadsheets and threads",
+   "Implicit ownership that only surfaces when projects collide",
+   "Duplicating the same status update across multiple tools",
+   "Repeated status requests for things he already posted"
+  ],
+  "behaviors": [
+   "Reconstructs his to-do picture from scratch each morning",
+   "Confirms ambiguous ownership over chat before acting",
+   "Keeps his own side notes on what he's actually on the hook for",
+   "Over-communicates status to preempt being asked"
+  ],
+  "tools": [
+   "Spreadsheets",
+   "Email",
+   "Slack",
+   "Jira",
+   "Confluence",
+   "Calendar",
+   "Notes"
+  ],
+  "motivations": [
+   "Being reliable \u2014 nothing he owns falls through",
+   "Protecting focus time for real engineering",
+   "Keeping his teams unblocked and aligned",
+   "Not getting caught by a surprise collision"
+  ],
+  "personality": [
+   "Reliable",
+   "Pragmatic",
+   "Collaborative",
+   "Detail-aware",
+   "Low-drama"
+  ],
+  "photoUrl": "",
+  "photoCredit": null
+ },
+ "personas": [
+  {
+   "id": "0a644945-b6d0-43d1-9933-440199b68eda",
+   "label": "Individual contributors \u2014 engineers across multiple projects",
+   "type": "primary",
+   "description": "Software and systems engineers who contribute to several concurrent projects at once. Their work is scattered across tools, and their real responsibilities live in other people's spreadsheets and threads.",
+   "painPoint": "They can't reliably answer 'what am I on the hook for this week, and who's waiting on me?' They piece it together from email, chat, and status docs, and things fall through the cracks when ownership is implicit.",
+   "resolution": "A personal inbox that aggregates everything they own or contribute to across projects into one prioritized view, with explicit ownership and clear collaborators \u2014 so nothing they're responsible for is invisible.",
+   "name": "Marcus Chen",
+   "role": "Staff Software Engineer, Verizon (enterprise engineering org)",
+   "age": "38",
+   "location": "Basking Ridge, NJ",
+   "bio": "Marcus is a staff engineer at Verizon who contributes to four concurrent projects and acts as the informal link between two of them. Every morning he reconciles three project spreadsheets, his email and two chat channels to work out what he owns that week. Last quarter two projects both counted on him to own the same integration, and nobody found out until release week.",
+   "adoptionStage": "mainstream",
+   "motivations": [
+    "Stop rebuilding his week from three spreadsheets, email and chat every morning",
+    "More uninterrupted build time and fewer 'what's the status?' pings about updates he already posted",
+    "Never again get caught by two projects assuming he owns the same work",
+    "Be the engineer whose commitments are always visible and kept"
+   ],
+   "techComfort": "High. He writes code daily and works fluently in Jira, Git and chat. That cuts both ways for design: he will spot stale or wrong data on the first open, drop the inbox the day it disagrees with Jira, and refuse any step that adds manual data entry.",
+   "skills": [
+    "Integration work that spans team boundaries",
+    "Reading Jira boards and dependency chains across several projects",
+    "Informal cross-team coordination as the go-between for two projects"
+   ],
+   "tools": [
+    "Jira",
+    "Slack",
+    "Shared Excel project trackers",
+    "Outlook email threads"
+   ],
+   "activities": [
+    "Feature work, design reviews and code reviews across four projects",
+    "Standups and syncs for several teams",
+    "Answering status questions from leads over chat and email",
+    "Updating the same status in Jira, a project spreadsheet and a chat thread"
+   ],
+   "scenarios": [
+    "Monday morning: working out what he owns this week across four projects before writing any code",
+    "A lead asks for a status he already posted in another tool",
+    "Two projects both assume he owns the same integration ahead of the same release",
+    "End of day: unsure whether something he owns slipped because it lived in someone else's spreadsheet"
+   ],
+   "preconceptions": [
+    "Every new tracker turns into one more place to update, and he expects this one will too",
+    "Jira is the real record, so anything that disagrees with Jira is wrong",
+    "Spreadsheets are messy, but he knows where they live and who edits them",
+    "Ownership gets settled in a chat thread, and a tool only records it afterwards"
+   ],
+   "diversity": [
+    "Engineers on one or two projects feel this far less than staff engineers like Marcus who bridge four or more",
+    "Teams fully on Jira have one clean source to pull from; teams running spreadsheet trackers have no shared state at all",
+    "Senior engineers carry implicit ownership of integrations and hand-offs, so collisions land on them more often than on junior engineers",
+    "Systems engineers may track work in change tickets or ops tools outside Jira, which makes their owned work harder to aggregate"
+   ],
+   "quote": "I don't need another tracker. I need one place that tells me what's mine and who's in it with me.",
+   "behaviors": [
+    "Reconciles three project spreadsheets, his email and two chat channels before starting work",
+    "Confirms ambiguous ownership over chat before acting on an item",
+    "Keeps a private notes file of what he is on the hook for",
+    "Posts the same status in Jira, a spreadsheet and a chat thread so nobody has to ask"
+   ],
+   "frustrations": [
+    "His responsibilities sit in other people's spreadsheets and email threads",
+    "Ownership stays implicit until two projects collide",
+    "He updates the same status in several tools",
+    "Leads ask him for status he already posted"
+   ],
+   "goals": [
+    "Know exactly what he owns across all his projects at a glance",
+    "Never let a responsibility slip because it was invisible",
+    "Spend more of his day building and less of it coordinating",
+    "See who else is involved and who's blocking him without chasing"
+   ],
+   "personality": [
+    "Reliable",
+    "Pragmatic",
+    "Collaborative",
+    "Detail-aware",
+    "Low-drama"
+   ],
+   "photoUrl": "",
+   "draft": true
+  },
+  {
+   "id": "8d7f27ae-0412-4aae-b578-89c3146e1671",
+   "label": "Engineering managers & project leads",
+   "type": "secondary",
+   "description": "Leads and managers accountable for delivery across teams and projects. They spend disproportionate time reconstructing status and chasing who owns what.",
+   "painPoint": "Status lives in stale trackers and inboxes, so they manually assemble the picture, discover collisions late, and can't see where ownership is ambiguous until something slips.",
+   "resolution": "A shared project view built from the same source contributors use, showing real ownership, dependencies, and collisions \u2014 so coordination happens by default instead of by heroics.",
+   "name": "Priya Raman",
+   "role": "Senior Engineering Manager, Verizon (delivery lead for three engineering teams)",
+   "age": "45",
+   "location": "Irving, TX",
+   "bio": "Priya manages three engineering teams at Verizon that share engineers like Marcus across several projects. Before each weekly delivery review she spends most of an afternoon (estimate) pulling status from Jira boards, team spreadsheets and email into one picture of what is on track. She usually learns about an ownership collision when a release date is already at risk.",
+   "adoptionStage": "mainstream",
+   "motivations": [
+    "Walk into delivery reviews with status she trusts, without assembling it by hand",
+    "Find ownership collisions while there is still time to reassign the work",
+    "Send fewer status-chasing messages to her engineers and spend more time on staffing and priority calls",
+    "Show her director which projects are at risk, with the owner named on each item"
+   ],
+   "techComfort": "Moderate to high. A former engineer, she reads Jira fluently but no longer configures it, and spends her day in Jira dashboards, Excel and Outlook. The project view has to answer 'who owns this and is it on track?' on one screen; she will not build custom filters or dashboards to get there.",
+   "skills": [
+    "Delivery planning and dependency sequencing across teams",
+    "Moving engineers between competing projects",
+    "Turning messy status into a short summary for her director"
+   ],
+   "tools": [
+    "Jira dashboards",
+    "Shared Excel status trackers",
+    "Weekly status emails in Outlook",
+    "Slack"
+   ],
+   "activities": [
+    "Weekly delivery reviews and status reporting to her director",
+    "One-on-ones and staffing decisions across three teams",
+    "Chasing owners of items that have sat 'in progress' for weeks",
+    "Cross-team syncs to sort out dependencies"
+   ],
+   "scenarios": [
+    "The day before a delivery review, rebuilding status from three Jira boards and two spreadsheets",
+    "Two of her teams both assume the same engineer owns an integration, and she finds out in release week",
+    "Her director asks who owns a slipping item and she has to ask around",
+    "An engineer moves to another project and nobody knows which items they owned"
+   ],
+   "preconceptions": [
+    "Dashboards go stale within weeks because engineers stop updating them",
+    "A new tool means asking engineers for more data entry, and they will push back",
+    "She trusts what an engineer tells her directly over what a tracker shows",
+    "Jira already holds most of the data; the gap is seeing it across projects"
+   ],
+   "diversity": [
+    "A manager with one team on one Jira project feels little of this; leads like Priya who share engineers across projects feel the most",
+    "Project leads without line authority can see a collision but cannot reassign the engineer, so they need a way to escalate to that engineer's manager",
+    "Some leads report weekly to a director; others report into a program office that keeps its own spreadsheet format",
+    "Managers who came up as engineers dig into item-level detail; others want only the list of at-risk items"
+   ],
+   "quote": "By the time I find out two teams think the same person owns something, the release date is already in trouble.",
+   "behaviors": [
+    "Pings engineers on Slack for status before every delivery review",
+    "Copies Jira status into a spreadsheet to build one cross-team picture",
+    "Keeps her own list of at-risk items in a personal tracker",
+    "Calls extra syncs when ownership between two teams is unclear"
+   ],
+   "frustrations": [
+    "Status sits in stale trackers and inboxes, so she assembles it by hand",
+    "She finds ownership collisions late, often in release week",
+    "She cannot see where ownership is ambiguous until something slips",
+    "Every status request interrupts the engineers she is trying to protect"
+   ],
+   "photoUrl": "",
+   "draft": true
+  }
+ ],
+ "competitors": [
+  {
+   "id": "4471ff4b-3c68-4c03-826a-7aab56799072",
+   "name": "Jira",
+   "website": "atlassian.com/software/jira",
+   "description": "The dominant issue and project tracker for engineering orgs. Powerful and deeply configurable, but project-centric and board-first \u2014 it tracks tickets within a project rather than giving a contributor one personalized view of everything they own across many projects, and coordination clarity gets buried under configuration.",
+   "features": [
+    "Issue tracking and boards",
+    "Sprints and backlogs",
+    "Deep configurability and workflows",
+    "Reporting and dashboards",
+    "Large integration ecosystem"
+   ],
+   "targetMarket": "Engineering and product teams tracking work within projects",
+   "painPoints": [
+    "Project-centric, not a per-person cross-project inbox",
+    "Ownership and 'who's involved' get lost in configuration",
+    "Heavy and noisy for simple coordination",
+    "Cross-project visibility requires deliberate setup"
+   ],
+   "pricing": "Per-seat SaaS tiers (enterprise pricing at scale)",
+   "positioning": "Powerful project-centric tracker; weak as a personalized coordination inbox"
+  },
+  {
+   "id": "8777a2c4-ba76-464b-b09b-11f386b9e0ca",
+   "name": "Asana",
+   "website": "asana.com",
+   "description": "A polished work-management platform with a strong 'My Tasks' concept and cross-project views. Good at task management, but oriented to general knowledge work; it's not tuned to engineering coordination or the specific problem of blurred cross-team ownership and colliding projects.",
+   "features": [
+    "Tasks, projects, and portfolios",
+    "My Tasks personal view",
+    "Timeline and workload",
+    "Automations",
+    "Cross-team reporting"
+   ],
+   "targetMarket": "Cross-functional teams managing general project work",
+   "painPoints": [
+    "General-purpose, not engineering-coordination specific",
+    "Still requires disciplined data entry to stay accurate",
+    "Ownership clarity depends on team conventions",
+    "Another destination to maintain alongside eng tools"
+   ],
+   "pricing": "Per-seat SaaS tiers",
+   "positioning": "Strong general work management; not engineering-coordination native"
+  },
+  {
+   "id": "0a1ef701-3311-4a0f-86d4-aad1a4ca96af",
+   "name": "Monday.com",
+   "website": "monday.com",
+   "description": "A flexible, spreadsheet-like work OS that teams shape into trackers. Approachable and visual, but its flexibility recreates the same fragmentation problem at a higher fidelity \u2014 every team builds its own board, and there's no inherent per-person cross-team coordination model.",
+   "features": [
+    "Customizable boards and views",
+    "Dashboards and automations",
+    "Forms and integrations",
+    "Workload management"
+   ],
+   "targetMarket": "Teams wanting a flexible, visual work OS",
+   "painPoints": [
+    "Flexibility recreates fragmentation across teams",
+    "No native cross-project personal inbox model",
+    "Accuracy depends entirely on manual upkeep",
+    "Coordination clarity isn't the default"
+   ],
+   "pricing": "Per-seat SaaS tiers",
+   "positioning": "Flexible visual work OS; fragmentation and ownership blur persist"
+  },
+  {
+   "id": "e927b24d-0523-4d58-91aa-b5789f8ff6b6",
+   "name": "Scattered spreadsheets + email (status quo)",
+   "website": "n/a",
+   "description": "The incumbent reality: critical work coordinated through shared spreadsheets, buried email threads, and outdated tracking tools. Familiar and zero-cost to start, but exactly the fragmentation that causes colliding projects, blurred ownership, and invisible responsibilities.",
+   "features": [
+    "Universally available and familiar",
+    "No new tool to adopt",
+    "Infinitely flexible per team"
+   ],
+   "targetMarket": "The organization's own current way of working",
+   "painPoints": [
+    "No shared source of truth; statuses disagree",
+    "Ownership is implicit and collisions surface late",
+    "Responsibilities get buried and dropped",
+    "Every contributor reconstructs their picture daily"
+   ],
+   "pricing": "Free to start, expensive in lost time and rework",
+   "positioning": "Familiar and entrenched, but the root cause of the coordination breakdown"
+  },
+  {
+   "id": "a2ab8409-2be3-427f-9884-292c32390866",
+   "name": "Microsoft Planner / Project",
+   "website": "microsoft.com",
+   "description": "Microsoft's planning and project tools, widely available in enterprises on the M365 stack. Serviceable for structured plans, but plan-centric and manager-oriented; they don't give each contributor a live, personalized inbox of cross-project ownership and involvement.",
+   "features": [
+    "Task planning and assignment",
+    "Schedules and Gantt views",
+    "M365 integration",
+    "Team boards"
+   ],
+   "targetMarket": "Enterprises standardized on Microsoft 365",
+   "painPoints": [
+    "Plan-centric and manager-oriented, not contributor-first",
+    "Weak cross-project personal coordination view",
+    "Requires manual upkeep to stay current",
+    "Ownership and collaborators aren't front-and-center"
+   ],
+   "pricing": "Bundled in M365 licensing",
+   "positioning": "Convenient enterprise planning; not a personalized coordination inbox"
+  }
+ ],
+ "importanceMatrix": {
+  "items": [
+   {
+    "id": "dee56ca4-5193-4c78-a593-7fae4fd66eb3",
+    "label": "Personal cross-project inbox",
+    "description": "One aggregated view of everything a contributor owns or contributes to, across all projects",
+    "importance": 0.98,
+    "solutionEffectiveness": 0.92
+   },
+   {
+    "id": "6e1e055f-0096-49c9-8ee5-66e17a2307d3",
+    "label": "Explicit ownership",
+    "description": "Every item shows who is responsible, unambiguously",
+    "importance": 0.97,
+    "solutionEffectiveness": 0.9
+   },
+   {
+    "id": "5a42eda2-51ae-4476-91da-a91d131f8fbd",
+    "label": "Visible collaborators & involvement",
+    "description": "See who else is on a piece of work at a glance",
+    "importance": 0.9,
+    "solutionEffectiveness": 0.88
+   },
+   {
+    "id": "bbfab3ac-314b-4184-89a1-4e82ae657a40",
+    "label": "Shared project view for leads",
+    "description": "Managers see real state from the same source contributors use",
+    "importance": 0.88,
+    "solutionEffectiveness": 0.86
+   },
+   {
+    "id": "38c35427-1454-41c1-a30a-3be70de92b46",
+    "label": "Collision & ambiguity detection",
+    "description": "Flag when projects claim the same owner or work before it slips",
+    "importance": 0.86,
+    "solutionEffectiveness": 0.78
+   },
+   {
+    "id": "b8faf103-c990-40df-9bb5-b71c51cade4a",
+    "label": "Dependency & blocker visibility",
+    "description": "Surface what's blocking and who's waiting on whom",
+    "importance": 0.85,
+    "solutionEffectiveness": 0.82
+   },
+   {
+    "id": "5e8e0803-92e4-4714-a6bc-df7ec0c47fba",
+    "label": "Update once, seen everywhere",
+    "description": "Single status that eliminates duplicate updates across tools",
+    "importance": 0.84,
+    "solutionEffectiveness": 0.8
+   },
+   {
+    "id": "6978959d-9356-480e-a972-1811548d7213",
+    "label": "Integrations that keep it current",
+    "description": "Sync with existing eng tools so the inbox stays effortlessly accurate",
+    "importance": 0.9,
+    "solutionEffectiveness": 0.7
+   },
+   {
+    "id": "e24f1457-ad46-4ef6-8b5f-15fa5bd56724",
+    "label": "Low-friction daily habit",
+    "description": "Fast enough to be the first thing an engineer opens each day",
+    "importance": 0.82,
+    "solutionEffectiveness": 0.85
+   }
+  ],
+  "generatedAt": "2026-08-12T00:00:00.000Z"
+ },
+ "userFlow": {
+  "persona": "Marcus Chen, Staff Software Engineer",
+  "goal": "Start the day in My Project Inbox and leave knowing everything he owns is visible, current, and coordinated across his four projects.",
+  "entryPoint": "Marcus opens My Project Inbox as the first thing in his workday.",
+  "exitPoint": "He ends the day confident nothing he owns is invisible, with status current for everyone without duplicate updates.",
+  "generatedAt": "2026-08-12T00:00:00.000Z",
+  "steps": [
+   {
+    "id": "55271134-cd6c-46c3-9f6b-200591ddbeba",
+    "label": "Open the inbox; see everything you own across projects",
+    "type": "system-action",
+    "description": "My Project Inbox aggregates every item Marcus owns or contributes to across all four projects into one prioritized view, each tagged with its project, his role, and status.",
+    "systemState": "A single prioritized inbox showing owned vs. contributed items with clear ownership and project context.",
+    "branches": [
+     {
+      "condition": "If an item's ownership is ambiguous",
+      "outcome": "It's flagged for confirmation instead of silently assumed"
+     },
+     {
+      "condition": "If everything is clearly owned",
+      "outcome": "Marcus goes straight to prioritizing his day"
+     }
+    ],
+    "friction": "Marcus won't trust it until it visibly matches reality on day one",
+    "navContext": "My Project Inbox \u2014 home",
+    "errorPath": "Items pulled from stale sources are marked as needing a freshness check rather than shown as current"
+   },
+   {
+    "id": "ed231b4d-a9e0-424c-b581-7253215ead93",
+    "label": "Review responsibility and spot collisions",
+    "type": "system-action",
+    "description": "The inbox highlights where two projects assume Marcus owns the same work, or where ownership is unclear, surfacing collisions before they cause a release-week surprise.",
+    "systemState": "Collision and ambiguity flags shown inline on the affected items with the conflicting projects named.",
+    "branches": [
+     {
+      "condition": "If a real collision exists",
+      "outcome": "Marcus resolves ownership with one action and both projects update"
+     },
+     {
+      "condition": "If it's a false flag",
+      "outcome": "He dismisses it and the system learns the boundary"
+     }
+    ],
+    "friction": "He may distrust early flags until they prove accurate",
+    "navContext": "Inbox \u2014 attention/collisions",
+    "errorPath": "Low-confidence collision flags are advisory, never auto-reassigned"
+   },
+   {
+    "id": "03ab0e00-6a92-4b26-b3ad-2bee0bbc3c1e",
+    "label": "See who else is involved and what is blocking",
+    "type": "user-action",
+    "description": "For a shared deliverable, Marcus opens the item to see collaborators, dependencies, and who is currently blocking him, then nudges the blocker directly in-context.",
+    "systemState": "Item view shows collaborators, dependency chain, and blocker status with an in-context nudge.",
+    "branches": [
+     {
+      "condition": "If a blocker is on someone else",
+      "outcome": "He sends an in-context nudge; it lands in their inbox, no email chase"
+     },
+     {
+      "condition": "If he's the blocker for others",
+      "outcome": "His inbox shows who's waiting so he can prioritize accordingly"
+     }
+    ],
+    "friction": "Reaching out still feels like interruption unless it's frictionless",
+    "navContext": "Inbox \u2192 item detail",
+    "errorPath": "If dependency data is incomplete, the item shows 'involvement unknown' rather than implying no one's involved"
+   },
+   {
+    "id": "00fee689-360a-4eb3-a5ae-9055f275433e",
+    "label": "Update status once; everyone sees the same state",
+    "type": "user-action",
+    "description": "Marcus updates the status of his owned items once in the inbox; the shared project view and every collaborator see the same current state without him re-posting anywhere.",
+    "systemState": "Single update propagates to the shared project view and all collaborators instantly.",
+    "branches": [
+     {
+      "condition": "If a lead needs status",
+      "outcome": "They self-serve from the shared view; no status request to Marcus"
+     },
+     {
+      "condition": "If an update changes a dependency",
+      "outcome": "Downstream owners are notified in their own inboxes"
+     }
+    ],
+    "friction": "He's used to over-posting; he must learn once is enough",
+    "navContext": "Inbox \u2192 item \u2192 update",
+    "errorPath": "If propagation fails, the item is clearly marked not-yet-synced rather than appearing updated"
+   },
+   {
+    "id": "0861211e-e162-4125-a30d-42fc7d4a13e6",
+    "label": "Close out the day with confidence nothing slipped",
+    "type": "user-decision",
+    "description": "At day's end Marcus reviews his inbox and confirms everything he owns is captured, current, and visible \u2014 leaving with no fear of an invisible dropped responsibility.",
+    "systemState": "Inbox shows a clean, current picture of all owned work with any open attention items called out.",
+    "branches": [
+     {
+      "condition": "If any item is stale or unowned",
+      "outcome": "It's surfaced as an attention item before he logs off"
+     },
+     {
+      "condition": "If everything is current",
+      "outcome": "He closes out confident tomorrow starts from an accurate picture"
+     }
+    ],
+    "friction": "Trust is earned only after it's caught something he would have missed",
+    "navContext": "Inbox \u2014 end-of-day review",
+    "errorPath": "The inbox never shows 'all clear' if it has unsynced or unverified items"
+   }
+  ]
+ },
+ "experienceMap": {
+  "overview": "A contributor's day of coordination at Verizon \u2014 from scattered morning reconstruction to confident close-out \u2014 mapped across the touchpoints My Project Inbox must serve for both contributors and leads.",
+  "phases": [
+   {
+    "id": "1e3203b3-3abb-48bf-94af-bfe03322c85a",
+    "name": "Orient",
+    "channel": "My Project Inbox \u2014 home",
+    "touchpoints": [
+     "Open the inbox first thing",
+     "See all owned and contributed work in one place",
+     "Prioritize the day from a single view"
+    ],
+    "experience": "The morning reconstruction across spreadsheets and email is replaced by one trustworthy, prioritized view.",
+    "emotion": "Grounded instead of scattered",
+    "insights": [
+     "The first open of the day decides whether the inbox becomes the habit"
+    ]
+   },
+   {
+    "id": "f883c33a-3e95-4f0c-a367-924172f8c9db",
+    "name": "Clarify ownership",
+    "channel": "Inbox \u2014 attention & collisions",
+    "touchpoints": [
+     "Explicit ownership on every item",
+     "Collision and ambiguity flags",
+     "One-action ownership resolution"
+    ],
+    "experience": "Blurred, implicit ownership becomes explicit, and collisions surface early instead of at release week.",
+    "emotion": "Certain instead of second-guessing",
+    "insights": [
+     "Catching one real collision early is what converts a skeptic into a daily user"
+    ]
+   },
+   {
+    "id": "9185ad92-64e4-4c19-a858-fefa176d4175",
+    "name": "Coordinate",
+    "channel": "Inbox \u2014 item detail",
+    "touchpoints": [
+     "See collaborators and dependencies",
+     "See and nudge blockers in-context",
+     "Single status update"
+    ],
+    "experience": "The email-and-chat chase collapses into visible involvement and update-once status.",
+    "emotion": "In control of the hand-offs",
+    "insights": [
+     "Visible involvement is what turns a personal to-do list into team coordination"
+    ]
+   },
+   {
+    "id": "4d4dbddd-264f-46f3-8276-b6e49f760e5d",
+    "name": "Build",
+    "channel": "Engineering tools (integrated)",
+    "touchpoints": [
+     "Focus time protected by self-serve status",
+     "Fewer interruptions and context switches",
+     "Inbox stays current via integrations"
+    ],
+    "experience": "Coordination overhead recedes so capable engineers spend the day building.",
+    "emotion": "Focused and undistracted",
+    "insights": [
+     "The inbox has to stay current without manual upkeep, or it becomes another chore"
+    ]
+   },
+   {
+    "id": "ebb02833-b964-4e66-8660-99d1f65c297c",
+    "name": "Close out",
+    "channel": "Inbox \u2014 end-of-day review",
+    "touchpoints": [
+     "Confirm all owned work is captured and current",
+     "Attention items surfaced before logout",
+     "Confidence tomorrow starts accurate"
+    ],
+    "experience": "The day ends with certainty nothing is invisible, instead of nagging doubt.",
+    "emotion": "Settled and confident",
+    "insights": [
+     "Trust compounds daily; one dropped item invisible in the inbox breaks it fast"
+    ]
+   }
+  ]
+ },
+ "serviceBlueprint": {
+  "overview": "How My Project Inbox coordinates contributors, leads, existing tools, and the shared project state to keep engineering work aligned without manual overhead.",
+  "steps": [
+   {
+    "id": "5084541f-c023-49b8-ba37-9c243589e3fc",
+    "name": "Aggregate owned work",
+    "customerAction": "Contributor opens their inbox to see what they own",
+    "frontstage": "The personalized inbox presents owned and contributed items across projects",
+    "backstage": "System pulls and normalizes items from connected tools into shared state",
+    "support": "Integrations layer, shared project state model, identity/ownership mapping",
+    "evidence": "A single prioritized inbox that matches reality"
+   },
+   {
+    "id": "e62e1cda-1172-4dcb-9fe3-09bddacafc09",
+    "name": "Make ownership explicit",
+    "customerAction": "Contributor reviews and confirms what's theirs",
+    "frontstage": "Each item shows an explicit owner and role; collisions are flagged",
+    "backstage": "Ownership resolution and collision detection across projects",
+    "support": "Ownership model, collision-detection logic",
+    "evidence": "Unambiguous ownership and early collision flags"
+   },
+   {
+    "id": "c142b7b7-86e8-4071-9da9-e7d94a2d7e01",
+    "name": "Reveal involvement & dependencies",
+    "customerAction": "Contributor checks who else is involved and what's blocking",
+    "frontstage": "Item detail shows collaborators, dependencies, and blockers",
+    "backstage": "Dependency graph and collaborator mapping maintained from shared state",
+    "support": "Dependency engine, notification service",
+    "evidence": "Clear collaborators and an in-context way to nudge blockers"
+   },
+   {
+    "id": "82958099-56c6-4eba-8315-92fa22f9222b",
+    "name": "Update once, propagate everywhere",
+    "customerAction": "Contributor updates status a single time",
+    "frontstage": "Status changes reflect immediately in the shared project view",
+    "backstage": "Update propagates to collaborators and downstream owners",
+    "support": "Shared state sync, real-time propagation",
+    "evidence": "Consistent status everyone sees without duplicate posting"
+   },
+   {
+    "id": "04422564-a2b3-4a8a-88ad-2c62414eb269",
+    "name": "Give leads real state",
+    "customerAction": "Lead checks project status and ownership",
+    "frontstage": "Shared project view shows real, current state and ownership",
+    "backstage": "Same source of truth as contributor inboxes, no separate tracker",
+    "support": "Shared project view, reporting layer",
+    "evidence": "Leads self-serve status without asking contributors"
+   },
+   {
+    "id": "c197035f-e446-4147-a749-62b540e209ab",
+    "name": "Keep it effortlessly current",
+    "customerAction": "Contributor trusts the inbox at day's end",
+    "frontstage": "Attention items surfaced; stale or unowned work flagged",
+    "backstage": "Freshness checks and sync keep data current without manual upkeep",
+    "support": "Sync jobs, freshness/health checks",
+    "evidence": "A close-out view that confirms nothing slipped"
+   }
+  ]
+ },
+ "storyboard": {
+  "scenario": "Marcus starts a Monday buried in three spreadsheets and discovers, via My Project Inbox, a collision that would have blown up a release week \u2014 then coordinates it away before lunch.",
+  "persona": "Marcus Chen, Staff Software Engineer",
+  "frames": [
+   {
+    "id": "557d2937-1465-4e4c-89cc-0fecb5cfff7b",
+    "panel": 1,
+    "description": "Monday morning: Marcus stares at three project spreadsheets, an overflowing inbox, and two chat channels, trying to figure out what's actually his.",
+    "dialogue": "\"Somewhere in here is my actual list for the week.\"",
+    "emotion": "Frustrated"
+   },
+   {
+    "id": "5b2ad0c2-f4ad-4c45-a5b5-9234da9fe65d",
+    "panel": 2,
+    "description": "He opens My Project Inbox for the first real time; everything he owns across all four projects is aggregated into one prioritized view.",
+    "dialogue": "\"That's... all of it, in one place.\"",
+    "emotion": "Surprised"
+   },
+   {
+    "id": "cd8c4678-be1d-4d9d-bc6d-57a69d36e8df",
+    "panel": 3,
+    "description": "A collision flag lights up: two projects both list Marcus as owner of the same integration, due the same release week.",
+    "dialogue": "\"That's exactly the trap that burned us last quarter.\"",
+    "emotion": "Alarmed but validated"
+   },
+   {
+    "id": "281adf4e-570c-4f6f-8e99-c61838c56774",
+    "panel": 4,
+    "description": "He resolves ownership in one action; both project views update, and the second project's lead is notified automatically.",
+    "dialogue": "\"Handled \u2014 and nobody had to find out the hard way.\"",
+    "emotion": "Relieved"
+   },
+   {
+    "id": "09de65da-532c-42bb-919e-73ac80cccba3",
+    "panel": 5,
+    "description": "On a shared deliverable he sees who's involved and nudges the one blocker in-context, without a single email.",
+    "dialogue": "\"No phone tag \u2014 just a nudge to the right person.\"",
+    "emotion": "Confident"
+   },
+   {
+    "id": "26e29cd6-c8c9-4b45-871d-8bb0cff4cbfb",
+    "panel": 6,
+    "description": "By day's end his inbox is current, his lead self-served status without pinging him, and Marcus logs off sure nothing slipped.",
+    "dialogue": "\"First Monday in a while I know exactly where everything stands.\"",
+    "emotion": "Proud"
+   }
+  ]
+ },
+ "informationArchitecture": {
+  "overview": "My Project Inbox is organized around a person-centric inbox layered on shared project state, with clear surfaces for ownership, collaboration, the lead's project view, and the integrations that keep it current.",
+  "nodes": [
+   {
+    "id": "n1",
+    "label": "My Project Inbox",
+    "level": 0,
+    "parentId": null,
+    "description": "Root \u2014 a shared coordination system with a personalized inbox per contributor"
+   },
+   {
+    "id": "n2",
+    "label": "My Inbox",
+    "level": 1,
+    "parentId": "n1",
+    "description": "The per-person home: everything you own or contribute to, across projects"
+   },
+   {
+    "id": "n3",
+    "label": "Owned by Me",
+    "level": 2,
+    "parentId": "n2",
+    "description": "Items where you are the explicit owner, prioritized"
+   },
+   {
+    "id": "n4",
+    "label": "Involved / Contributing",
+    "level": 2,
+    "parentId": "n2",
+    "description": "Items you contribute to but don't own"
+   },
+   {
+    "id": "n5",
+    "label": "Attention & Collisions",
+    "level": 2,
+    "parentId": "n2",
+    "description": "Ambiguous ownership, colliding assignments, and stale items"
+   },
+   {
+    "id": "n6",
+    "label": "Work Item",
+    "level": 1,
+    "parentId": "n1",
+    "description": "The unit of work with its coordination context"
+   },
+   {
+    "id": "n7",
+    "label": "Ownership",
+    "level": 2,
+    "parentId": "n6",
+    "description": "Explicit owner and role on every item"
+   },
+   {
+    "id": "n8",
+    "label": "Collaborators",
+    "level": 2,
+    "parentId": "n6",
+    "description": "Who else is involved on the item"
+   },
+   {
+    "id": "n9",
+    "label": "Dependencies & Blockers",
+    "level": 2,
+    "parentId": "n6",
+    "description": "What's blocking and who's waiting, with in-context nudges"
+   },
+   {
+    "id": "n10",
+    "label": "Status",
+    "level": 2,
+    "parentId": "n6",
+    "description": "Single source of status, updated once and seen everywhere"
+   },
+   {
+    "id": "n11",
+    "label": "Project View",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Shared project state for leads, from the same source as inboxes"
+   },
+   {
+    "id": "n12",
+    "label": "Ownership Map",
+    "level": 2,
+    "parentId": "n11",
+    "description": "Who owns what across the project, at a glance"
+   },
+   {
+    "id": "n13",
+    "label": "Dependencies & Timeline",
+    "level": 2,
+    "parentId": "n11",
+    "description": "Cross-item dependencies and delivery view"
+   },
+   {
+    "id": "n14",
+    "label": "Integrations",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Connections to Jira, email, chat, and docs that keep the inbox current"
+   },
+   {
+    "id": "n15",
+    "label": "Notifications",
+    "level": 1,
+    "parentId": "n1",
+    "description": "In-context nudges and updates delivered to the right inbox"
+   }
+  ]
+ },
+ "insights": {
+  "northStar": "Share of contributors who start each day in My Project Inbox and can reliably see everything they own \u2014 with ownership collisions caught before they cause slippage.",
+  "metrics": [
+   {
+    "id": "dab29a6e-7d61-4bee-a6bb-86c5579ace1a",
+    "category": "Adoption",
+    "name": "Daily inbox habit",
+    "description": "Contributors opening the inbox as their first coordination step each day",
+    "target": "\u2265 80% of active contributors",
+    "measurement": "Daily first-touch analytics"
+   },
+   {
+    "id": "fec4abfc-2818-4988-95ab-b6fdc2142ce1",
+    "category": "Quality",
+    "name": "Ownership clarity",
+    "description": "Share of work items with a single, explicit, uncontested owner",
+    "target": "\u2265 95%",
+    "measurement": "Ownership state across items"
+   },
+   {
+    "id": "8a3fd1e4-c95a-4f73-86d0-f2e49ea8da68",
+    "category": "Efficiency",
+    "name": "Collisions caught early",
+    "description": "Ownership collisions surfaced before they cause a slip or rework",
+    "target": "Catch the majority pre-impact",
+    "measurement": "Collision flags vs. late-discovered conflicts"
+   },
+   {
+    "id": "3c4751b7-5f37-4919-8471-cf227d017db3",
+    "category": "Efficiency",
+    "name": "Status-request reduction",
+    "description": "Drop in 'what's the status?' pings to contributors",
+    "target": "Down 50% vs. baseline",
+    "measurement": "Message/ticket sampling and surveys"
+   },
+   {
+    "id": "5a7bbae2-00d2-4b9d-8652-d8ad59bd91c2",
+    "category": "Engagement",
+    "name": "Update-once compliance",
+    "description": "Status updates made once in the inbox rather than duplicated across tools",
+    "target": "\u2265 90% single-source updates",
+    "measurement": "Update events vs. duplicate posts"
+   },
+   {
+    "id": "dbb383e1-6ed5-4bdf-b396-9f1e864b3835",
+    "category": "Trust",
+    "name": "Confidence nothing slipped",
+    "description": "Contributors reporting confidence their owned work is fully visible",
+    "target": "\u2265 85% agree",
+    "measurement": "Periodic contributor survey"
+   }
+  ]
+ },
+ "figma": {
+  "fileUrl": "",
+  "fileId": "",
+  "generationStatus": "idle"
+ },
+ "sources": [
+  {
+   "id": "8018a5fb-1a85-4b36-9391-0eeaf4533d17",
+   "type": "founder-input",
+   "title": "Verizon My Project Inbox case study brief",
+   "content": "Verizon's engineering teams were managing critical work through scattered spreadsheets, buried email threads, and outdated tracking tools. Projects collided, ownership blurred, and contributors lacked a dependable way to understand what they were responsible for \u2014 or who else was involved. The issue was never capability. The issue was the absence of a shared system for coordination.",
+   "addedAt": "2026-08-12T00:00:00.000Z"
+  }
+ ]
+}

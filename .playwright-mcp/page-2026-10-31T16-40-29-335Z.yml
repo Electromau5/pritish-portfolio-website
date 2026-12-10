@@ -1,0 +1,204 @@
+- generic [active] [ref=f54e1]:
+  - generic [ref=f54e3]:
+    - navigation [ref=f54e4]:
+      - button "Pritish Sai" [ref=f54e6] [cursor=pointer]
+      - generic [ref=f54e7]:
+        - link "Work" [ref=f54e8] [cursor=pointer]:
+          - /url: /#section-3
+        - link "Design Systems" [ref=f54e9] [cursor=pointer]:
+          - /url: /design-systems
+        - link "Resume" [ref=f54e10] [cursor=pointer]:
+          - /url: /resume.pdf
+    - generic [ref=f54e12]:
+      - generic [ref=f54e13]: Draft
+      - generic [ref=f54e14]: Derived from the NYCEPAS product case study. Items marked “To confirm” need real details before publishing.
+    - generic [ref=f54e16]:
+      - generic [ref=f54e17]:
+        - generic [ref=f54e18]: Design System — GovTech · Explainable AI
+        - generic [ref=f54e19]: NYCERS
+      - generic [ref=f54e20]:
+        - heading "NYCEPAS Design System" [level=1] [ref=f54e21]
+        - paragraph [ref=f54e22]: A design system for high-stakes, explainable decisions — components that show their work, mark uncertainty, and leave an audit trail, so pension specialists across four units can trust AI-assisted determinations.
+      - generic [ref=f54e23]:
+        - generic [ref=f54e24]:
+          - generic [ref=f54e25]: PRODUCT
+          - generic [ref=f54e26]: NYCEPAS
+        - generic [ref=f54e27]:
+          - generic [ref=f54e28]: CLIENT
+          - generic [ref=f54e29]: NYCERS
+        - generic [ref=f54e30]:
+          - generic [ref=f54e31]: ROLE
+          - generic [ref=f54e32]: To confirm
+        - generic [ref=f54e33]:
+          - generic [ref=f54e34]: STATUS
+          - generic [ref=f54e35]: Draft case study
+    - generic [ref=f54e36]:
+      - generic [ref=f54e37]:
+        - generic [ref=f54e38]: (01) Why a System
+        - heading "A wrong number is paid for a retiree’s lifetime." [level=2] [ref=f54e39]
+      - generic [ref=f54e40]:
+        - paragraph [ref=f54e41]: NYCEPAS puts AI-assisted tier, eligibility, and benefit determinations in front of specialists who must stand behind them. The interface had to make reasoning visible and correctness auditable — consistently, in every unit.
+        - generic [ref=f54e42]:
+          - generic [ref=f54e44]:
+            - generic [ref=f54e45]: "01"
+            - generic [ref=f54e46]:
+              - generic [ref=f54e47]: Explainability had to be consistent
+              - generic [ref=f54e48]: Citations, sourced inputs, and confidence needed one visual language everywhere a determination appears.
+          - generic [ref=f54e50]:
+            - generic [ref=f54e51]: "02"
+            - generic [ref=f54e52]:
+              - generic [ref=f54e53]: Four units, one case
+              - generic [ref=f54e54]: Client Services, Finance, Legal, and the Medical Board work the same case file, so status and hand-offs needed shared components.
+          - generic [ref=f54e56]:
+            - generic [ref=f54e57]: "03"
+            - generic [ref=f54e58]:
+              - generic [ref=f54e59]: Uncertainty must be visible
+              - generic [ref=f54e60]: Low-confidence extractions and provisional results had to look different from approved facts — never silently accepted.
+    - generic [ref=f54e61]:
+      - generic [ref=f54e62]:
+        - generic [ref=f54e63]: (02) Foundations
+        - heading "The decisions everything else inherits." [level=2] [ref=f54e64]
+      - generic [ref=f54e65]:
+        - generic [ref=f54e66]:
+          - generic [ref=f54e67]: Confidence
+          - generic [ref=f54e68]:
+            - generic [ref=f54e69]: Certainty States
+            - generic [ref=f54e70]: Distinct treatments for approved, proposed, provisional, and low-confidence values.
+        - generic [ref=f54e71]:
+          - generic [ref=f54e72]: Citation
+          - generic [ref=f54e73]:
+            - generic [ref=f54e74]: Statute Reference Style
+            - generic [ref=f54e75]: A consistent way to attach and display the legal basis for a result.
+        - generic [ref=f54e76]:
+          - generic [ref=f54e77]: Status
+          - generic [ref=f54e78]:
+            - generic [ref=f54e79]: Cross-Unit Status Tokens
+            - generic [ref=f54e80]: Shared colours and labels for who holds a case, what’s pending, and how long it has waited.
+    - generic [ref=f54e81]:
+      - generic [ref=f54e82]:
+        - generic [ref=f54e83]: (03) Core Components
+        - heading "Components shaped by the product’s hardest moments." [level=2] [ref=f54e84]
+      - generic [ref=f54e85]:
+        - generic [ref=f54e86]:
+          - generic [ref=f54e87]: Component 01
+          - generic [ref=f54e88]:
+            - generic [ref=f54e89]: Case File Header
+            - generic [ref=f54e90]: Member, benefit type, current holder, and pending action at a glance.
+        - generic [ref=f54e91]:
+          - generic [ref=f54e92]: Component 02
+          - generic [ref=f54e93]:
+            - generic [ref=f54e94]: Document Checklist
+            - generic [ref=f54e95]: Required documents with present, missing, and low-confidence extraction states.
+        - generic [ref=f54e96]:
+          - generic [ref=f54e97]: Component 03
+          - generic [ref=f54e98]:
+            - generic [ref=f54e99]: Citation Chip
+            - generic [ref=f54e100]: Links a proposed tier or eligibility result to its statutory basis.
+        - generic [ref=f54e101]:
+          - generic [ref=f54e102]: Component 04
+          - generic [ref=f54e103]:
+            - generic [ref=f54e104]: Calculation Derivation
+            - generic [ref=f54e105]: Final average salary and payment options with every input sourced and editable.
+        - generic [ref=f54e106]:
+          - generic [ref=f54e107]: Component 05
+          - generic [ref=f54e108]:
+            - generic [ref=f54e109]: Approve / Override Control
+            - generic [ref=f54e110]: Approval gate that requires a reason for any override.
+        - generic [ref=f54e111]:
+          - generic [ref=f54e112]: Component 06
+          - generic [ref=f54e113]:
+            - generic [ref=f54e114]: Audit Timeline
+            - generic [ref=f54e115]: Versioned, locked record of every action and determination.
+    - generic [ref=f54e116]:
+      - generic [ref=f54e117]:
+        - generic [ref=f54e118]: (04) Usage Rules
+        - heading "Rules every component follows." [level=2] [ref=f54e119]
+      - generic [ref=f54e120]:
+        - generic [ref=f54e121]:
+          - generic [ref=f54e122]: "01"
+          - generic [ref=f54e123]:
+            - generic [ref=f54e124]: Show the work
+            - generic [ref=f54e125]: Every computed value can expand to its inputs and source.
+        - generic [ref=f54e126]:
+          - generic [ref=f54e127]: "02"
+          - generic [ref=f54e128]:
+            - generic [ref=f54e129]: AI proposes, a specialist approves
+            - generic [ref=f54e130]: No determination becomes final without an explicit approval action.
+        - generic [ref=f54e131]:
+          - generic [ref=f54e132]: "03"
+          - generic [ref=f54e133]:
+            - generic [ref=f54e134]: Never hide uncertainty
+            - generic [ref=f54e135]: Provisional and low-confidence states are always visually distinct.
+        - generic [ref=f54e136]:
+          - generic [ref=f54e137]: "04"
+          - generic [ref=f54e138]:
+            - generic [ref=f54e139]: Every override is explained
+            - generic [ref=f54e140]: Changes require a reason captured in the audit trail.
+    - generic [ref=f54e141]:
+      - generic [ref=f54e142]:
+        - generic [ref=f54e143]: (05) Governance & Handoff
+        - heading "How the system stays consistent." [level=2] [ref=f54e144]
+      - generic [ref=f54e145]:
+        - generic [ref=f54e146]:
+          - generic [ref=f54e147]: Accessibility for public sector
+          - generic [ref=f54e148]: "Target to confirm: accessibility standard the system was held to (e.g. WCAG 2.1 AA / Section 508)."
+        - generic [ref=f54e149]:
+          - generic [ref=f54e150]: Shared across four units
+          - generic [ref=f54e151]: Client Services, Finance, Legal, and Medical Board screens built from one component set.
+    - generic [ref=f54e152]:
+      - generic [ref=f54e153]:
+        - generic [ref=f54e154]: (06) Outcomes
+        - heading "What the system changed." [level=2] [ref=f54e155]
+      - generic [ref=f54e156]:
+        - generic [ref=f54e157]:
+          - generic [ref=f54e158]: To confirm
+          - generic [ref=f54e159]: TBD
+          - generic [ref=f54e160]: Component Coverage
+          - generic [ref=f54e161]: Share of NYCEPAS screens built from the system
+        - generic [ref=f54e162]:
+          - generic [ref=f54e163]: To confirm
+          - generic [ref=f54e164]: TBD
+          - generic [ref=f54e165]: Accessibility Compliance
+          - generic [ref=f54e166]: Audit result against the target standard
+        - generic [ref=f54e167]:
+          - generic [ref=f54e168]: To confirm
+          - generic [ref=f54e169]: TBD
+          - generic [ref=f54e170]: Design-to-Dev Speed
+          - generic [ref=f54e171]: Change in handoff or build time
+    - generic [ref=f54e172]:
+      - generic [ref=f54e173]:
+        - generic [ref=f54e174]: (07) To Confirm Before Publishing
+        - heading "Open questions for this draft." [level=2] [ref=f54e175]
+      - generic [ref=f54e176]:
+        - generic [ref=f54e177]:
+          - generic [ref=f54e178]: ☐
+          - generic [ref=f54e179]: Whether a dedicated design system was built for NYCEPAS, or components lived in the product.
+        - generic [ref=f54e180]:
+          - generic [ref=f54e181]: ☐
+          - generic [ref=f54e182]: Which components shipped vs. the derived list above.
+        - generic [ref=f54e183]:
+          - generic [ref=f54e184]: ☐
+          - generic [ref=f54e185]: Accessibility standard, tooling (Figma libraries, code framework), and your role.
+        - generic [ref=f54e186]:
+          - generic [ref=f54e187]: ☐
+          - generic [ref=f54e188]: Any measured results.
+        - button "Read the NYCEPAS product case study →" [ref=f54e189] [cursor=pointer]
+    - generic [ref=f54e190]:
+      - generic [ref=f54e191]: (Next Project Design Spec)
+      - generic [ref=f54e192]:
+        - generic [ref=f54e193]:
+          - heading "My Project Inbox Design System" [level=2] [ref=f54e194]
+          - paragraph [ref=f54e195]: A component system for making ownership explicit.
+        - button "View next project" [ref=f54e196] [cursor=pointer]: →
+    - contentinfo [ref=f54e197]:
+      - heading "Let's build the next intelligent system together." [level=2] [ref=f54e198]
+      - generic [ref=f54e199]:
+        - generic [ref=f54e200]: pritish@example.com
+        - generic [ref=f54e201]:
+          - generic [ref=f54e202]: LinkedIn
+          - generic [ref=f54e203]: GitHub
+          - generic [ref=f54e204]: Figma Community
+      - generic [ref=f54e205]:
+        - generic [ref=f54e206]: © 2026 Pritish Sai. Constructed with strict tokens.
+        - generic [ref=f54e207]: Available for Q3 Projects
+  - button "Open accessibility options" [ref=f54e211] [cursor=pointer]

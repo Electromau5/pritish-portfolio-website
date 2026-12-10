@@ -1,0 +1,55 @@
+{
+  "slug": "verizon-project-inbox",
+  "figmaUrl": "https://www.figma.com/design/GkAbydayCnzeaFnr86hmkB/Verizon---My-Projects-Inbox?node-id=2108-10587",
+  "artDirection": "Signal & Calm: graphite and off-white surfaces with Verizon-red used only as a precise signal for ownership collisions, a cool slate secondary, bold grotesque type with oversized item counts, and a signature ownership ribbon that segments who owns, contributes or is blocked, with collisions pulsing as a red notch.",
+  "screens": [
+    {
+      "name": "Splash",
+      "file": "/images/verizon-project-inbox/prototype/01-splash.png",
+      "nodeId": "2108:10591",
+      "caption": "The logo ribbon fades and scales in over two seconds while the inbox syncs Jira, Outlook and Slack."
+    },
+    {
+      "name": "Inbox — Today",
+      "file": "/images/verizon-project-inbox/prototype/02-inbox-today.png",
+      "nodeId": "2108:10714",
+      "caption": "Marcus sees what he owns and contributes to, with oversized counts and one collision called out first."
+    },
+    {
+      "name": "Item Detail",
+      "file": "/images/verizon-project-inbox/prototype/03-item-detail.png",
+      "nodeId": "2109:10760",
+      "caption": "One item shows its explicit owner, collaborators, dependencies and the competing claim in a single view."
+    },
+    {
+      "name": "Collision Review",
+      "file": "/images/verizon-project-inbox/prototype/04-collision-review.png",
+      "nodeId": "2109:10892",
+      "caption": "Two projects claim the same owner, and Marcus resolves it in one action with a preview of what changes."
+    },
+    {
+      "name": "Blocker Nudge",
+      "file": "/images/verizon-project-inbox/prototype/05-blocker-nudge.png",
+      "nodeId": "2112:10840",
+      "caption": "A pre-filled nudge to the person blocking him lands in their inbox, with no email chase."
+    },
+    {
+      "name": "Update Once",
+      "file": "/images/verizon-project-inbox/prototype/06-update-once.png",
+      "nodeId": "2112:10996",
+      "caption": "One status update propagates to the project view, collaborators and Jira, and any unsynced target is marked."
+    },
+    {
+      "name": "Manager Project View",
+      "file": "/images/verizon-project-inbox/prototype/07-manager-project-view.png",
+      "nodeId": "2114:10929",
+      "caption": "Priya reads an ownership map and dependency timeline built from the same data as every inbox."
+    },
+    {
+      "name": "End-of-day Close-out",
+      "file": "/images/verizon-project-inbox/prototype/08-end-of-day-close-out.png",
+      "nodeId": "2114:11164",
+      "caption": "The day closes with open items named, nothing marked all clear while unsynced, and tomorrow previewed."
+    }
+  ]
+}

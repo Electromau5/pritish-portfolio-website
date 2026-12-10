@@ -1,0 +1,49 @@
+{
+  "slug": "ai-school-decisions",
+  "figmaUrl": "https://www.figma.com/design/Z9SBqXxbeecziL7GfIBbAs/Insight-AI--v2-?node-id=53-295",
+  "artDirection": "Field Notes: warm paper, deep indigo ink, marigold accent and coral flags, set in Plus Jakarta Sans with handwritten Caveat margin notes. The signature elements are sticky-note annotations that live on the charts and a week-over-week trend ribbon for every student.",
+  "screens": [
+    {
+      "name": "Splash",
+      "file": "/images/ai-school-decisions/prototype/01-splash.png",
+      "nodeId": "55:300",
+      "caption": "The app opens on the Insight AI logo, animated in with Figma Motion, with margin notes and a week-over-week ribbon along the bottom."
+    },
+    {
+      "name": "Monday Digest",
+      "file": "/images/ai-school-decisions/prototype/02-monday-digest.png",
+      "nodeId": "57:304",
+      "caption": "Three flagged students each show why they were flagged, a week-over-week trend ribbon, and any margin notes from the team."
+    },
+    {
+      "name": "Student Trend Detail",
+      "file": "/images/ai-school-decisions/prototype/03-student-trend-detail.png",
+      "nodeId": "57:492",
+      "caption": "Attendance, achievement, course access and discipline sit side by side against peer benchmarks, with a sticky note pinned to the first dip."
+    },
+    {
+      "name": "Annotate a finding",
+      "file": "/images/ai-school-decisions/prototype/04-annotate-a-finding.png",
+      "nodeId": "58:375",
+      "caption": "Maria clicks a data point on the attendance chart and writes a decision as a sticky note that stays attached to that week."
+    },
+    {
+      "name": "Shared Report",
+      "file": "/images/ai-school-decisions/prototype/05-shared-report.png",
+      "nodeId": "58:527",
+      "caption": "A one-page Friday report with every flagged student and note is sent as a live link to the counselor and lead teacher."
+    },
+    {
+      "name": "Intervention Log",
+      "file": "/images/ai-school-decisions/prototype/06-intervention-log.png",
+      "nodeId": "60:420",
+      "caption": "Each intervention is tied to the note that started it and to a small ribbon showing whether the student's data is moving."
+    },
+    {
+      "name": "First Use — Empty",
+      "file": "/images/ai-school-decisions/prototype/07-first-use-empty.png",
+      "nodeId": "60:621",
+      "caption": "On day one the digest is empty and offers two equal ways to start: add students by hand or import the ATS exports with a preview."
+    }
+  ]
+}

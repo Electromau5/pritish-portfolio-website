@@ -1,0 +1,957 @@
+{
+ "id": "9c0b85d0-0479-4fb9-bf3f-07768e8b5400",
+ "name": "Data Mesh",
+ "hypothesis": {
+  "problem": "NOC engineers responsible for NBCUniversal's global content distribution monitor linear, cable, and streaming delivery through a patchwork of siloed tools. Latency, throughput, and error signals live in separate systems, so incidents are detected late and root-caused slowly \u2014 prolonging downtime on broadcast and streaming services where every second of outage carries massive revenue and reputational cost.",
+  "solution": "Data Mesh is an enterprise-grade observability platform for the media supply chain \u2014 a centralized nervous system that unifies latency, throughput, and error-rate telemetry across linear, cable, and streaming distribution into a single real-time operational view, so NOC engineers detect, triage, and resolve incidents faster and keep critical services on air.",
+  "hook": "The centralized nervous system for your media supply chain \u2014 see latency, throughput, and errors across every screen, in real time.",
+  "antiCustomer": "Single-platform streaming startups without a formal NOC, and teams whose distribution footprint is small enough that general-purpose APM (Datadog, New Relic) already covers their monitoring needs without media-supply-chain-specific context.",
+  "segments": [
+   {
+    "id": "143bc779-8e95-4831-81a5-7a6ec410dcd3",
+    "name": "NOC engineers \u2014 media distribution operations",
+    "description": "Network Operations Center engineers and broadcast/streaming operations teams at NBCUniversal responsible for the uptime of global content distribution across linear, cable, and streaming platforms.",
+    "painPoint": "They monitor linear, cable, and streaming delivery through fragmented, single-purpose tools. Latency, throughput, and error signals are scattered across systems, so outages are detected late and root-caused slowly \u2014 extending downtime on services where every second off-air is costly.",
+    "resolution": "A unified, real-time observability view that correlates latency, throughput, and error rates across every distribution path, letting engineers spot and resolve incidents before viewers are affected."
+   }
+  ]
+ },
+ "advantage": {
+  "capability": "Purpose-built to model the media supply chain end-to-end \u2014 ingest, transcode, packaging, CDN, and last-mile delivery across linear, cable, and streaming \u2014 correlating latency, throughput, and error rates into a single topology that general-purpose APM tools do not understand.",
+  "motivation": "In broadcast and streaming, downtime is measured in lost audiences and contractual penalties, not just SLA credits. NOC teams need one screen that shows where content flow is breaking before viewers ever notice.",
+  "insight": "The signals that predict a broadcast outage are already flowing through the supply chain \u2014 they are just scattered across a dozen systems that were never designed to speak the same language."
+ },
+ "principles": [
+  "Real-time over retrospective \u2014 surface latency, throughput, and error shifts the moment they happen, not in a next-day report",
+  "One topology, every platform \u2014 linear, cable, and streaming render in a single unified view, never as separate disconnected dashboards",
+  "Signal tied to impact \u2014 every metric maps to the content flow and audience it affects, so engineers triage by business severity, not raw number",
+  "Built for the 3am incident \u2014 the interface optimizes for fast detection and root-cause under pressure, not leisurely exploratory analysis",
+  "Boring reliability > flashy features",
+  "Outcome > Output"
+ ],
+ "clickTest": {
+  "riskiestAssumption": "NOC engineers will trust a unified real-time view enough to make it their primary incident-detection surface, displacing the siloed tools they currently rely on.",
+  "testMethod": "Instrument one NBCUniversal distribution path (a single regional streaming feed) into a live Data Mesh view and run it side-by-side with existing tooling during real operations shifts for two weeks.",
+  "successMetric": "Data Mesh surfaces at least one incident earlier than the incumbent tools, and NOC engineers reference it first in a majority of triage events by the end of the pilot."
+ },
+ "blueprint": {
+  "milestones": [
+   "M1 \u2014 Read-only telemetry lens: Ingest latency, throughput, and error-rate metrics from one existing distribution path (a single regional streaming feed) into a unified real-time view, running side-by-side with incumbent tooling. Prove NOC engineers will look at it during real shifts (3 weeks to build, 2 weeks to observe)",
+   "M2 \u2014 Supply-chain topology model: Map ingest \u2192 transcode \u2192 packaging \u2192 CDN \u2192 last-mile as a connected graph, so a metric anomaly renders in the context of the stage and content flow it affects, not as an isolated number (5 weeks)",
+   "M3 \u2014 Cross-platform unification: Bring linear, cable, and streaming telemetry into one topology and one alerting surface, with per-platform drill-down but a single operational view (5 weeks)",
+   "M4 \u2014 Correlation & anomaly detection: Automatically correlate related signals across stages and baseline normal behavior per path, so the platform surfaces a probable root-cause candidate instead of a wall of simultaneous alerts (6 weeks)",
+   "M5 \u2014 Incident workspace & business-impact severity: Tie every anomaly to the audience and service it affects, rank incidents by viewer/revenue impact, and give engineers a shared triage surface with timeline and handoff (5 weeks)",
+   "M6 \u2014 Rollout, integrations & on-call adoption: Wire in existing alerting (PagerDuty), ticketing, and the full distribution footprint; role-based access for engineers and ops managers; make Data Mesh the primary detection surface for the shift (4 weeks)"
+  ],
+  "blockers": [
+   "Telemetry is fragmented across vendor-specific systems (encoders, packagers, CDNs, QoE providers) with inconsistent formats and sampling rates \u2014 normalizing it into one topology is the core integration risk",
+   "Displacing tools NOC engineers already trust is a behavior-change gate, not a feature gate; the platform must earn 'primary surface' status by catching real incidents earlier",
+   "During tentpole live events (sports, awards, breaking news) the cost of a false-negative or a noisy false-positive is enormous \u2014 detection quality must be proven before it is relied on",
+   "Access to production telemetry and CDN/encoder APIs requires security review and vendor cooperation that can gate each new integration"
+  ],
+  "timelineNotes": "The sequence front-loads a read-only lens on a single path (M1) to de-risk the core adoption assumption \u2014 that engineers will actually watch it \u2014 before investing in the topology and correlation engine. Cross-platform unification (M3) precedes correlation (M4) because correlation is only valuable once linear, cable, and streaming share one graph. Business-impact severity (M5) is deliberately late: it depends on a working topology to map a metric to the audience it affects. Target: read-only pilot live by end of M1, unified cross-platform detection by end of M3 (~4 months), correlated incident workspace in production by end of M6."
+ },
+ "journey": {
+  "persona": "Ren\u00e9e Okafor \u2014 Senior NOC Engineer monitoring a high-stakes live streaming event",
+  "goal": "Detect and resolve a distribution incident before it reaches viewers, and prove the timeline afterward \u2014 without juggling a dozen disconnected tools",
+  "stages": [
+   {
+    "id": "f172f9db-10ba-4516-8b98-267fb961cc03",
+    "name": "The Wall of Tabs \u2014 Watching Everything, Seeing Nothing",
+    "steps": [
+     "Ren\u00e9e starts her shift opening a dozen dashboards across encoders, CDNs, QoE, and Grafana",
+     "Each tool shows one slice of the supply chain in its own units, sampling rate, and color scheme",
+     "She mentally stitches them together, holding the baseline for \"normal\" in her head",
+     "A tentpole live event ramps up; concurrency climbs into the millions and every board gets busier"
+    ],
+    "emotion": "Vigilant but stretched thin",
+    "painPoints": [
+     "No single place shows latency, throughput, and errors across all platforms at once",
+     "Each tool defines \"normal\" differently, so cross-tool comparison is manual and error-prone",
+     "Attention is the bottleneck \u2014 the more screens, the easier it is to miss the one that matters"
+    ],
+    "opportunities": [
+     "A unified real-time view collapses the wall of tabs into one operational picture",
+     "A learned per-path baseline removes the mental math of what \"normal\" looks like right now"
+    ]
+   },
+   {
+    "id": "38e9e28d-6a18-430a-a415-0734b9fe5e24",
+    "name": "The Alert Storm \u2014 Everything Red, Nothing Explained",
+    "steps": [
+     "A packaging fault ripples downstream; within seconds twenty alerts fire across five tools",
+     "Slack and PagerDuty flood with symptoms \u2014 CDN errors, rebuffering, throughput dips",
+     "Ren\u00e9e triages by hand, trying to separate the root cause from its many echoes",
+     "The war-room bridge opens and everyone is asking her what is actually happening"
+    ],
+    "emotion": "Adrenaline and pressure",
+    "painPoints": [
+     "Symptom alerts vastly outnumber cause alerts, and none of them are connected",
+     "Correlating across tools by timestamp burns the minutes that viewers feel as buffering",
+     "The louder the storm, the harder it is to find the single signal that started it"
+    ],
+    "opportunities": [
+     "Cross-stage correlation groups the echoes and surfaces a probable root-cause candidate",
+     "One incident timeline replaces frantic manual timestamp-matching across five systems"
+    ]
+   },
+   {
+    "id": "d5b97b71-6780-4137-a4b2-7c9292b56125",
+    "name": "Root-Cause Under Fire",
+    "steps": [
+     "Ren\u00e9e traces the fault upstream from CDN errors to the packager to a specific transcode profile",
+     "She confirms the blast radius \u2014 which channels, which regions, how many viewers affected",
+     "She coordinates the fix with the packaging team over the bridge while the event is live",
+     "Delivery recovers; she watches error rates fall back to baseline before standing down"
+    ],
+    "emotion": "Focused determination",
+    "painPoints": [
+     "Establishing blast radius means yet another manual sweep across regional CDN portals",
+     "Business impact (viewers, revenue) is invisible in the tools and estimated in her head",
+     "Every minute of manual tracing is a minute the incident stays viewer-facing"
+    ],
+    "opportunities": [
+     "Topology-aware tracing walks the supply chain automatically from symptom to source",
+     "Impact-ranked severity tells her instantly whether this is a nuisance or a headline"
+    ]
+   },
+   {
+    "id": "958bdf25-947e-43e8-b87b-f883fcb43bd4",
+    "name": "The Post-Incident Reckoning",
+    "steps": [
+     "The next morning Ren\u00e9e assembles a timeline for the incident review",
+     "She exports screenshots from five tools and reconciles their clocks by hand",
+     "Leadership wants to know detection time, blast radius, and whether it could recur",
+     "The write-up takes hours and still leaves gaps where the tools disagreed"
+    ],
+    "emotion": "Drained and slightly defensive",
+    "painPoints": [
+     "The evidence is scattered across systems that never share a clock or a schema",
+     "Reconstructing what happened is slow, manual, and never fully authoritative",
+     "Without a shared record, the same class of incident is likely to recur unlearned"
+    ],
+    "opportunities": [
+     "A single authoritative incident record and timeline is generated as the incident unfolds",
+     "Historical baselines turn each incident into a learned pattern that improves detection"
+    ]
+   }
+  ]
+ },
+ "empathyMap": {
+  "says": [
+   "'By the time three tools agree something's wrong, the viewers already saw it.'",
+   "'I don't need more alerts. I need the one alert that explains the other twenty.'",
+   "'Show me the whole supply chain on one screen and I'll catch it in seconds.'",
+   "'When the game's on, I'm not judged on dashboards \u2014 I'm judged on uptime.'"
+  ],
+  "thinks": [
+   "'The signal was always there in hindsight \u2014 why couldn't I see it in time?'",
+   "'If I trust this tool and it cries wolf during a tentpole event, I'm done trusting it.'",
+   "'Linear, cable, streaming \u2014 it's one supply chain, but my tools pretend it's three.'",
+   "'I could resolve this in half the time if I weren't stitching timestamps by hand.'"
+  ],
+  "does": [
+   "Keeps a dozen dashboards open and correlates them in her head in real time",
+   "Verifies every new alert against a source she already trusts before acting",
+   "Owns the hardest on-call rotations around live events",
+   "Rebuilds incident timelines manually from screenshots the morning after"
+  ],
+  "feels": [
+   "Stretched thin by attention-splitting across too many screens",
+   "Pressure in the war-room when everyone asks her what is happening",
+   "Distrust toward noisy tools that have cried wolf before",
+   "Quiet pride when a critical broadcast stays flawless on her watch"
+  ],
+  "pains": [
+   "Fragmented telemetry that never agrees across latency, throughput, and errors",
+   "Alert storms that bury the root cause under its own echoes",
+   "Manual cross-tool correlation that costs viewer-facing minutes",
+   "Scattered evidence that makes post-incident review slow and inconclusive"
+  ],
+  "gains": [
+   "One real-time view of the entire media supply chain across every platform",
+   "A probable root-cause candidate instead of a wall of symptom alerts",
+   "Impact-ranked severity that tells her instantly how much a fault matters",
+   "An authoritative incident timeline generated as events unfold"
+  ]
+ },
+ "persona": {
+  "name": "Ren\u00e9e Okafor",
+  "role": "Senior NOC Engineer, NBCUniversal Global Content Distribution",
+  "age": "38",
+  "location": "Englewood Cliffs, NJ (Global Network Operations Center)",
+  "quote": "'I don't get judged on dashboards \u2014 I get judged on whether the game stayed on. By the time three tools agree something's wrong, viewers already saw the spinner.'",
+  "bio": "Ren\u00e9e has spent twelve years in broadcast and streaming operations, the last five on NBCUniversal's global content distribution desk. She sits in the NOC watching linear channels, cable feeds, and streaming delivery to millions of concurrent viewers \u2014 and she is on-call for exactly the moments that cannot fail: Sunday Night Football, the Olympics, awards shows, breaking news. Her day is a mosaic of a dozen single-purpose tools: encoder dashboards, packager logs, CDN portals, a QoE provider, Grafana boards, and a wall of Slack alerts. She is technical and fast, but her real skill is pattern memory \u2014 she knows which flicker precedes an outage. Her frustration is that the signal is always there in hindsight; the tools just never showed it to her in one place in time. She trusts what she can verify, distrusts anything that cries wolf, and measures every new tool by one question: would it have caught the last incident sooner?",
+  "goals": [
+   "Detect distribution incidents before viewers ever see buffering or a black screen",
+   "See linear, cable, and streaming health in one place instead of a dozen tabs",
+   "Cut mean-time-to-detect and mean-time-to-resolve on critical live events",
+   "Walk into a post-incident review with a clear, evidence-backed timeline"
+  ],
+  "frustrations": [
+   "Latency, throughput, and error signals live in separate vendor tools that never agree",
+   "Alert storms during incidents bury the one signal that actually explains the cause",
+   "Root-causing means manually correlating timestamps across five systems under pressure",
+   "She often learns a stream degraded from social media before her tools escalate it"
+  ],
+  "behaviors": [
+   "Keeps a dozen dashboards open and mentally correlates them in real time",
+   "Trusts a new alert only after she has verified it against a source she already trusts",
+   "Runs toward the hardest live events and owns the on-call rotation others avoid",
+   "Judges every tool by whether it would have caught the last incident earlier"
+  ],
+  "tools": [
+   "Encoder & transcoder dashboards",
+   "CDN provider portals (multi-CDN)",
+   "A streaming QoE/analytics provider",
+   "Grafana / Prometheus boards",
+   "PagerDuty + Slack alert channels",
+   "Vendor-specific packager and origin logs"
+  ],
+  "motivations": [
+   "Keeping critical broadcasts on air \u2014 pride in an uninterrupted live event",
+   "Catching problems before viewers and executives ever notice",
+   "Being the calm, evidence-driven voice in a war-room",
+   "Ending the tab-juggling that makes a hard job harder"
+  ],
+  "personality": [
+   "Calm under pressure",
+   "Evidence-driven and skeptical of noise",
+   "Pattern-oriented",
+   "Fiercely accountable"
+  ],
+  "photoUrl": "",
+  "photoCredit": null
+ },
+ "personas": [
+  {
+   "label": "Primary User",
+   "type": "primary",
+   "name": "Ren\u00e9e Okafor",
+   "role": "Senior NOC Engineer, NBCUniversal Global Content Distribution",
+   "age": "38",
+   "location": "Englewood Cliffs, NJ (Global Network Operations Center)",
+   "quote": "'I don't get judged on dashboards \u2014 I get judged on whether the game stayed on. By the time three tools agree something's wrong, viewers already saw the spinner.'",
+   "bio": "Ren\u00e9e has spent twelve years in broadcast and streaming operations, the last five on NBCUniversal's global content distribution desk. She sits in the NOC watching linear channels, cable feeds, and streaming delivery to millions of concurrent viewers \u2014 and she is on-call for exactly the moments that cannot fail: Sunday Night Football, the Olympics, awards shows, breaking news. Her day is a mosaic of a dozen single-purpose tools: encoder dashboards, packager logs, CDN portals, a QoE provider, Grafana boards, and a wall of Slack alerts. She is technical and fast, but her real skill is pattern memory \u2014 she knows which flicker precedes an outage. Her frustration is that the signal is always there in hindsight; the tools just never showed it to her in one place in time. She trusts what she can verify, distrusts anything that cries wolf, and measures every new tool by one question: would it have caught the last incident sooner?",
+   "goals": [
+    "Detect distribution incidents before viewers ever see buffering or a black screen",
+    "See linear, cable, and streaming health in one place instead of a dozen tabs",
+    "Cut mean-time-to-detect and mean-time-to-resolve on critical live events",
+    "Walk into a post-incident review with a clear, evidence-backed timeline"
+   ],
+   "frustrations": [
+    "Latency, throughput, and error signals live in separate vendor tools that never agree",
+    "Alert storms during incidents bury the one signal that actually explains the cause",
+    "Root-causing means manually correlating timestamps across five systems under pressure",
+    "She often learns a stream degraded from social media before her tools escalate it"
+   ],
+   "behaviors": [
+    "Keeps a dozen dashboards open and mentally correlates them in real time",
+    "Trusts a new alert only after she has verified it against a source she already trusts",
+    "Runs toward the hardest live events and owns the on-call rotation others avoid",
+    "Judges every tool by whether it would have caught the last incident earlier"
+   ],
+   "tools": [
+    "Encoder & transcoder dashboards",
+    "CDN provider portals (multi-CDN)",
+    "A streaming QoE/analytics provider",
+    "Grafana / Prometheus boards",
+    "PagerDuty + Slack alert channels",
+    "Vendor-specific packager and origin logs"
+   ],
+   "motivations": [
+    "Keeping critical broadcasts on air \u2014 pride in an uninterrupted live event",
+    "Catching problems before viewers and executives ever notice",
+    "Being the calm, evidence-driven voice in a war-room",
+    "Ending the tab-juggling that makes a hard job harder"
+   ],
+   "personality": [
+    "Calm under pressure",
+    "Evidence-driven and skeptical of noise",
+    "Pattern-oriented",
+    "Fiercely accountable"
+   ],
+   "photoUrl": "",
+   "photoCredit": null
+  },
+  {
+   "id": "143bc779-8e95-4831-81a5-7a6ec410dcd3",
+   "label": "NOC engineers \u2014 media distribution operations",
+   "type": "primary",
+   "description": "Network Operations Center engineers and broadcast/streaming operations teams at NBCUniversal responsible for the uptime of global content distribution across linear, cable, and streaming platforms.",
+   "painPoint": "They monitor linear, cable, and streaming delivery through fragmented, single-purpose tools. Latency, throughput, and error signals are scattered across systems, so outages are detected late and root-caused slowly \u2014 extending downtime on services where every second off-air is costly.",
+   "resolution": "A unified, real-time observability view that correlates latency, throughput, and error rates across every distribution path, letting engineers spot and resolve incidents before viewers are affected."
+  }
+ ],
+ "competitors": [
+  {
+   "id": "6137d445-8e3d-4f32-b759-e678c1b2687d",
+   "name": "Datadog",
+   "website": "datadoghq.com",
+   "description": "The dominant general-purpose observability platform for infrastructure and applications. Powerful, extensible, and trusted by engineering orgs \u2014 but it models hosts, containers, and services, not a media supply chain. It has no native concept of a transcode profile, a packager, a CDN edge, or a linear channel, so media teams bolt those on with custom metrics and dashboards.",
+   "features": [
+    "Infra & APM monitoring",
+    "Metrics, traces, logs",
+    "Flexible dashboards & alerting",
+    "Huge integration catalog",
+    "Anomaly detection"
+   ],
+   "targetMarket": "Software engineering and infrastructure teams across all industries",
+   "painPoints": [
+    "No media-supply-chain topology out of the box",
+    "Broadcast/streaming context must be hand-built",
+    "Cost scales steeply with high-cardinality media telemetry",
+    "Not designed around a NOC live-event workflow"
+   ],
+   "pricing": "Usage-based per host / per metric / per GB ingested (enterprise contracts)",
+   "positioning": "Best-in-class generic observability; not media-native"
+  },
+  {
+   "id": "657b7cdd-906a-451a-96d5-1c8141c1e17b",
+   "name": "Conviva",
+   "website": "conviva.com",
+   "description": "A leader in streaming quality-of-experience analytics, measuring the viewer side of streaming \u2014 rebuffering, startup time, video quality \u2014 at massive scale. Strong on the streaming last mile and audience experience, but focused on QoE analytics rather than end-to-end operational observability across the upstream supply chain and across linear and cable.",
+   "features": [
+    "Streaming QoE analytics",
+    "Real-time viewer experience metrics",
+    "Ad monitoring",
+    "Audience insights",
+    "Alerting on experience KPIs"
+   ],
+   "targetMarket": "Streaming publishers and OTT platforms focused on viewer experience",
+   "painPoints": [
+    "Streaming-centric \u2014 limited linear/cable coverage",
+    "Viewer-side QoE, not upstream supply-chain root-cause",
+    "Less focused on encoder/packager/origin topology",
+    "Answers \"is the viewer suffering\" more than \"where is the fault\""
+   ],
+   "pricing": "Enterprise contracts based on viewing volume",
+   "positioning": "Owns streaming QoE; not the full cross-platform supply chain"
+  },
+  {
+   "id": "64509d3f-527d-417d-a94a-67f8fd5398a9",
+   "name": "Touchstream (VirtualNOC)",
+   "website": "touchstream.media",
+   "description": "A purpose-built video-delivery monitoring product aimed squarely at broadcast and streaming operations teams, correlating signals across the delivery chain to speed up root-cause. The closest category competitor to Data Mesh \u2014 the difference is depth of a unified cross-platform topology and how tightly detection ties to business impact at NBCU scale.",
+   "features": [
+    "Video delivery monitoring",
+    "Cross-vendor correlation",
+    "Root-cause workflows",
+    "CDN & origin visibility",
+    "NOC-oriented dashboards"
+   ],
+   "targetMarket": "Broadcast & streaming operations / NOC teams",
+   "painPoints": [
+    "Less deep on linear + cable + streaming as one graph",
+    "Impact-ranked severity is not the core organizing principle",
+    "Correlation breadth varies by integration coverage",
+    "Not tailored to NBCU-scale tentpole live events"
+   ],
+   "pricing": "Enterprise SaaS subscription",
+   "positioning": "Video-delivery monitoring; the nearest direct competitor"
+  },
+  {
+   "id": "d7489473-5f1d-4e51-a51c-938249dd9a00",
+   "name": "Telestream (iQ / Sentry)",
+   "website": "telestream.net",
+   "description": "A deep bench of media-specific monitoring and QC tools spanning IP/video quality, compliance, and delivery. Extremely strong at the signal and compliance layer, but historically a suite of specialized probes and point tools rather than a single real-time nervous system unifying latency, throughput, and errors across the whole distribution footprint.",
+   "features": [
+    "Video/IP quality monitoring",
+    "Compliance & QC",
+    "Deep media probes",
+    "Fault detection",
+    "Broadcast-grade measurement"
+   ],
+   "targetMarket": "Broadcast engineering and media QC teams",
+   "painPoints": [
+    "Point-tool suite rather than one unified view",
+    "Signal/compliance focus over supply-chain topology",
+    "Correlating across the suite is still manual",
+    "Heavier for engineering than for real-time NOC triage"
+   ],
+   "pricing": "Per-probe / per-tool licensing (enterprise)",
+   "positioning": "Deep media QC probes; fragmented rather than unified"
+  },
+  {
+   "id": "07cda263-c731-4a4c-b1a0-60c9f7658d77",
+   "name": "Grafana + Prometheus (DIY stack)",
+   "website": "grafana.com",
+   "description": "The build-it-yourself baseline most media ops teams already run. Open, flexible, and free to start, but the supply-chain model, correlation logic, and impact severity are all whatever the team wires up by hand. It is exactly the wall of disconnected dashboards Data Mesh is designed to replace \u2014 the incumbent isn't a product, it's a pile of boards.",
+   "features": [
+    "Open dashboards",
+    "Time-series metrics",
+    "Custom alerting",
+    "Highly extensible",
+    "Free / open-source core"
+   ],
+   "targetMarket": "In-house engineering and ops teams building their own monitoring",
+   "painPoints": [
+    "No native supply-chain topology or correlation",
+    "Every insight is hand-built and hand-maintained",
+    "The wall-of-tabs problem is inherent, not solved",
+    "No business-impact severity without custom work"
+   ],
+   "pricing": "Free open-source; Grafana Cloud usage-based tiers",
+   "positioning": "The DIY status quo Data Mesh replaces"
+  }
+ ],
+ "importanceMatrix": {
+  "items": [
+   {
+    "id": "9f15fc69-ee3b-441e-8d7c-5cf633b9fd3a",
+    "label": "Unified real-time view across linear, cable & streaming",
+    "description": "One operational picture of latency, throughput, and errors across every distribution platform, replacing the wall of tabs",
+    "importance": 0.97,
+    "solutionEffectiveness": 0.15
+   },
+   {
+    "id": "adce6183-caae-45ba-91c3-a27aa78a32bf",
+    "label": "Supply-chain topology (ingest \u2192 transcode \u2192 package \u2192 CDN \u2192 last mile)",
+    "description": "Every metric rendered in the context of the stage and content flow it affects, not as an isolated number",
+    "importance": 0.93,
+    "solutionEffectiveness": 0.1
+   },
+   {
+    "id": "a2aacf52-609f-42ee-bc82-0cc32b5fed52",
+    "label": "Cross-stage correlation & root-cause candidate",
+    "description": "Group symptom alerts and surface the single probable cause instead of a storm of echoes",
+    "importance": 0.95,
+    "solutionEffectiveness": 0.12
+   },
+   {
+    "id": "da261508-73d0-4f51-9931-6edfadf61890",
+    "label": "Early anomaly detection vs. learned baselines",
+    "description": "Catch a degradation before viewers see it by baselining normal behavior per path in real time",
+    "importance": 0.92,
+    "solutionEffectiveness": 0.2
+   },
+   {
+    "id": "3ecaefa1-c291-4c1c-890a-efadb8d18b0c",
+    "label": "Business-impact severity ranking",
+    "description": "Rank incidents by the audience, service, and revenue they affect so triage follows impact, not noise",
+    "importance": 0.88,
+    "solutionEffectiveness": 0.15
+   },
+   {
+    "id": "63d9aabb-30a7-4d41-9308-be9063bbf2a2",
+    "label": "Blast-radius mapping",
+    "description": "Instantly show which channels, regions, and how many viewers a fault affects",
+    "importance": 0.85,
+    "solutionEffectiveness": 0.18
+   },
+   {
+    "id": "734e0fa3-141d-4a7c-8d13-d89402b518d2",
+    "label": "Authoritative incident timeline & post-incident record",
+    "description": "A shared, clock-aligned record generated as the incident unfolds, ready for review",
+    "importance": 0.8,
+    "solutionEffectiveness": 0.15
+   },
+   {
+    "id": "435d8242-8f3a-4c89-bf8b-54dc43133751",
+    "label": "Alert-fatigue reduction",
+    "description": "Fewer, higher-signal alerts so the one that matters is not buried under twenty that do not",
+    "importance": 0.86,
+    "solutionEffectiveness": 0.2
+   },
+   {
+    "id": "cb6f09b3-513e-4de0-bd3c-3fb1910de772",
+    "label": "Integration with existing alerting & ticketing",
+    "description": "Fits PagerDuty, Slack, and ticketing rather than adding another silo",
+    "importance": 0.75,
+    "solutionEffectiveness": 0.35
+   }
+  ],
+  "generatedAt": "2026-08-12T00:00:00.000Z"
+ },
+ "userFlow": {
+  "persona": "Ren\u00e9e Okafor \u2014 Senior NOC Engineer on-call during a tentpole live streaming event",
+  "goal": "Detect, diagnose, and resolve a streaming latency spike before it becomes viewer-facing, and capture the incident record automatically",
+  "entryPoint": "Ren\u00e9e is watching the Data Mesh unified topology view on the NOC video wall as concurrency ramps into the millions.",
+  "exitPoint": "The fault is resolved before rebuffering spreads, blast radius is confirmed contained, and a complete incident timeline is saved to the review workspace \u2014 all from one surface.",
+  "generatedAt": "2026-08-12T00:00:00.000Z",
+  "steps": [
+   {
+    "id": "3b28cd4d-745a-44d2-aa2a-8f4d4d8fa239",
+    "label": "Data Mesh flags a latency anomaly on one streaming path",
+    "type": "system-action",
+    "description": "The topology view highlights a single packaging\u2192CDN edge where segment latency is drifting above its learned baseline, before error rates or rebuffering have climbed.",
+    "systemState": "One high-signal anomaly card appears at the top of the incident feed with the affected topology node lit; no alert storm.",
+    "branches": [
+     {
+      "condition": "If the drift stays within baseline variance",
+      "outcome": "The card auto-resolves and is logged quietly without paging anyone"
+     },
+     {
+      "condition": "If drift crosses the impact threshold",
+      "outcome": "Data Mesh escalates and pre-fills an incident with the affected node and blast radius"
+     }
+    ],
+    "friction": "Engineer may hesitate to trust a pre-emptive flag before symptoms are visible",
+    "navContext": "Unified topology view / incident feed",
+    "errorPath": "If baseline data is thin for this path, the card is labeled low-confidence rather than suppressed or over-escalated"
+   },
+   {
+    "id": "414af697-b083-4880-aad8-7e8fa97b3ea3",
+    "label": "Ren\u00e9e opens the anomaly and reads the correlated context",
+    "type": "user-action",
+    "description": "She clicks the anomaly; Data Mesh shows the upstream transcode profile, the packager, and the CDN edge as one traced path, with latency, throughput, and error trends aligned on a single clock.",
+    "systemState": "Incident workspace opens with correlated metrics, the topology trace highlighted, and a probable root-cause candidate suggested.",
+    "branches": [
+     {
+      "condition": "If the correlation is clear",
+      "outcome": "Root-cause candidate is shown with confidence and the upstream stage highlighted"
+     },
+     {
+      "condition": "If multiple stages are implicated",
+      "outcome": "Data Mesh ranks candidates and lets her pivot the trace stage by stage"
+     }
+    ],
+    "friction": "Too much detail at once could slow triage in a high-pressure moment",
+    "navContext": "Incident workspace / correlated trace",
+    "errorPath": "If a stage lacks telemetry, the trace marks the gap explicitly instead of implying the fault is elsewhere"
+   },
+   {
+    "id": "5e1690d3-d1d7-41a3-8aec-bc753ad75f7a",
+    "label": "Decide: fix upstream now, or watch for confirmation?",
+    "type": "user-decision",
+    "description": "Ren\u00e9e weighs the confidence of the root-cause candidate and the impact severity against acting before the fault is fully viewer-facing.",
+    "systemState": "Data Mesh displays impact-ranked severity \u2014 affected channels, regions, and projected viewers \u2014 next to the candidate.",
+    "branches": [
+     {
+      "condition": "If severity is high and confidence is high",
+      "outcome": "She moves immediately to coordinate the upstream fix"
+     },
+     {
+      "condition": "If confidence is moderate",
+      "outcome": "She pins the anomaly to watch a 60-second confirmation window while prepping the fix"
+     }
+    ],
+    "friction": "Acting too early risks a needless change; acting too late risks viewers seeing it",
+    "navContext": "Incident workspace / severity panel",
+    "errorPath": "If severity data is incomplete, Data Mesh defaults to the more cautious high-impact assumption and says so"
+   },
+   {
+    "id": "f5170d9d-3646-4928-a598-dc2977d91378",
+    "label": "Coordinate the fix and confirm blast radius contained",
+    "type": "user-action",
+    "description": "From the incident, she pages the packaging team with the pre-filled context and watches the traced path recover as the bad transcode profile is rolled back.",
+    "systemState": "Latency and error trends fall back toward baseline; the topology node returns to green; blast radius shows contained to two regions.",
+    "branches": [
+     {
+      "condition": "If metrics recover to baseline",
+      "outcome": "Data Mesh marks the incident resolved and freezes the timeline"
+     },
+     {
+      "condition": "If the fault spreads",
+      "outcome": "Severity auto-escalates and adjacent affected nodes are added to the same incident"
+     }
+    ],
+    "friction": "Hand-off context must be complete enough that the packaging team acts without re-investigating",
+    "navContext": "Incident workspace / PagerDuty handoff",
+    "errorPath": "If recovery stalls, Data Mesh keeps the incident open and prompts an escalation path rather than closing prematurely"
+   },
+   {
+    "id": "3a544af4-cdd1-4284-88c8-6e78efb65f61",
+    "label": "Data Mesh saves the authoritative incident timeline",
+    "type": "system-action",
+    "description": "As the incident closes, the platform has already assembled a clock-aligned record \u2014 detection time, correlated trace, actions taken, blast radius, and recovery \u2014 ready for the morning review.",
+    "systemState": "Incident record is stored with MTTD/MTTR computed automatically and exportable to the review workspace.",
+    "branches": [
+     {
+      "condition": "If review flags a recurring pattern",
+      "outcome": "The pattern is added to baselines to sharpen future detection"
+     },
+     {
+      "condition": "If the incident was novel",
+      "outcome": "It is tagged for a follow-up runbook so the next occurrence is caught faster"
+     }
+    ],
+    "friction": "Auto-generated records must be trusted as authoritative, not second-guessed against old screenshots",
+    "navContext": "Incident review workspace",
+    "errorPath": "If a data source was briefly unavailable during the incident, the timeline marks the gap rather than silently omitting it"
+   }
+  ]
+ },
+ "experienceMap": {
+  "overview": "End-to-end operational experience of a NOC engineer (Ren\u00e9e) and the ops manager she reports to (Daniel), from the fragmented status quo through onboarding Data Mesh to detecting, resolving, and learning from a live-event incident. Every phase turns on the same shift: from stitching a dozen tools by hand to reading one supply-chain-aware nervous system.",
+  "phases": [
+   {
+    "id": "8806afa1-c9c2-44ea-914a-6c272f672155",
+    "name": "Status Quo \u2014 The Wall of Tabs",
+    "channel": "NOC video wall \u00b7 vendor dashboards \u00b7 Grafana \u00b7 Slack/PagerDuty",
+    "touchpoints": [
+     "Encoder & CDN portals",
+     "QoE analytics tool",
+     "Grafana boards",
+     "Alert channels"
+    ],
+    "experience": "Engineers monitor linear, cable, and streaming through a dozen disconnected tools, holding \"normal\" in their heads. Detection depends on human attention split across screens; managers get status by asking.",
+    "emotion": "Stretched and reactive (engineer) / anxious about blind spots (manager)",
+    "insights": [
+     "The signal is almost always present in hindsight \u2014 the gap is unified, in-time visibility, not data"
+    ]
+   },
+   {
+    "id": "3c7136fb-c847-4ea1-ac0c-fe3c2f6589d3",
+    "name": "Onboarding \u2014 One Path, Read-Only",
+    "channel": "Data Mesh web app \u00b7 existing telemetry feeds",
+    "touchpoints": [
+     "Telemetry connector",
+     "First unified topology view",
+     "Side-by-side with incumbent tools"
+    ],
+    "experience": "A single distribution path is piped into Data Mesh read-only and run beside the old tools. Ren\u00e9e sees latency, throughput, and errors for that path in one place with a learned baseline, and starts glancing at it first.",
+    "emotion": "Cautiously curious (engineer) / low-risk optimism (manager)",
+    "insights": [
+     "Read-only side-by-side is the trust on-ramp: adoption is earned by catching one real thing earlier"
+    ]
+   },
+   {
+    "id": "142fa26f-2ee0-40b3-89c4-65e5f4fe2cd3",
+    "name": "Detection \u2014 The Anomaly Before the Storm",
+    "channel": "Data Mesh unified topology view",
+    "touchpoints": [
+     "Anomaly card",
+     "Learned baseline",
+     "Impact threshold"
+    ],
+    "experience": "During a live event, Data Mesh flags a latency drift on one edge before rebuffering spreads. Instead of an alert storm, Ren\u00e9e sees one high-signal card pointing at the topology node that matters.",
+    "emotion": "Alert but in control",
+    "insights": [
+     "Detecting the cause before the symptoms is the entire value \u2014 minutes here are viewer-facing minutes saved"
+    ]
+   },
+   {
+    "id": "ecfb05b1-bf44-4ebf-8a21-a73cccaf8c53",
+    "name": "Diagnosis & Resolution \u2014 Trace, Rank, Fix",
+    "channel": "Data Mesh incident workspace",
+    "touchpoints": [
+     "Correlated trace",
+     "Root-cause candidate",
+     "Impact-ranked severity",
+     "PagerDuty handoff"
+    ],
+    "experience": "She opens the incident, follows the traced path upstream to a bad transcode profile, sees blast radius and impact severity, and coordinates the fix from one surface as metrics recover.",
+    "emotion": "Focused and decisive",
+    "insights": [
+     "Correlation plus impact severity turns a chaotic war-room into a ranked, guided response"
+    ]
+   },
+   {
+    "id": "00fa193e-963d-4cab-bfbd-ed7e7cce3f06",
+    "name": "Learning \u2014 The Review That Writes Itself",
+    "channel": "Data Mesh incident review workspace",
+    "touchpoints": [
+     "Auto-generated timeline",
+     "MTTD/MTTR",
+     "Baseline update",
+     "Runbook tag"
+    ],
+    "experience": "The next morning the incident record already exists \u2014 clock-aligned, with detection and resolution times computed. Daniel reviews it in minutes; the pattern feeds back into detection so it is caught faster next time.",
+    "emotion": "Relieved and in control (engineer) / confident and informed (manager)",
+    "insights": [
+     "When the record writes itself, the org actually learns \u2014 each incident sharpens the next detection"
+    ]
+   }
+  ]
+ },
+ "serviceBlueprint": {
+  "overview": "Service blueprint for a single distribution incident moving from telemetry ingest to a resolved, documented event \u2014 showing what the NOC engineer does frontstage and what Data Mesh does backstage across the media supply chain.",
+  "steps": [
+   {
+    "id": "47d82e24-449b-467c-a68a-cc6e92d349b9",
+    "name": "Telemetry Ingest & Normalization",
+    "customerAction": "Engineer connects (or has pre-connected) encoder, packager, CDN, and QoE feeds during setup.",
+    "frontstage": "A guided connector shows each source coming online and populating the unified topology.",
+    "backstage": "Adapters normalize heterogeneous latency, throughput, and error metrics into one schema and map each source to a supply-chain node.",
+    "support": "Integration adapters, metric-normalization pipeline, topology model",
+    "evidence": "A live unified topology rendering all platforms in consistent units"
+   },
+   {
+    "id": "3d904d55-f16e-478c-930a-10bd1f61b506",
+    "name": "Baselining & Real-Time Monitoring",
+    "customerAction": "Engineer watches the unified view across linear, cable, and streaming during the shift.",
+    "frontstage": "One operational picture with per-node health and learned \"normal\" bands.",
+    "backstage": "Streaming metrics are continuously baselined per path so deviations are meaningful in context.",
+    "support": "Real-time metrics engine, per-path baseline models",
+    "evidence": "Green topology with live latency/throughput/error trends"
+   },
+   {
+    "id": "d73b70c0-127e-41d4-a565-b58fc210314f",
+    "name": "Anomaly Detection & Correlation",
+    "customerAction": "Engineer receives one high-signal anomaly card instead of an alert storm.",
+    "frontstage": "A single card lights the affected node and offers a probable root-cause candidate.",
+    "backstage": "The engine groups correlated symptoms across stages, traces the path, and ranks candidate causes by confidence.",
+    "support": "Correlation engine, anomaly detection, topology tracer",
+    "evidence": "An incident pre-filled with the traced path and a candidate cause"
+   },
+   {
+    "id": "8a5b5229-b53f-4a2b-be53-d1e386affcf3",
+    "name": "Impact Ranking & Triage",
+    "customerAction": "Engineer reads blast radius and severity to decide how urgently to act.",
+    "frontstage": "Severity panel shows affected channels, regions, and projected viewers.",
+    "backstage": "Impact model maps the affected topology nodes to audience and service data to compute business severity.",
+    "support": "Impact/severity model, audience & service mapping",
+    "evidence": "An impact-ranked incident that orders response by what matters"
+   },
+   {
+    "id": "3be795c0-518b-4d1e-90f4-7c3b899545cc",
+    "name": "Resolution & Handoff",
+    "customerAction": "Engineer coordinates the fix and pages the responsible team with full context.",
+    "frontstage": "One-click handoff carries the traced path, candidate, and severity to PagerDuty/ticketing.",
+    "backstage": "Incident state syncs bidirectionally with alerting and ticketing; recovery is tracked against baseline.",
+    "support": "PagerDuty/ticketing integrations, incident state store",
+    "evidence": "A recovering topology node and a contained blast radius"
+   },
+   {
+    "id": "bbd962bc-7ba8-4d2f-acf2-0289ad5f3337",
+    "name": "Post-Incident Record & Learning",
+    "customerAction": "Engineer and manager review the auto-generated timeline the next morning.",
+    "frontstage": "A clock-aligned incident record with MTTD/MTTR and a full action log, ready to export.",
+    "backstage": "The event is archived, metrics recomputed, and confirmed patterns fed back into baselines and runbooks.",
+    "support": "Incident record store, analytics, baseline/runbook feedback loop",
+    "evidence": "An authoritative review artifact and a sharper detection model"
+   }
+  ]
+ },
+ "storyboard": {
+  "scenario": "It is the fourth quarter of a marquee Sunday Night Football stream with millions of concurrent viewers. A bad transcode profile is about to ripple downstream into rebuffering \u2014 the kind of failure that trends on social media within minutes. Ren\u00e9e is on-call in the NOC, and this is the first tentpole event where Data Mesh is her primary detection surface.",
+  "persona": "Ren\u00e9e Okafor (Senior NOC Engineer) & Daniel Cho (NOC Operations Manager)",
+  "frames": [
+   {
+    "id": "37bb5b8d-cd10-4aee-931b-ff18c2864c12",
+    "panel": 1,
+    "description": "The NOC video wall glows with the Data Mesh unified topology \u2014 linear, cable, and streaming as one connected graph, all green, as concurrency climbs into the millions during the live game.",
+    "dialogue": "'Everything's green \u2014 but this is exactly when it bites you.'",
+    "emotion": "Vigilant"
+   },
+   {
+    "id": "9f9a676a-e401-4462-a228-6823f0ea12b2",
+    "panel": 2,
+    "description": "One node on the streaming path pulses amber. A single anomaly card rises to the top of the incident feed: segment latency drifting above baseline on a packaging\u2192CDN edge \u2014 before any rebuffering appears.",
+    "dialogue": "'Latency's drifting on one edge. No errors yet. Data Mesh caught it early.'",
+    "emotion": "Alert"
+   },
+   {
+    "id": "728ee4e9-527b-4833-96c0-4ac45fd2e5fe",
+    "panel": 3,
+    "description": "Ren\u00e9e opens the incident. The workspace traces the path upstream \u2014 transcode profile to packager to CDN \u2014 with latency, throughput, and errors aligned on one clock and a probable root-cause candidate flagged.",
+    "dialogue": "'It's pointing straight at the new transcode profile. Two regions in the blast radius.'",
+    "emotion": "Focused"
+   },
+   {
+    "id": "f8528895-fcf6-47ea-a508-5de68ebb6b23",
+    "panel": 4,
+    "description": "Daniel leans over her shoulder as the severity panel ranks the incident by projected viewers affected. In the old world this would already be a war-room; now it is one screen and one clear next action.",
+    "dialogue": "'High impact, high confidence. Page packaging \u2014 roll it back now.'",
+    "emotion": "Decisive"
+   },
+   {
+    "id": "a6f5d9fe-31ff-48bd-9bb5-faa6685ff927",
+    "panel": 5,
+    "description": "The bad profile is rolled back. On the wall the amber node fades back to green; latency and error trends fall to baseline. Viewers never saw a spinner. The game plays on uninterrupted.",
+    "dialogue": "'Recovered. Blast radius held to two regions. Nobody at home noticed a thing.'",
+    "emotion": "Relief"
+   },
+   {
+    "id": "8710f6a2-ebbf-48ee-b81a-f8603a28bed3",
+    "panel": 6,
+    "description": "The next morning, Daniel opens the incident review. The timeline already exists \u2014 detection time, trace, actions, recovery, MTTD and MTTR computed \u2014 no screenshots, no reconciling clocks.",
+    "dialogue": "'Detected before symptoms, resolved in four minutes, and the review wrote itself. This is the difference.'",
+    "emotion": "Confident"
+   }
+  ]
+ },
+ "informationArchitecture": {
+  "overview": "One platform organized around a live supply-chain topology. A real-time operational surface for detection and triage, per-platform drill-downs for linear/cable/streaming, an incident workspace for response, and an analytics/admin layer beneath \u2014 all reading the same normalized telemetry model.",
+  "nodes": [
+   {
+    "id": "n1",
+    "label": "Data Mesh Platform",
+    "level": 0,
+    "parentId": null,
+    "description": "Root \u2014 the centralized nervous system for the media supply chain"
+   },
+   {
+    "id": "n2",
+    "label": "Unified Topology View",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Real-time supply-chain graph (ingest \u2192 transcode \u2192 package \u2192 CDN \u2192 last mile) across all platforms"
+   },
+   {
+    "id": "n3",
+    "label": "Linear Monitoring",
+    "level": 2,
+    "parentId": "n2",
+    "description": "Latency, throughput, and error health for linear channel distribution"
+   },
+   {
+    "id": "n4",
+    "label": "Cable Monitoring",
+    "level": 2,
+    "parentId": "n2",
+    "description": "Distribution health across cable affiliate and MVPD delivery paths"
+   },
+   {
+    "id": "n5",
+    "label": "Streaming Monitoring",
+    "level": 2,
+    "parentId": "n2",
+    "description": "OTT/streaming delivery health with per-edge and per-region drill-down"
+   },
+   {
+    "id": "n6",
+    "label": "Metrics & Baselines",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Latency, throughput, and error-rate time series with learned per-path baselines"
+   },
+   {
+    "id": "n7",
+    "label": "Anomaly & Correlation Engine",
+    "level": 2,
+    "parentId": "n6",
+    "description": "Detects deviations, groups symptoms, and traces probable root cause across stages"
+   },
+   {
+    "id": "n8",
+    "label": "Alerting",
+    "level": 2,
+    "parentId": "n6",
+    "description": "High-signal alerts with impact thresholds; integrates with PagerDuty and Slack"
+   },
+   {
+    "id": "n9",
+    "label": "Incident Workspace",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Where an anomaly becomes a tracked, triaged, resolved incident"
+   },
+   {
+    "id": "n10",
+    "label": "Correlated Trace",
+    "level": 2,
+    "parentId": "n9",
+    "description": "Clock-aligned view of the affected path with root-cause candidate"
+   },
+   {
+    "id": "n11",
+    "label": "Impact & Severity",
+    "level": 2,
+    "parentId": "n9",
+    "description": "Blast radius and business-impact ranking by channels, regions, and viewers"
+   },
+   {
+    "id": "n12",
+    "label": "Handoff & Runbooks",
+    "level": 2,
+    "parentId": "n9",
+    "description": "Context-rich handoff to responders plus linked runbooks"
+   },
+   {
+    "id": "n13",
+    "label": "Incident Review & Analytics",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Auto-generated timelines, MTTD/MTTR, historical patterns, and reporting"
+   },
+   {
+    "id": "n14",
+    "label": "Integrations",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Encoder/packager/CDN/QoE telemetry connectors and alerting/ticketing sync"
+   },
+   {
+    "id": "n15",
+    "label": "Admin & Access",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Role-based access for engineers and ops managers, source config, and audit"
+   }
+  ]
+ },
+ "insights": {
+  "northStar": "Viewer-impacting downtime minutes prevented on critical broadcast and streaming services \u2014 the minutes of buffering, black screen, or degraded delivery that never reached an audience because Data Mesh surfaced the cause in time. Not dashboards watched, not alerts fired: the moment early detection converts into an incident viewers never experienced.",
+  "metrics": [
+   {
+    "id": "5b8af32b-bb08-48f4-b465-fca7dec540a4",
+    "category": "Detection",
+    "name": "Mean time to detect (MTTD)",
+    "description": "Elapsed time from a fault beginning to Data Mesh surfacing it to an engineer",
+    "target": "\u226550% reduction vs. incumbent tooling; majority of incidents detected before viewer-facing symptoms",
+    "measurement": "Fault-onset timestamp vs. anomaly-surfaced timestamp per incident"
+   },
+   {
+    "id": "467ed0c0-a7f0-4f13-8d40-d157a87668fd",
+    "category": "Resolution",
+    "name": "Mean time to resolve (MTTR)",
+    "description": "Elapsed time from detection to service recovered to baseline",
+    "target": "\u226530% reduction on critical live-event incidents",
+    "measurement": "Detection timestamp vs. baseline-recovery timestamp from the incident record"
+   },
+   {
+    "id": "424de118-831d-40f1-869e-2b2c6f8149f2",
+    "category": "Reliability",
+    "name": "Viewer-impacting downtime minutes",
+    "description": "Total minutes of degraded or interrupted delivery that reach viewers",
+    "target": "Sustained quarter-over-quarter reduction on tentpole events",
+    "measurement": "QoE + delivery telemetry correlated to incident windows"
+   },
+   {
+    "id": "c6315041-7eb9-4600-9faf-296307ed2770",
+    "category": "Signal quality",
+    "name": "Alert-to-incident precision",
+    "description": "Share of surfaced anomalies that correspond to a real, actionable incident",
+    "target": "\u226580% precision to earn and keep \"primary surface\" trust",
+    "measurement": "Confirmed incidents \u00f7 surfaced anomalies, reviewed post-incident"
+   },
+   {
+    "id": "6d221f48-797f-4d51-a13f-b947da451e04",
+    "category": "Adoption",
+    "name": "Primary-surface usage",
+    "description": "Share of triage events where engineers reference Data Mesh first",
+    "target": "\u226570% of incidents triaged from Data Mesh by end of rollout",
+    "measurement": "Incident workspace engagement vs. incumbent-tool usage logs"
+   },
+   {
+    "id": "ddc6fdf5-6967-4c41-ac97-dd934cd66441",
+    "category": "Coverage",
+    "name": "Supply-chain telemetry coverage",
+    "description": "Share of the distribution footprint modeled in the unified topology",
+    "target": "100% of critical linear, cable, and streaming paths connected",
+    "measurement": "Connected sources \u00f7 total critical distribution paths"
+   }
+  ]
+ },
+ "figma": {
+  "fileUrl": "https://www.figma.com/design/wq8PXOHT51gUqfKn9YrunR/Data-Mesh-copy?node-id=9-251",
+  "fileId": "wq8PXOHT51gUqfKn9YrunR",
+  "generationStatus": "complete",
+  "pageName": "Prototypes",
+  "screens": [
+   {
+    "name": "Real-Time Distribution Health (Dashboard)",
+    "nodeId": "9:296"
+   },
+   {
+    "name": "Service Detail \u2014 SNF US-East",
+    "nodeId": "23:676"
+   },
+   {
+    "name": "Services \u2014 Search & Browse",
+    "nodeId": "27:1069"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "0eae7ec7-791f-492c-a8bd-ea13beb15c73",
+   "type": "founder-input",
+   "title": "Data Mesh brief",
+   "content": "Data Mesh is an enterprise-grade observability platform developed for NBCUniversal's media supply chain. Much like tools such as Datadog or Snowflake for data, Data Mesh serves as the centralized nervous system for monitoring global content distribution across linear, cable, and streaming platforms. It empowers Network Operations Center (NOC) engineers to visualize latency, throughput, and error rates in real-time, reducing downtime for critical broadcast and streaming services.",
+   "addedAt": "2026-08-12T00:00:00.000Z"
+  }
+ ]
+}

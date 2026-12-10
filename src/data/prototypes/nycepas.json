@@ -1,0 +1,49 @@
+{
+  "slug": "nycepas",
+  "figmaUrl": "https://www.figma.com/design/gEsCuGp6S8xQdtwvEJa6mH/NYCERS---NYCEPAS?node-id=4011-706",
+  "artDirection": "Civic Ledger: warm paper neutrals with deep ink navy, civic-blue actions and brass for citations and locked records; Newsreader serif headlines with Inter UI and mono figures. Signature elements are the provenance chip on every figure and a wax-seal stamp on locked records.",
+  "screens": [
+    {
+      "name": "Splash",
+      "file": "/images/nycepas/prototype/01-splash.png",
+      "nodeId": "4011:712",
+      "caption": "The animated seal and wordmark open the app on a ledger-paper field."
+    },
+    {
+      "name": "Home — Exception Queue",
+      "file": "/images/nycepas/prototype/02-home-exception-queue.png",
+      "nodeId": "4012:726",
+      "caption": "Denise lands on exceptions first, each routed to the unit that owns it, with cases by unit alongside."
+    },
+    {
+      "name": "Case File",
+      "file": "/images/nycepas/prototype/03-case-file.png",
+      "nodeId": "4014:790",
+      "caption": "One shared record shows every unit's status in a swimlane, with each extracted figure carrying its source chip."
+    },
+    {
+      "name": "Tier & Eligibility",
+      "file": "/images/nycepas/prototype/04-tier-eligibility.png",
+      "nodeId": "4015:829",
+      "caption": "The proposed tier shows four passed checks, each cited to a rule and source document with a confidence dot."
+    },
+    {
+      "name": "Benefit Calculation",
+      "file": "/images/nycepas/prototype/05-benefit-calculation.png",
+      "nodeId": "4016:872",
+      "caption": "The benefit is built line by line, every input sourced, with a flagged salary figure and the FAS window charted."
+    },
+    {
+      "name": "Exception — Route to Finance",
+      "file": "/images/nycepas/prototype/06-exception-route-to-finance.png",
+      "nodeId": "4017:912",
+      "caption": "Conflicting 2024 pay sources sit side by side with the impact, and the case is routed to Finance with an AI-drafted question."
+    },
+    {
+      "name": "Finalization Tracker",
+      "file": "/images/nycepas/prototype/07-finalization-tracker.png",
+      "nodeId": "4018:962",
+      "caption": "A wax-seal stamp marks the locked record while the estimate waits for the Actuary's certified amount."
+    }
+  ]
+}

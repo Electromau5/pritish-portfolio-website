@@ -11,7 +11,11 @@ import ProjectDetailPage from './components/ProjectDetailPage';
 import CaseStudyDisplay from './components/CaseStudyDisplay';
 import CaseStudyPage from './components/CaseStudyPage';
 import HandsAICaseStudyPage from './components/HandsAICaseStudyPage';
-import NotionPropertyContractPage from './components/NotionPropertyContractPage';
+import NYCEPASCaseStudyPage from './components/NYCEPASCaseStudyPage';
+import VerizonProjectInboxPage from './components/VerizonProjectInboxPage';
+import DataMeshCaseStudyPage from './components/DataMeshCaseStudyPage';
+import DesignSystemsPage from './components/DesignSystemsPage';
+import DesignSystemCaseStudyPage from './components/DesignSystemCaseStudyPage';
 import CMSApp from './cms/CMSApp';
 import AccessibilityFAB from './components/AccessibilityFAB';
 import { Routes, Route } from 'react-router-dom';
@@ -76,7 +80,11 @@ const UXPortfolio = () => {
           <Route path="/project/:projectId" element={<ProjectDetailPage />} />
           <Route path="/work/ai-school-decisions" element={<CaseStudyPage />} />
           <Route path="/work/hands-ai" element={<HandsAICaseStudyPage />} />
-          <Route path="/work/notion-property-contract" element={<NotionPropertyContractPage />} />
+          <Route path="/work/nycepas" element={<NYCEPASCaseStudyPage />} />
+          <Route path="/work/verizon-project-inbox" element={<VerizonProjectInboxPage />} />
+          <Route path="/work/data-mesh" element={<DataMeshCaseStudyPage />} />
+          <Route path="/design-systems" element={<DesignSystemsPage />} />
+          <Route path="/design-systems/:slug" element={<DesignSystemCaseStudyPage />} />
           <Route path="/case-study/:slug" element={<CaseStudyDisplay />} />
           <Route path="/cms/*" element={<CMSApp />} />
         </Routes>

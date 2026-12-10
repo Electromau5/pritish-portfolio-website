@@ -1,0 +1,55 @@
+[     157ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ea9dffda:20102
+[     264ms] [LOG] ✓ Artifacts migration: Migration already completed @ http://localhost:5173/src/App.jsx?t=1793463692544:47
+[     264ms] [LOG] ✓ Artifacts migration: Migration already completed @ http://localhost:5173/src/App.jsx?t=1793463692544:47
+[     550ms] [LOG] ✓ Artifacts migration: Migration already completed @ http://localhost:5173/src/App.jsx?t=1793463692544:47
+[     550ms] [LOG] ✓ Artifacts migration: Migration already completed @ http://localhost:5173/src/App.jsx?t=1793463692544:47
+[    2161ms] [LOG] ✓ Artifacts migration: Migration already completed @ http://localhost:5173/src/App.jsx?t=1793463692544:47
+[    2161ms] [LOG] ✓ Artifacts migration: Migration already completed @ http://localhost:5173/src/App.jsx?t=1793463692544:47
+[    3733ms] [LOG] ✓ Artifacts migration: Migration already completed @ http://localhost:5173/src/App.jsx?t=1793463692544:47
+[    3733ms] [LOG] ✓ Artifacts migration: Migration already completed @ http://localhost:5173/src/App.jsx?t=1793463692544:47
+[    5344ms] [LOG] ✓ Artifacts migration: Migration already completed @ http://localhost:5173/src/App.jsx?t=1793463692544:47
+[    5344ms] [LOG] ✓ Artifacts migration: Migration already completed @ http://localhost:5173/src/App.jsx?t=1793463692544:47
+[   79017ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/components/HandsAICaseStudyPage.jsx?t=1793464002148:0
+[   79018ms] [ERROR] [vite] Failed to reload /src/components/HandsAICaseStudyPage.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:808
+[   79173ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/components/CaseStudyPage.jsx?t=1793464002151:0
+[   79175ms] [ERROR] [vite] Failed to reload /src/components/CaseStudyPage.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:808
+[   79216ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/components/NotionPropertyContractPage.jsx?t=1793464002154:0
+[   79219ms] [ERROR] [vite] Failed to reload /src/components/NotionPropertyContractPage.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:808
+[   93006ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/components/HandsAICaseStudyPage.jsx?t=1793464016134:0
+[   93007ms] [ERROR] [vite] Failed to reload /src/components/HandsAICaseStudyPage.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:808
+[   93381ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/components/CaseStudyPage.jsx?t=1793464016382:0
+[   93383ms] [ERROR] [vite] Failed to reload /src/components/CaseStudyPage.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:808
+[   94117ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/components/NotionPropertyContractPage.jsx?t=1793464016386:0
+[   94118ms] [ERROR] [vite] Failed to reload /src/components/NotionPropertyContractPage.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:808
+[  105912ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/components/HandsAICaseStudyPage.jsx?t=1793464029034:0
+[  105913ms] [ERROR] [vite] Failed to reload /src/components/HandsAICaseStudyPage.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:808
+[  106201ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/components/CaseStudyPage.jsx?t=1793464029040:0
+[  106210ms] [ERROR] [vite] Failed to reload /src/components/CaseStudyPage.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:808
+[  106389ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/src/components/NotionPropertyContractPage.jsx?t=1793464029043:0
+[  106397ms] [ERROR] [vite] Failed to reload /src/components/NotionPropertyContractPage.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:808
+[  140562ms] ReferenceError: NotionPropertyContractPage is not defined
+    at UXPortfolio (http://localhost:5173/src/App.jsx?t=1793464063621:173:64)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ea9dffda:18509:20)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ea9dffda:5654:24)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ea9dffda:7475:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ea9dffda:8525:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ea9dffda:997:72)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ea9dffda:12561:98)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ea9dffda:12424:43)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ea9dffda:12408:13)
+    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ea9dffda:11827:37)
+    at performSyncWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ea9dffda:13517:9)
+    at flushSyncWorkAcrossRoots_impl (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ea9dffda:13414:122)
+    at flushSyncWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ea9dffda:12076:86)
+    at Object.scheduleRefresh (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ea9dffda:372:11)
+    at http://localhost:5173/@react-refresh:228:17
+    at Set.forEach (<anonymous>)
+[  140560ms] [WARNING] %s
+
+%s
+ An error occurred in the <UXPortfolio> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries. @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=ea9dffda:6965
+[  140752ms] [LOG] ✓ Artifacts migration: Migration already completed @ http://localhost:5173/src/App.jsx?t=1793464063853:46
+[  140752ms] [LOG] ✓ Artifacts migration: Migration already completed @ http://localhost:5173/src/App.jsx?t=1793464063853:46
+[  146070ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5173/src/components/NotionPropertyContractPage.jsx?t=1793464069242:0
+[  146070ms] [ERROR] [vite] Failed to reload /src/components/NotionPropertyContractPage.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:5173/@vite/client:808

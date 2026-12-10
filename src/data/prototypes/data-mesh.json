@@ -1,0 +1,49 @@
+{
+  "slug": "data-mesh",
+  "figmaUrl": "https://www.figma.com/design/wq8PXOHT51gUqfKn9YrunR/Data-Mesh-copy",
+  "artDirection": "Mission Control, Lit: a deep blue-black console with a luminous mesh motif, electric teal for health and amber or magenta for degradation, JetBrains Mono for telemetry and Geist for labels. The signature is the supply chain as a glowing flow line with a latency ribbon beneath it.",
+  "screens": [
+    {
+      "name": "Splash",
+      "file": "/images/data-mesh/prototype/01-splash.png",
+      "nodeId": "49:379",
+      "caption": "The app opens on the Data Mesh mark with the five-stage supply chain glowing teal while live telemetry connects."
+    },
+    {
+      "name": "Real-Time Distribution Health (Dashboard)",
+      "file": "/images/data-mesh/prototype/02-real-time-distribution-health-dashboard.png",
+      "nodeId": "49:380",
+      "caption": "The supply chain is drawn as a living flow line whose nodes glow by health, with a latency ribbon that swells where the CDN edge is drifting."
+    },
+    {
+      "name": "Services — Search & Browse",
+      "file": "/images/data-mesh/prototype/03-services-search-browse.png",
+      "nodeId": "49:381",
+      "caption": "A command-style search and filter bar over a service table that floats the critical SNF US-East service to the top."
+    },
+    {
+      "name": "Service Detail — SNF US-East",
+      "file": "/images/data-mesh/prototype/04-service-detail-snf-us-east.png",
+      "nodeId": "49:382",
+      "caption": "One shared clock shows each stage's latency against its learned baseline, beside an AI-suggested cause that links to its source."
+    },
+    {
+      "name": "Incident Triage",
+      "file": "/images/data-mesh/prototype/05-incident-triage.png",
+      "nodeId": "49:383",
+      "caption": "The CDN alert is traced back to an upstream transcode profile change, with evidence and two clear options to decide between."
+    },
+    {
+      "name": "Confirm before act — 60 seconds",
+      "file": "/images/data-mesh/prototype/06-confirm-before-act-60-seconds.png",
+      "nodeId": "61:620",
+      "caption": "A 60-second hold spells out exactly what a rollback will and will not do before anything changes."
+    },
+    {
+      "name": "Incident Timeline — Saved",
+      "file": "/images/data-mesh/prototype/07-incident-timeline-saved.png",
+      "nodeId": "49:385",
+      "caption": "The incident record is saved automatically, the flow line is back to green, and an undo toast stays open."
+    }
+  ]
+}

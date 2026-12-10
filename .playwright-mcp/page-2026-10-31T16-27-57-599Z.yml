@@ -1,0 +1,231 @@
+- generic [active] [ref=f11e1]:
+  - generic [ref=f11e3]:
+    - navigation [ref=f11e4]:
+      - generic [ref=f11e5]:
+        - button "Pritish Sai" [ref=f11e6] [cursor=pointer]
+        - generic [ref=f11e7]:
+          - button "Work" [ref=f11e8] [cursor=pointer]
+          - button "About" [ref=f11e9] [cursor=pointer]
+          - link "Resume" [ref=f11e10] [cursor=pointer]:
+            - /url: /resume.pdf
+          - button "Contact" [ref=f11e11] [cursor=pointer]
+    - generic [ref=f11e13]:
+      - paragraph [ref=f11e14]: Pritish Sai · Lead Product Designer
+      - heading "Founding Product Designer and Design Systems Architect" [level=1] [ref=f11e15]
+      - paragraph [ref=f11e16]: "Senior design systems architect working end-to-end with AI. I design in Figma, build the system from zero, implement with Claude Code and Cursor, and ship deployed software — taking enterprise-grade AI products from concept to production. No handoffs, no mockup theater: working software is the deliverable."
+      - generic [ref=f11e17]:
+        - button "View work" [ref=f11e18] [cursor=pointer]
+        - link "Get in touch" [ref=f11e19] [cursor=pointer]:
+          - /url: mailto:pritish@example.com
+    - generic [ref=f11e21]:
+      - generic [ref=f11e22]:
+        - paragraph [ref=f11e23]: Selected Work
+        - heading "Featured Projects" [level=2] [ref=f11e24]
+      - generic [ref=f11e25]:
+        - article [ref=f11e26] [cursor=pointer]:
+          - img "Transforming Healthcare with Smart Automation" [ref=f11e28]
+          - generic [ref=f11e29]:
+            - generic [ref=f11e30]:
+              - generic [ref=f11e31]: "2024"
+              - generic [ref=f11e32]: ·
+              - generic [ref=f11e33]: Healthcare · AI Chatbot
+            - heading "Transforming Healthcare with Smart Automation" [level=3] [ref=f11e34]
+            - paragraph [ref=f11e35]: Redefining healthcare case management by embedding an intelligent assistant that turns complex case workflows into seamless, insight-driven experiences.
+            - generic [ref=f11e36]:
+              - generic [ref=f11e37]: Healthcare
+              - generic [ref=f11e38]: Conversational AI
+              - generic [ref=f11e39]: Case Automation
+        - article [ref=f11e40] [cursor=pointer]:
+          - img "AI for Smarter School Decisions" [ref=f11e42]
+          - generic [ref=f11e43]:
+            - generic [ref=f11e44]:
+              - generic [ref=f11e45]: "2023"
+              - generic [ref=f11e46]: ·
+              - generic [ref=f11e47]: Education · Data Analytics
+            - heading "AI for Smarter School Decisions" [level=3] [ref=f11e48]
+            - paragraph [ref=f11e49]: Distilling student and school data into clear, actionable insights that empower educators with real-time clarity and turn data complexity into strategic action.
+            - generic [ref=f11e50]:
+              - generic [ref=f11e51]: AI Insights
+              - generic [ref=f11e52]: Data Visualization
+              - generic [ref=f11e53]: Education
+        - article [ref=f11e54] [cursor=pointer]:
+          - paragraph [ref=f11e56]: 1440 × 960 · Project image
+          - generic [ref=f11e57]:
+            - generic [ref=f11e58]:
+              - generic [ref=f11e59]: NYCERS
+              - generic [ref=f11e60]: ·
+              - generic [ref=f11e61]: GovTech · AI Workflow
+            - heading "One Intelligent Case File for NYC Pensions" [level=3] [ref=f11e62]
+            - paragraph [ref=f11e63]: Modernizing NYC's pension administration system into an AI-assisted workflow that carries every member's case across Legal, Finance, Medical, and Client Services — from application to first pension check.
+            - generic [ref=f11e64]:
+              - generic [ref=f11e65]: GovTech
+              - generic [ref=f11e66]: AI Workflow
+              - generic [ref=f11e67]: Legacy Modernization
+        - article [ref=f11e68] [cursor=pointer]:
+          - img "Simplifying Verizon's Engineering Operations" [ref=f11e70]
+          - generic [ref=f11e71]:
+            - generic [ref=f11e72]:
+              - generic [ref=f11e73]: "2021"
+              - generic [ref=f11e74]: ·
+              - generic [ref=f11e75]: Enterprise · Project Management
+            - heading "Simplifying Verizon's Engineering Operations" [level=3] [ref=f11e76]
+            - paragraph [ref=f11e77]: Redesigned project management workflows to empower Verizon's engineering and network teams to manage complex initiatives from inception to delivery.
+            - generic [ref=f11e78]:
+              - generic [ref=f11e79]: Project Management
+              - generic [ref=f11e80]: Workflow Design
+              - generic [ref=f11e81]: Collaboration
+        - article [ref=f11e82] [cursor=pointer]:
+          - img "Structuring Network Data for Greater Clarity" [ref=f11e84]
+          - generic [ref=f11e85]:
+            - generic [ref=f11e86]:
+              - generic [ref=f11e87]: "2021"
+              - generic [ref=f11e88]: ·
+              - generic [ref=f11e89]: Enterprise · Monitoring Dashboard
+            - heading "Structuring Network Data for Greater Clarity" [level=3] [ref=f11e90]
+            - paragraph [ref=f11e91]: Reengineered Verizon's diagnostic interface by flattening overloaded network hierarchies into a modular, intuitive experience.
+            - generic [ref=f11e92]:
+              - generic [ref=f11e93]: Real-time Data
+              - generic [ref=f11e94]: Operations
+              - generic [ref=f11e95]: Data Visibility
+        - article [ref=f11e96] [cursor=pointer]:
+          - img "Reimagining Network Search for Field Operations" [ref=f11e98]
+          - generic [ref=f11e99]:
+            - generic [ref=f11e100]:
+              - generic [ref=f11e101]: "2021"
+              - generic [ref=f11e102]: ·
+              - generic [ref=f11e103]: Enterprise · Customer Experience
+            - heading "Reimagining Network Search for Field Operations" [level=3] [ref=f11e104]
+            - paragraph [ref=f11e105]: Redesigned Verizon's internal search function into an intuitive interface that enhanced metadata transparency and reorganized search logic.
+            - generic [ref=f11e106]:
+              - generic [ref=f11e107]: Customer Experience
+              - generic [ref=f11e108]: Enterprise Search
+              - generic [ref=f11e109]: Service Design
+    - generic [ref=f11e112]:
+      - generic [ref=f11e113]:
+        - paragraph [ref=f11e114]: About
+        - heading "Six years from enterprise systems to shipped AI products." [level=2] [ref=f11e115]
+        - generic [ref=f11e116]:
+          - paragraph [ref=f11e117]: I started in enterprise design at Verizon, building for complex, regulated workflows — then moved into AI at the NYC Department of Education, NYCERS, and CMA Global, where design stopped being about usability and started being about how people work with intelligent systems.
+          - paragraph [ref=f11e118]: Along the way I stopped handing off mockups. Now I design in Figma, build the design system from zero, and implement with AI-assisted tooling (Claude Code, Cursor) through to deployed software. Shipped products include GuardRail AI (AI trust and safety), Token Intelligence (design-system governance), and Bakufu (AI agent fleet governance).
+          - paragraph [ref=f11e119]: "My conviction: enterprise AI adoption is a design problem. Operators don't distrust AI because it's new — they distrust it because they can't verify it. So I design the trust layer: transparent reasoning, human-in-the-loop review, confidence signals, audit trails. The best AI doesn't replace judgment; it earns it."
+        - button "View my work" [ref=f11e120] [cursor=pointer]
+      - generic [ref=f11e121]:
+        - paragraph [ref=f11e122]: Career
+        - generic [ref=f11e123]:
+          - generic [ref=f11e124]:
+            - generic [ref=f11e125]:
+              - generic [ref=f11e126]: "2020"
+              - generic [ref=f11e127]: Verizon
+              - generic [ref=f11e128]: · UX Designer
+            - paragraph [ref=f11e129]: Led enterprise design initiatives for large-scale network management systems, focusing on complex workflows and engineering operations.
+          - generic [ref=f11e130]:
+            - generic [ref=f11e131]:
+              - generic [ref=f11e132]: "2022"
+              - generic [ref=f11e133]: NBC Universal
+              - generic [ref=f11e134]: · Senior UX Designer
+            - paragraph [ref=f11e135]: Designed media production workflows and content management systems for enterprise broadcast operations.
+          - generic [ref=f11e136]:
+            - generic [ref=f11e137]:
+              - generic [ref=f11e138]: "2023"
+              - generic [ref=f11e139]: NYC Public Schools
+              - generic [ref=f11e140]: · Lead UX Designer
+            - paragraph [ref=f11e141]: Pioneered AI-powered education analytics platforms, transforming how educators access and utilize student performance data.
+          - generic [ref=f11e142]:
+            - generic [ref=f11e143]:
+              - generic [ref=f11e144]: "2024"
+              - generic [ref=f11e145]: CMA Global
+              - generic [ref=f11e146]: · Lead Product Designer
+            - paragraph [ref=f11e147]: Led Enterprise AI product design, shaping intelligent systems that enhance decision-making and operational efficiency.
+          - generic [ref=f11e148]:
+            - generic [ref=f11e149]:
+              - generic [ref=f11e150]: "2025"
+              - generic [ref=f11e151]: NYCERS
+              - generic [ref=f11e152]: · Lead Product Designer
+            - paragraph [ref=f11e153]: Architected pension management systems and member experience platforms for New York City's largest retirement system.
+    - generic [ref=f11e155]:
+      - generic [ref=f11e156]:
+        - paragraph [ref=f11e157]: Expertise
+        - heading "Core Capabilities" [level=2] [ref=f11e158]
+      - generic [ref=f11e159]:
+        - generic [ref=f11e160]:
+          - heading "End-to-End Product Design for Enterprise AI" [level=3] [ref=f11e161]
+          - list [ref=f11e162]:
+            - listitem [ref=f11e163]:
+              - generic [ref=f11e164]: —
+              - text: Product Strategy & UX Architecture
+            - listitem [ref=f11e165]:
+              - generic [ref=f11e166]: —
+              - text: AI-Driven Workflow Design
+            - listitem [ref=f11e167]:
+              - generic [ref=f11e168]: —
+              - text: Complex Information Architecture
+            - listitem [ref=f11e169]:
+              - generic [ref=f11e170]: —
+              - text: End-to-End Service & Journey Mapping
+        - generic [ref=f11e171]:
+          - heading "Mixed-Methods Research & Validation" [level=3] [ref=f11e172]
+          - list [ref=f11e173]:
+            - listitem [ref=f11e174]:
+              - generic [ref=f11e175]: —
+              - text: Behavioral Research & Synthesis
+            - listitem [ref=f11e176]:
+              - generic [ref=f11e177]: —
+              - text: Multi-Role Interaction Design
+            - listitem [ref=f11e178]:
+              - generic [ref=f11e179]: —
+              - text: Systems Design for Regulated Environments
+        - generic [ref=f11e180]:
+          - heading "High-Fidelity Prototyping & Interface Design" [level=3] [ref=f11e181]
+          - list [ref=f11e182]:
+            - listitem [ref=f11e183]:
+              - generic [ref=f11e184]: —
+              - text: Prototyping for Complex Logic
+            - listitem [ref=f11e185]:
+              - generic [ref=f11e186]: —
+              - text: Data Interaction & Visualization
+            - listitem [ref=f11e187]:
+              - generic [ref=f11e188]: —
+              - text: AI Explainability & Trust Modeling
+        - generic [ref=f11e189]:
+          - heading "Scalable Design Systems" [level=3] [ref=f11e190]
+          - list [ref=f11e191]:
+            - listitem [ref=f11e192]:
+              - generic [ref=f11e193]: —
+              - text: Component Engineering
+            - listitem [ref=f11e194]:
+              - generic [ref=f11e195]: —
+              - text: Design Token Architecture
+            - listitem [ref=f11e196]:
+              - generic [ref=f11e197]: —
+              - text: Enterprise Systems Architecture
+        - generic [ref=f11e198]:
+          - heading "Cross-Functional Leadership" [level=3] [ref=f11e199]
+          - list [ref=f11e200]:
+            - listitem [ref=f11e201]:
+              - generic [ref=f11e202]: —
+              - text: Stakeholder Alignment Strategy
+            - listitem [ref=f11e203]:
+              - generic [ref=f11e204]: —
+              - text: Cross-Functional Product Alignment
+            - listitem [ref=f11e205]:
+              - generic [ref=f11e206]: —
+              - text: Executive Communication
+    - contentinfo [ref=f11e207]:
+      - generic [ref=f11e208]:
+        - paragraph [ref=f11e209]: Get in touch
+        - link [ref=f11e210] [cursor=pointer]:
+          - /url: mailto:pritish@example.com
+          - heading "Let's work together." [level=2] [ref=f11e211]: Let's worktogether.
+        - paragraph [ref=f11e212]: pritish@example.com
+        - generic [ref=f11e214]:
+          - paragraph [ref=f11e215]: © 2025 Pritish Sai — Product Designer
+          - generic [ref=f11e216]:
+            - link "LinkedIn" [ref=f11e217] [cursor=pointer]:
+              - /url: https://linkedin.com/in/pritishpatel
+            - link "Twitter" [ref=f11e218] [cursor=pointer]:
+              - /url: https://twitter.com
+            - link "Dribbble" [ref=f11e219] [cursor=pointer]:
+              - /url: https://dribbble.com
+            - link "Read.cv" [ref=f11e220] [cursor=pointer]:
+              - /url: https://read.cv
+  - button "Open accessibility options" [ref=f11e222] [cursor=pointer]

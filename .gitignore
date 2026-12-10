@@ -48,3 +48,7 @@ Thumbs.db
 .cursor/rules/snyk_rules.mdc
 .vercel
 .env*.local
+
+# MCP server
+mcp/node_modules/
+.mcp-trash/

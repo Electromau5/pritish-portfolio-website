@@ -1,0 +1,88 @@
+- generic [active] [ref=f53e1]:
+  - generic [ref=f53e3]:
+    - navigation [ref=f53e4]:
+      - generic [ref=f53e5]:
+        - button "Pritish Sai" [ref=f53e6] [cursor=pointer]
+        - generic [ref=f53e7]: / Systems Architect
+      - generic [ref=f53e8]:
+        - link "Work" [ref=f53e9] [cursor=pointer]:
+          - /url: /#section-3
+        - link "Design Systems" [ref=f53e10] [cursor=pointer]:
+          - /url: /design-systems
+        - link "About" [ref=f53e11] [cursor=pointer]:
+          - /url: /#section-1
+        - link "Resume" [ref=f53e12] [cursor=pointer]:
+          - /url: /resume.pdf
+        - generic [ref=f53e13]: Available for Q3 Projects
+    - generic [ref=f53e16]:
+      - generic [ref=f53e17]: Design Systems
+      - heading "The systems behind the products." [level=1] [ref=f53e18]
+      - paragraph [ref=f53e19]: How each product’s hardest moments — explaining an AI flag, auditing a pension decision, triaging an outage at 3am — shaped its foundations, components, and rules.
+    - generic [ref=f53e21]:
+      - button "CMA Global · Healthcare · AI UX Components Draft HANDS AI Design System Evolving a static UI kit into AI-ready design system infrastructure — semantic tokens, custom MCP integrations, and CI/CD quality gates — so a lean team could ship explainable AI caseworker tools across six U.S. health departments. Token Intelligence MCP AI UX Components Read draft →" [ref=f53e22] [cursor=pointer]:
+        - generic [ref=f53e23]:
+          - generic [ref=f53e24]: CMA Global · Healthcare · AI UX Components
+          - generic [ref=f53e25]: Draft
+        - generic [ref=f53e26]: HANDS AI Design System
+        - generic [ref=f53e27]: Evolving a static UI kit into AI-ready design system infrastructure — semantic tokens, custom MCP integrations, and CI/CD quality gates — so a lean team could ship explainable AI caseworker tools across six U.S. health departments.
+        - generic [ref=f53e28]:
+          - generic [ref=f53e29]: Token Intelligence
+          - generic [ref=f53e30]: MCP
+          - generic [ref=f53e31]: AI UX Components
+        - generic [ref=f53e32]: Read draft →
+      - button "NYC Department of Education · Education · Data Visualization Draft Insight AI Design System A token-bound React component library for student-data dashboards — turning raw attendance, grade, and discipline metrics into benchmarked visual narratives, annotations, and shareable reports. Adopted by the NYC DOE product team as its standard for internal dashboards. Data Visualization Dashboard Components Adopted by DOE Read draft →" [ref=f53e33] [cursor=pointer]:
+        - generic [ref=f53e34]:
+          - generic [ref=f53e35]: NYC Department of Education · Education · Data Visualization
+          - generic [ref=f53e36]: Draft
+        - generic [ref=f53e37]: Insight AI Design System
+        - generic [ref=f53e38]: A token-bound React component library for student-data dashboards — turning raw attendance, grade, and discipline metrics into benchmarked visual narratives, annotations, and shareable reports. Adopted by the NYC DOE product team as its standard for internal dashboards.
+        - generic [ref=f53e39]:
+          - generic [ref=f53e40]: Data Visualization
+          - generic [ref=f53e41]: Dashboard Components
+          - generic [ref=f53e42]: Adopted by DOE
+        - generic [ref=f53e43]: Read draft →
+      - button "NYCERS · GovTech · Explainable AI Draft NYCEPAS Design System A design system for high-stakes, explainable decisions — components that show their work, mark uncertainty, and leave an audit trail, so pension specialists across four units can trust AI-assisted determinations. Explainability Audit Trails Enterprise Workflow Read draft →" [ref=f53e44] [cursor=pointer]:
+        - generic [ref=f53e45]:
+          - generic [ref=f53e46]: NYCERS · GovTech · Explainable AI
+          - generic [ref=f53e47]: Draft
+        - generic [ref=f53e48]: NYCEPAS Design System
+        - generic [ref=f53e49]: A design system for high-stakes, explainable decisions — components that show their work, mark uncertainty, and leave an audit trail, so pension specialists across four units can trust AI-assisted determinations.
+        - generic [ref=f53e50]:
+          - generic [ref=f53e51]: Explainability
+          - generic [ref=f53e52]: Audit Trails
+          - generic [ref=f53e53]: Enterprise Workflow
+        - generic [ref=f53e54]: Read draft →
+      - button "Verizon · Enterprise · Work Coordination Draft My Project Inbox Design System A component system for making ownership explicit — inbox rows, ownership badges, collision flags, and dependency chips that read the same in a contributor’s inbox and a lead’s project view. Ownership UI Enterprise Status Systems Read draft →" [ref=f53e55] [cursor=pointer]:
+        - generic [ref=f53e56]:
+          - generic [ref=f53e57]: Verizon · Enterprise · Work Coordination
+          - generic [ref=f53e58]: Draft
+        - generic [ref=f53e59]: My Project Inbox Design System
+        - generic [ref=f53e60]: A component system for making ownership explicit — inbox rows, ownership badges, collision flags, and dependency chips that read the same in a contributor’s inbox and a lead’s project view.
+        - generic [ref=f53e61]:
+          - generic [ref=f53e62]: Ownership UI
+          - generic [ref=f53e63]: Enterprise
+          - generic [ref=f53e64]: Status Systems
+        - generic [ref=f53e65]: Read draft →
+      - button "NBCUniversal · Media Infrastructure · Real-Time Data Draft Data Mesh Design System A real-time observability system built for the 3am incident — topology nodes, anomaly cards, impact-ranked severity, and clock-aligned charts designed for NOC video walls and high-pressure triage. Real-Time Data Dark-First UI Incident Response Read draft →" [ref=f53e66] [cursor=pointer]:
+        - generic [ref=f53e67]:
+          - generic [ref=f53e68]: NBCUniversal · Media Infrastructure · Real-Time Data
+          - generic [ref=f53e69]: Draft
+        - generic [ref=f53e70]: Data Mesh Design System
+        - generic [ref=f53e71]: A real-time observability system built for the 3am incident — topology nodes, anomaly cards, impact-ranked severity, and clock-aligned charts designed for NOC video walls and high-pressure triage.
+        - generic [ref=f53e72]:
+          - generic [ref=f53e73]: Real-Time Data
+          - generic [ref=f53e74]: Dark-First UI
+          - generic [ref=f53e75]: Incident Response
+        - generic [ref=f53e76]: Read draft →
+    - contentinfo [ref=f53e77]:
+      - heading "Let's build the next intelligent system together." [level=2] [ref=f53e78]
+      - generic [ref=f53e79]:
+        - generic [ref=f53e80]: pritish@example.com
+        - generic [ref=f53e81]:
+          - generic [ref=f53e82]: LinkedIn
+          - generic [ref=f53e83]: GitHub
+          - generic [ref=f53e84]: Figma Community
+      - generic [ref=f53e85]:
+        - generic [ref=f53e86]: © 2026 Pritish Sai. Constructed with strict tokens.
+        - generic [ref=f53e87]: Available for Q3 Projects
+  - button "Open accessibility options" [ref=f53e91] [cursor=pointer]

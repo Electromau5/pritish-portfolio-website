@@ -1,11 +1,15 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const Navigation = ({ onNavigate, name = "Pritish Sai" }) => {
+    const navigate = useNavigate();
+    // hideOnMobile: in-page scroll links dropped below `sm` so the bar fits a phone
     const navItems = [
         { label: "Work", sectionIndex: 3 },
-        { label: "About", sectionIndex: 1 },
+        { label: "Design Systems", path: "/design-systems" },
+        { label: "About", sectionIndex: 1, hideOnMobile: true },
         { label: "Resume", href: "/resume.pdf" },
-        { label: "Contact", sectionIndex: 4 },
+        { label: "Contact", sectionIndex: 4, hideOnMobile: true },
     ];
 
     return (
@@ -30,7 +34,7 @@ const Navigation = ({ onNavigate, name = "Pritish Sai" }) => {
                 >
                     {name}
                 </button>
-                <div className="flex items-center gap-9">
+                <div className="flex items-center gap-4 sm:gap-9">
                     {navItems.map((item) =>
                         item.href ? (
                             <a
@@ -53,7 +57,8 @@ const Navigation = ({ onNavigate, name = "Pritish Sai" }) => {
                         ) : (
                             <button
                                 key={item.label}
-                                onClick={() => onNavigate(item.sectionIndex)}
+                                className={item.hideOnMobile ? 'hidden sm:inline' : undefined}
+                                onClick={() => (item.path ? navigate(item.path) : onNavigate(item.sectionIndex))}
                                 style={{
                                     fontSize: 14,
                                     fontWeight: 500,

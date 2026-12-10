@@ -1,0 +1,1070 @@
+{
+ "id": "7f382b89-0285-4bca-bc72-f2806001813b",
+ "name": "NYCEPAS",
+ "hypothesis": {
+  "problem": "NYCERS benefits examiners and unit supervisors in Client Services, Legal, Finance and Medical work each retirement, disability and death-benefit case across a legacy mainframe, paper files and separate unit tools with no shared case record, so every unit re-verifies the same service, salary and contribution data by hand for a system of 419,206 members that adds about 9,600 retirees and beneficiaries a year. New retirees are paid a partial, estimated benefit until the Office of the Actuary certifies the final amount, and each finalized benefit goes through an automatic revision 15 to 20 months later.",
+  "segments": [],
+  "solution": "NYCEPAS is a web app built as a human-in-the-loop exception queue around one shared case record per member. When a retirement, disability or death-benefit application arrives, the AI reads the application packet, the member's service and salary history from the mainframe extract and the pension code, then assembles the case file: tier and plan, eligible service, final average salary and an estimated benefit, each figure linked to the code section and source document it came from and given a confidence score. Examiners sign off on high-confidence figures, while low-confidence figures and conflicts go to the queue of the unit that owns them (Legal, Finance, Medical or Client Services), and every unit works the same record, so a handoff passes the case file along with its open questions. In the first 60 seconds an examiner opens a pre-built case file with its exceptions listed at the top. Intake runs as a nightly batch; examiner review happens in real time.",
+  "hook": "One intelligent case file that moves with the member \u2014 across Legal, Finance, Medical, and Client Services, from application to first pension check.",
+  "antiCustomer": "Small private-sector 401(k) and defined-contribution administrators, whose plans lack the tiered statutory rules of a public defined-benefit system, and pension funds already running a modern integrated pension administration platform, where the workflow and rules layer is no longer the bottleneck. Prototype non-goals: a simulated SSO role switcher in place of real sign-in; mock payloads that match the mainframe, payroll and Office of the Actuary file formats in place of live connectors; polling stubs in place of live push updates; fixed KPI cards (open cases, days to finalization, exceptions by unit) in place of a custom report builder.",
+  "appType": "web-app",
+  "problemStatSource": "419,206 members (180,354 active, 170,396 retirees and beneficiaries, 29,272 terminated vested, 39,184 terminated non-vested, June 30, 2023 valuation) and 9,654 retirees and beneficiaries added in FY2023: NYCERS ACFR for FY2025, pp. 12-13 and Table 14 (p. 246), https://cms.nycers.org/app/uploads/2026/05/2025-ACFR-.pdf. Partial payment until Office of the Actuary certification, and the automatic revision 15 to 20 months after finalization: Milliman Administrative Review of the NYC Retirement Systems for the NYC Comptroller, Nov 29, 2023, pp. 13-14, https://comptroller.nyc.gov/wp-content/uploads/documents/NYCRS-Admin-Review-Report_Final_11292023.pdf.",
+  "features": [
+   "Case file assembly: builds one shared record per case from the application packet, the mainframe extract and member documents.",
+   "Tier and eligibility engine: sets tier, plan and eligible service against the codified pension rules and cites the rule it applied.",
+   "Benefit calculator with citations: computes final average salary and the estimated benefit, and links each input to its source document.",
+   "Exception queue by unit: sends low-confidence figures and conflicts to Legal, Finance, Medical or Client Services on the same record.",
+   "Finalization tracker: shows each case's status from application to certified benefit and flags members still paid on an estimate."
+  ]
+ },
+ "advantage": {
+  "capability": "NYCEPAS encodes NYCERS' tiered pension rules (Tiers 1\u20136), service-credit and final-average-salary logic, and cross-unit workflow into a single governed rules-and-routing engine \u2014 then layers AI document intake, calculation assistance, and natural-language policy retrieval on top. It is purpose-built for a statutory public defined-benefit system, not a generic case tool bent to fit one.",
+  "motivation": "In public pension administration, a wrong number is not an SLA miss \u2014 it is a benefit paid incorrectly for a retiree's lifetime, a legal exposure, and a headline. NYCERS needs speed and correctness simultaneously, with an audit trail that holds up under review, as its most experienced staff retire.",
+  "insight": "The knowledge that makes pension administration correct already exists \u2014 in the pension code, in decades of determinations, and in the workflow between units. It was just never made queryable, enforceable, or visible end-to-end. NYCEPAS turns tacit institutional expertise into an explicit, auditable system."
+ },
+ "principles": [
+  "Correctness is non-negotiable \u2014 every calculation is explainable, sourced to statute, and auditable",
+  "One case, every unit \u2014 Legal, Finance, Medical, and Client Services share a single case file and status",
+  "AI assists, humans decide \u2014 the system recommends and surfaces evidence; a specialist always approves",
+  "Members deserve to know where they stand \u2014 status is transparent, not a black box",
+  "Boring reliability > flashy features",
+  "Outcome > Output"
+ ],
+ "clickTest": {
+  "riskiestAssumption": "Experienced NYCERS specialists across units will trust AI-assisted tier determination, eligibility, and benefit calculations enough to adopt NYCEPAS as the system of record \u2014 rather than re-checking every result against the legacy mainframe, which would erase the efficiency gain.",
+  "testMethod": "Run one high-volume workflow \u2014 service retirement application processing \u2014 through NYCEPAS in parallel with the legacy process for a cohort of real cases across Client Services, Finance, and Legal over eight weeks. Log every AI recommendation, every specialist override, and time-to-completion per case, with specialists approving each step.",
+  "successMetric": "NYCEPAS matches or corrects the legacy determination in the vast majority of cases, cuts average case cycle time meaningfully, and specialists accept its recommendations without re-checking the mainframe in most cases by the end of the pilot."
+ },
+ "blueprint": {
+  "milestones": [
+   "Codify Tier 1\u20136 eligibility and final-average-salary rules into the governed rules engine, validated against known determinations",
+   "Ship the unified case file with document intake (OCR + auto-classification) and cross-unit status tracking",
+   "Launch AI-assisted service-retirement processing for Client Services with specialist approval gates",
+   "Extend workflow and audit trail to Legal (QDRO/appeals), Finance (calculation validation), and the Medical Board (disability review)",
+   "Add natural-language pension-policy retrieval sourced to statute, and member-facing case-status transparency"
+  ],
+  "blockers": [
+   "Migrating and reconciling decades of legacy mainframe and paper records without corrupting benefit history",
+   "Achieving specialist and union trust in AI-assisted determinations for legally consequential decisions",
+   "Meeting public-sector security, privacy, and auditability requirements for member PII and financial data"
+  ],
+  "timelineNotes": "Sequenced to de-risk correctness first: the rules engine and audit trail must be proven against known-good determinations before any unit relies on AI-assisted output. Client Services is the beachhead because it is highest-volume and member-facing; Legal, Finance, and Medical extend the same case file rather than adopting a new tool. Member-facing transparency ships only after internal workflow is trusted."
+ },
+ "journey": {
+  "persona": "Denise Okafor, Retirement Benefits Specialist, NYCERS Client Services",
+  "goal": "Take a member's service-retirement application from intake to an accurate, approved first pension payment \u2014 without losing the case in hand-offs between units.",
+  "stages": [
+   {
+    "id": "054bae2e-c518-4388-93c4-9dfc4992ed61",
+    "name": "Intake & document collection",
+    "steps": [
+     "Member submits a retirement application with supporting documents (birth certificate, service history, beneficiary forms)",
+     "Denise opens a new case and uploads or receives the scanned packet",
+     "She cross-checks the mainframe for the member's service and salary record",
+     "She flags any missing or illegible documents and contacts the member"
+    ],
+    "emotion": "Focused but wary of missing something",
+    "painPoints": [
+     "Documents arrive as unstructured scans she must read and classify by hand",
+     "Service and salary data lives on a separate green-screen system",
+     "No single checklist tells her what this tier and benefit type actually require"
+    ],
+    "opportunities": [
+     "Auto-classify and extract data from uploaded documents into the case file",
+     "Generate a tier-specific required-documents checklist automatically"
+    ]
+   },
+   {
+    "id": "c9eac27d-690f-40f0-9d9d-c6ad35ef8753",
+    "name": "Tier & eligibility determination",
+    "steps": [
+     "Denise determines the member's tier from membership date and title",
+     "She confirms vesting, minimum age/service, and any service-credit purchases",
+     "She resolves edge cases (transfers, reinstated service, tier reclassification) with a supervisor"
+    ],
+    "emotion": "Cautious \u2014 the rules are dense and consequential",
+    "painPoints": [
+     "Tier and eligibility rules span decades of amendments to the pension code",
+     "Edge cases require tribal knowledge or a slow escalation",
+     "A wrong tier propagates into every downstream calculation"
+    ],
+    "opportunities": [
+     "Rules engine pre-computes tier and eligibility with a cited explanation",
+     "Surface prior determinations for similar edge cases"
+    ]
+   },
+   {
+    "id": "d6ab864c-0f42-4c50-8a42-0d5b46a82cdb",
+    "name": "Benefit calculation",
+    "steps": [
+     "Denise computes final average salary and the retirement allowance",
+     "She applies option factors (single-life, joint-and-survivor) and any offsets",
+     "She prepares an estimate and reviews it with the member"
+    ],
+    "emotion": "Under pressure to be exact",
+    "painPoints": [
+     "Final-average-salary and option math is manual and error-prone",
+     "Small input errors produce a lifetime of incorrect payments",
+     "Members ask 'why this number?' and the derivation is hard to show"
+    ],
+    "opportunities": [
+     "AI-assisted, explainable calculation with every input sourced",
+     "Instant option comparisons the member can understand"
+    ]
+   },
+   {
+    "id": "da2f01ab-d7d4-404e-af34-5f1dbb55915f",
+    "name": "Cross-unit review & hand-offs",
+    "steps": [
+     "The case routes to Finance to validate the calculation and payroll setup",
+     "Legal reviews if a QDRO or dispute is attached; Medical reviews if disability",
+     "Denise fields the member's 'where is my case?' calls while it moves"
+    ],
+    "emotion": "Anxious \u2014 the case is out of her hands and invisible",
+    "painPoints": [
+     "No shared status; she calls other units to locate the case",
+     "Reviewers receive incomplete context and send it back for re-work",
+     "The member gets no reliable answer on timing"
+    ],
+    "opportunities": [
+     "One case file with live status and the full context each unit needs",
+     "Complete audit trail so reviews are fast and defensible"
+    ]
+   },
+   {
+    "id": "814631e7-4aa3-4ee2-a5b2-f8ce744f504e",
+    "name": "Approval & first payment",
+    "steps": [
+     "Final determination is approved and locked with an audit record",
+     "Payroll issues the first pension payment and confirmation letter",
+     "Denise closes the case and confirms the outcome with the member"
+    ],
+    "emotion": "Relieved and accountable",
+    "painPoints": [
+     "Reconstructing how a determination was reached for later audit is painful",
+     "Late errors mean clawbacks or retroactive corrections"
+    ],
+    "opportunities": [
+     "Locked, reproducible determination record for audit and appeals",
+     "Member-facing confirmation with a transparent breakdown"
+    ]
+   }
+  ]
+ },
+ "empathyMap": {
+  "says": [
+   "\"Where is this case right now \u2014 who has it?\"",
+   "\"I need to be sure this number is exactly right.\"",
+   "\"Which tier is this member, really?\"",
+   "\"Can I show the member how we got here?\"",
+   "\"I'm waiting on Finance again before I can answer.\""
+  ],
+  "thinks": [
+   "A wrong calculation follows this retiree for life",
+   "The rules changed again and I'm not certain which apply",
+   "The people who know these edge cases are retiring",
+   "If this is audited, can I reconstruct my reasoning?",
+   "The member deserves a straight answer on timing"
+  ],
+  "does": [
+   "Toggles between the mainframe, scanned PDFs, and spreadsheets",
+   "Calls other units to locate and chase a case",
+   "Re-checks tier and salary math by hand before committing",
+   "Keeps personal notes on how to handle edge cases",
+   "Reassures anxious members with incomplete information"
+  ],
+  "feels": [
+   "Accountable for decisions with lifelong consequences",
+   "Frustrated by tools that don't talk to each other",
+   "Pressured by case backlog and member expectations",
+   "Uneasy defending a determination she can't fully reconstruct",
+   "Protective of members caught in the process"
+  ],
+  "pains": [
+   "Manual, error-prone tier and benefit calculations",
+   "No end-to-end visibility once a case leaves her desk",
+   "Institutional knowledge locked in retiring colleagues' heads",
+   "Slow, defensive audits with no reproducible trail"
+  ],
+  "gains": [
+   "Confidence that every determination is correct and sourced",
+   "One case file with live cross-unit status",
+   "Fast, cited answers to dense pension-code questions",
+   "A defensible, reproducible record for every decision"
+  ]
+ },
+ "persona": {
+  "name": "Denise Okafor",
+  "role": "Retirement Benefits Specialist, Client Services",
+  "age": "44",
+  "location": "Brooklyn, NY",
+  "quote": "I don't need the system to decide for me \u2014 I need it to show its work so I can stand behind the number.",
+  "bio": "Denise has spent fourteen years at NYCERS, the last nine in Client Services processing service and disability retirement applications. She is the person newer examiners quietly ask when a tier reclassification or reinstated-service edge case comes up, and she carries a worn notebook of how-tos the systems never captured. She works across a green-screen mainframe, scanned document folders, and spreadsheets to move a single case, and she personally fields the calls from members anxious about when their first check will arrive. She is proud of getting benefits right and protective of the members behind each file \u2014 and she is acutely aware that the colleagues who hold the institutional knowledge are retiring faster than it's being written down.",
+  "goals": [
+   "Process retirement cases accurately and get members paid on time",
+   "Reduce her backlog without cutting corners on correctness",
+   "Answer members with a straight, confident status update",
+   "Have every determination be reproducible if it's ever audited or appealed"
+  ],
+  "frustrations": [
+   "Tools that don't talk to each other force constant manual re-entry",
+   "Cases vanish into other units with no visible status",
+   "Dense, frequently-amended pension rules with no single source of truth",
+   "Manual final-average-salary and option math that's easy to get wrong"
+  ],
+  "behaviors": [
+   "Double- and triple-checks calculations before committing them",
+   "Keeps private notes on edge cases the systems don't cover",
+   "Escalates ambiguous tier questions to a supervisor",
+   "Proactively calls members to set expectations on timing"
+  ],
+  "tools": [
+   "Mainframe",
+   "Excel",
+   "PDFs",
+   "Email",
+   "Phone",
+   "Shared drive",
+   "Sticky notes"
+  ],
+  "motivations": [
+   "Getting a retiree's lifelong benefit exactly right",
+   "Being trusted as the person who knows the edge cases",
+   "Clearing her backlog to help more members",
+   "Protecting members from process failures"
+  ],
+  "personality": [
+   "Meticulous",
+   "Patient",
+   "Skeptical",
+   "Dependable",
+   "Protective"
+  ],
+  "photoUrl": "",
+  "photoCredit": null
+ },
+ "personas": [
+  {
+   "id": "5a98c2d4-28f3-44af-96a4-b8fe73805309",
+   "label": "Client Services \u2014 Retirement Benefits Specialists",
+   "type": "primary",
+   "description": "Front-line examiners and counselors who receive member applications (service and disability retirement, loans, buy-backs, death benefits), verify eligibility, run estimates, and shepherd cases to payment. They are the highest-volume workflow users and the member's primary point of contact.",
+   "painPoint": "They juggle a green-screen mainframe, scanned PDFs, spreadsheets, and phone calls to other units to move a single case. Tier determination and final-average-salary calculations are manual and error-prone, and they cannot tell a waiting member where the case actually stands.",
+   "resolution": "A unified case file that auto-classifies incoming documents, pre-computes tier and eligibility, flags missing items, and shows exactly which unit holds the case and what it needs next \u2014 so specialists resolve more cases correctly and answer members with confidence.",
+   "name": "Denise Okafor",
+   "role": "Retirement Benefits Specialist, NYCERS Client Services (public pension system)",
+   "age": "44",
+   "location": "Brooklyn, NY",
+   "bio": "Denise has worked at NYCERS for fourteen years, the last nine in Client Services processing service and disability retirement applications, and newer examiners bring her their tier reclassification and reinstated-service questions. To move one case she reads the scanned packet page by page, pulls service and salary history off the green-screen mainframe, and works final average salary in an Excel workbook she built herself. The problem hits hardest once the case leaves her desk for Finance or Legal: she cannot see who holds it, so when the member calls about the first check she has to phone around before she can answer.",
+   "quote": "I don't need the system to decide for me. I need it to show its work so I can stand behind the number.",
+   "adoptionStage": "mainstream",
+   "motivations": [
+    "Wants fewer calls to Finance and Legal just to find out who holds a case",
+    "Wants tier and final-average-salary math done once with the inputs shown, instead of rebuilding it in Excel for every case",
+    "Wants to give a waiting member a date instead of a promise to call back",
+    "Wants her edge-case knowledge written into the system before senior colleagues retire, so newer examiners stop depending on her notebook"
+   ],
+   "techComfort": "Fast with mainframe keyboard commands and Excel formulas after fourteen years; comfortable with tools she knows, wary of new ones. Design constraint: she accepts an AI result only when its inputs and statute citation sit on the same screen, and she expects keyboard entry and the ability to correct an input herself.",
+   "skills": [
+    "Reads a member's tier from membership date and title without looking it up for common cases",
+    "Knows the reinstated-service, transfer and tier-reclassification edge cases the systems do not cover",
+    "Explains single-life and joint-and-survivor options to anxious members in plain terms"
+   ],
+   "tools": [
+    "NYCERS green-screen mainframe (service and salary lookups)",
+    "Microsoft Excel workbook she built for final-average-salary math",
+    "Microsoft Outlook and phone calls to Finance and Legal to chase case status",
+    "A handwritten notebook of edge-case how-tos"
+   ],
+   "activities": [
+    "Works the Client Services intake queue: opens cases and reads and sorts scanned packets",
+    "Looks up service and salary records on the mainframe and re-keys them into Excel",
+    "Runs retirement estimates and walks members through payment options",
+    "Answers member calls about case status",
+    "Answers newer examiners' tier questions"
+   ],
+   "scenarios": [
+    "A member retiring in three months calls to ask where his packet is; the case is with Finance, and Denise has to phone Finance before she can answer",
+    "A Tier 4 packet arrives with reinstated service, and she has to find a similar prior determination from memory or by asking a supervisor",
+    "A scanned packet is missing a beneficiary form, and she only finds out after reading every page",
+    "Finance sends a case back because one salary line she keyed from the mainframe does not match payroll"
+   ],
+   "preconceptions": [
+    "Expects software that proposes a tier to get the edge cases wrong, so she plans to re-check everything it produces",
+    "Trusts the mainframe as the record of truth because it has been right for decades, slow as it is",
+    "Has watched earlier rollouts add a screen instead of removing one, and expects NYCEPAS to be one more place to re-key data",
+    "Thinks member-facing status will bring more calls unless the status is accurate"
+   ],
+   "diversity": [
+    "Benefit type changes the work: service retirement is mostly calculation, disability retirement adds a Medical Board hand-off, death benefits add beneficiary and Legal checks, and loans and buy-backs are shorter but more frequent",
+    "Tenure splits the segment: long-serving examiners like Denise carry edge cases in their heads, while newer examiners escalate more and wait on supervisors",
+    "Counselors spend most of the day on member calls and need status fast; back-office examiners spend it on packets and math and need the checklist and the calculation",
+    "Tier matters: Tier 1 to 3 members bring older, often-amended rules and long records, while Tier 6 members have newer rules and shorter service histories"
+   ],
+   "behaviors": [
+    "Re-runs every final-average-salary figure in her own Excel workbook before committing it",
+    "Checks her handwritten notebook during tier determination on unusual cases",
+    "Phones or emails Finance and Legal to find out who holds a case",
+    "Calls members first to set expectations on timing before they call her"
+   ],
+   "frustrations": [
+    "Moves one case across the mainframe, scanned PDFs, Excel and phone calls, re-keying the same numbers each time",
+    "Works out tier and final average salary by hand against a pension code amended many times, where one wrong input carries through every later number",
+    "Cannot tell a waiting member where the case stands once it leaves Client Services",
+    "Finds missing documents only after reading the whole scanned packet"
+   ],
+   "goals": [
+    "Process retirement cases accurately and get members paid on time",
+    "Reduce her backlog without cutting corners on correctness",
+    "Answer members with a straight, confident status update",
+    "Have every determination be reproducible if it's ever audited or appealed"
+   ],
+   "personality": [
+    "Meticulous",
+    "Patient",
+    "Skeptical",
+    "Dependable",
+    "Protective"
+   ],
+   "photoUrl": "",
+   "draft": true
+  },
+  {
+   "id": "1313b089-bfc8-4029-b98d-939114cde1e0",
+   "label": "Legal, Finance & Medical reviewers",
+   "type": "secondary",
+   "description": "Attorneys handling QDROs, disability appeals, and pension-code interpretation; Finance analysts validating benefit calculations and payroll; and Medical Board staff reviewing disability retirement evidence. They receive cases from Client Services and must apply specialized judgment under statutory and audit constraints.",
+   "painPoint": "Cases arrive with incomplete context and no linked history, forcing re-work and duplicate requests to members. There is no shared audit trail, so decisions are hard to defend and slow to reproduce when challenged.",
+   "resolution": "Each reviewer gets the full case with AI-surfaced relevant statute, prior determinations, and a complete audit trail \u2014 so specialized review is faster, consistent, and defensible.",
+   "name": "Raymond Cho",
+   "role": "Senior Benefits Analyst, NYCERS Finance (calculation validation and payroll setup)",
+   "age": "56",
+   "location": "Staten Island, NY",
+   "bio": "Raymond has validated benefit calculations in NYCERS Finance for over twenty years and signs off the final-average-salary figure and payroll setup before a first pension check goes out. Cases reach him from Client Services as a case number and a calculation sheet, without the scanned documents or the reasoning behind the tier, so he rebuilds the case from the mainframe before he can check a single number. When an auditor or a Legal appeal questions a determination years later, he reconstructs who decided what from email threads and shared-drive folders.",
+   "quote": "Send me the case with the work attached, or I'm going to redo it anyway.",
+   "adoptionStage": "late-adopter",
+   "motivations": [
+    "Wants cases to arrive with the documents, tier reasoning and inputs attached, so he checks the math instead of rebuilding it",
+    "Wants fewer cases bounced back to Client Services and fewer repeat requests to members",
+    "Wants every approval he signs stored with its inputs, so he can defend it in an audit or appeal without searching email",
+    "Wants fewer 'where is this case' calls from Client Services"
+   ],
+   "techComfort": "Expert Excel user (lookups, pivot tables) and fluent in the mainframe's salary and payroll screens; slow to take up new interfaces after earlier rollouts. Design constraint: he re-runs any system figure unless he can see or export the full derivation and compare it line by line with payroll.",
+   "skills": [
+    "Reconciles final-average-salary figures against payroll history line by line",
+    "Knows which option factors and offsets apply to each tier",
+    "Prepares calculation records for auditors and for Legal on appeals"
+   ],
+   "tools": [
+    "NYCERS mainframe salary and payroll screens",
+    "Microsoft Excel validation workbook",
+    "Shared network drive folders of past determinations",
+    "Microsoft Outlook threads with Client Services and Legal"
+   ],
+   "activities": [
+    "Works a queue of calculations sent from Client Services",
+    "Pulls salary and payroll history from the mainframe to check each input",
+    "Sets up first-payment payroll records after sign-off",
+    "Answers auditor and Legal requests about past determinations",
+    "Sends cases back to Client Services with correction notes"
+   ],
+   "scenarios": [
+    "A case arrives with a calculation sheet but no salary records; he requests them from Client Services, who ask the member for them a second time",
+    "One salary line differs from payroll; he emails Client Services and the case waits until someone replies",
+    "An auditor asks how a determination from several years ago was reached, and he rebuilds it from email and the shared drive",
+    "A case with a QDRO attached needs Legal sign-off before payroll, and he cannot see whether Legal has finished"
+   ],
+   "preconceptions": [
+    "Believes an AI calculation is unauditable unless it shows every input, and plans to re-run it in Excel",
+    "Expects a new system to move his checking work around rather than remove it",
+    "Reads Client Services speed targets as pressure to skip checks, so he treats faster intake with suspicion",
+    "Trusts the mainframe payroll record over any other source"
+   ],
+   "diversity": [
+    "Finance analysts check numbers against payroll and need inputs and derivations; Legal attorneys on QDROs and appeals need statute, prior determinations and decision history; Medical Board staff need the disability evidence and medical timeline",
+    "Finance sees nearly every retirement case, while Legal and the Medical Board see only cases with a QDRO, dispute or disability claim and spend longer on each",
+    "Legal decisions can be challenged on appeal, so attorneys weigh defensibility over speed more heavily than Finance does",
+    "This persona speaks for the Finance reviewer; Legal and Medical Board reviewers share the pain point but each need their own persona once research exists"
+   ],
+   "behaviors": [
+    "Re-runs every incoming calculation in his own Excel workbook before signing",
+    "Returns cases to Client Services by email with a list of what is missing",
+    "Saves copies of his sign-offs and notes to a shared-drive folder as his own audit trail",
+    "Calls Legal to check whether a QDRO review is finished before setting up payroll"
+   ],
+   "frustrations": [
+    "Cases arrive with incomplete context and no linked history, so he rebuilds them from the mainframe before checking anything",
+    "Missing items lead to duplicate requests to members for documents NYCERS already asked for",
+    "No shared audit trail, so defending a past determination means searching email and the shared drive",
+    "Cannot see whether Legal or the Medical Board still holds a case he is waiting to finish"
+   ],
+   "photoUrl": "",
+   "draft": true
+  }
+ ],
+ "competitors": [
+  {
+   "id": "49351ba7-1d60-4ed3-b5ec-5a0c4525dfa4",
+   "name": "Vitech V3locity",
+   "website": "vitechinc.com",
+   "description": "A modern cloud-based administration platform widely used by public retirement systems for benefits, contributions, and payments. Comprehensive and configurable, but a large commercial suite that systems adopt as a full replatform rather than an AI-native workflow layer over existing operations.",
+   "features": [
+    "Full benefits & payments administration",
+    "Configurable rules and workflow engine",
+    "Member and employer self-service portals",
+    "Contributions and financials",
+    "Cloud-native platform"
+   ],
+   "targetMarket": "Public pension and insurance systems undertaking full core-system replacement",
+   "painPoints": [
+    "Large, multi-year replatform commitment and cost",
+    "Configuration complexity requires vendor-led implementation",
+    "AI assistance is not the core design premise",
+    "Heavy change-management burden on staff"
+   ],
+   "pricing": "Enterprise licensing + multi-year implementation services",
+   "positioning": "Comprehensive core PAS replacement; not an AI-native workflow overlay"
+  },
+  {
+   "id": "02384a77-ef14-4827-9dab-c0ceab33da6b",
+   "name": "Sagitec Neospin",
+   "website": "sagitec.com",
+   "description": "An established pension administration solution deployed across many US state and municipal retirement systems, covering the full benefits lifecycle with configurable rules. A capable incumbent-style platform, but traditional in its workflow and light on AI-assisted determination and document intelligence.",
+   "features": [
+    "End-to-end pension administration",
+    "Rules-based eligibility and calculation",
+    "Case and workflow management",
+    "Employer reporting",
+    "Document management"
+   ],
+   "targetMarket": "State and municipal public pension systems",
+   "painPoints": [
+    "Traditional workflow, limited AI-assisted intelligence",
+    "Document handling is storage, not extraction/understanding",
+    "Long implementation cycles",
+    "Customization depends on the vendor"
+   ],
+   "pricing": "Enterprise licensing + implementation",
+   "positioning": "Proven traditional PAS; limited native AI and document intelligence"
+  },
+  {
+   "id": "1ca6ec49-3079-4a07-8f0b-8ebb337bf7e4",
+   "name": "Legacy mainframe + manual process (status quo)",
+   "website": "n/a",
+   "description": "The incumbent reality at many public systems: decades-old mainframe records, paper and scanned case files, spreadsheets, and unit-by-unit hand-offs held together by experienced staff. Reliable in the narrow sense but opaque, slow, and dependent on retiring institutional knowledge.",
+   "features": [
+    "System-of-record for historical member data",
+    "Deeply embedded in operations",
+    "Trusted by long-tenured staff",
+    "No new licensing cost"
+   ],
+   "targetMarket": "The organization's own current operations",
+   "painPoints": [
+    "No cross-unit visibility or shared case status",
+    "Manual, error-prone calculations",
+    "Knowledge locked in retiring employees",
+    "Painful, non-reproducible audits"
+   ],
+   "pricing": "Sunk cost + rising maintenance and risk",
+   "positioning": "Entrenched and trusted, but opaque, manual, and fragile"
+  },
+  {
+   "id": "94c57db1-efaf-43e8-b082-b9f7b7cd2523",
+   "name": "Generic BPM / case management (Pega, Appian)",
+   "website": "pega.com",
+   "description": "Powerful low-code business process and case-management platforms that can model pension workflows in principle. Flexible and enterprise-grade, but they arrive with no pension-domain rules, no tier logic, and no statutory knowledge \u2014 everything must be built and maintained by the customer.",
+   "features": [
+    "Configurable case management and BPM",
+    "Low-code process design",
+    "Integration and orchestration",
+    "Enterprise scale and governance"
+   ],
+   "targetMarket": "Large enterprises building custom workflow applications across industries",
+   "painPoints": [
+    "No native pension-domain rules or tier logic out of the box",
+    "Significant build-and-maintain burden on the customer",
+    "AI/document intelligence is add-on, not domain-tuned",
+    "Domain correctness is entirely the customer's responsibility"
+   ],
+   "pricing": "Platform licensing + heavy build/services investment",
+   "positioning": "Flexible generic workflow platform; no pension-domain intelligence"
+  },
+  {
+   "id": "2ded5216-f38b-4f7e-a843-0266fc29a64a",
+   "name": "In-house custom build",
+   "website": "n/a",
+   "description": "A bespoke system built and maintained by the pension system's own IT team. Maximally tailored, but slow to deliver, expensive to maintain, and dependent on retaining scarce engineering talent that understands both software and pension law.",
+   "features": [
+    "Fully tailored to local rules and process",
+    "Full control over data and roadmap",
+    "No third-party licensing"
+   ],
+   "targetMarket": "Well-resourced systems with strong internal engineering",
+   "painPoints": [
+    "Long build timelines and high maintenance cost",
+    "Key-person risk on both engineering and domain sides",
+    "AI capabilities require specialized talent to build well",
+    "Reinvents rules and workflow others have already solved"
+   ],
+   "pricing": "Ongoing internal engineering cost",
+   "positioning": "Maximally tailored but slow, costly, and key-person dependent"
+  }
+ ],
+ "importanceMatrix": {
+  "items": [
+   {
+    "id": "596c2aa4-f7fa-4610-97e1-de1a0b335426",
+    "label": "Governed tier & eligibility rules engine",
+    "description": "Encodes Tiers 1\u20136 eligibility, vesting, and service-credit logic with cited explanations",
+    "importance": 0.98,
+    "solutionEffectiveness": 0.9
+   },
+   {
+    "id": "66bf3cfe-ec5f-498d-943d-9aa29eb82e55",
+    "label": "Explainable benefit calculation",
+    "description": "Final-average-salary and option math with every input sourced and auditable",
+    "importance": 0.97,
+    "solutionEffectiveness": 0.88
+   },
+   {
+    "id": "017bab52-684f-4562-88a5-ee5457ca90da",
+    "label": "Unified cross-unit case file",
+    "description": "One case shared across Legal, Finance, Medical, and Client Services with live status",
+    "importance": 0.95,
+    "solutionEffectiveness": 0.92
+   },
+   {
+    "id": "5e49ba9a-f594-4f42-b572-16683ecac722",
+    "label": "AI document intake & classification",
+    "description": "OCR + auto-classification and extraction of member documents into the case",
+    "importance": 0.86,
+    "solutionEffectiveness": 0.83
+   },
+   {
+    "id": "6630bb89-c322-4f17-aa72-748b900ad445",
+    "label": "Complete audit trail",
+    "description": "Reproducible record of every determination for audit and appeals",
+    "importance": 0.94,
+    "solutionEffectiveness": 0.9
+   },
+   {
+    "id": "f316066b-67a5-4d48-b4e3-2e701e682c32",
+    "label": "Natural-language policy retrieval",
+    "description": "Ask the pension code in plain language, sourced to statute",
+    "importance": 0.8,
+    "solutionEffectiveness": 0.82
+   },
+   {
+    "id": "9913b7bf-d87f-4edb-a192-25040afa0aa6",
+    "label": "Member-facing status transparency",
+    "description": "Members can see where their case stands and expected timing",
+    "importance": 0.78,
+    "solutionEffectiveness": 0.8
+   },
+   {
+    "id": "92931c23-0c71-4bbe-8c03-1180851edc08",
+    "label": "Legacy data migration & reconciliation",
+    "description": "Migrating mainframe and paper records without corrupting benefit history",
+    "importance": 0.9,
+    "solutionEffectiveness": 0.62
+   },
+   {
+    "id": "f254b2a5-ee6e-4194-b19a-b11097b99d48",
+    "label": "Security, privacy & compliance",
+    "description": "Public-sector controls for member PII and financial data",
+    "importance": 0.93,
+    "solutionEffectiveness": 0.85
+   }
+  ],
+  "generatedAt": "2026-08-12T00:00:00.000Z"
+ },
+ "userFlow": {
+  "persona": "Denise Okafor, Retirement Benefits Specialist",
+  "goal": "Process a service-retirement application from intake to approved first payment inside a single NYCEPAS case file.",
+  "entryPoint": "A member's retirement application and document packet arrives in the Client Services intake queue.",
+  "exitPoint": "The determination is approved and locked, and the member's first pension payment is scheduled with a transparent breakdown.",
+  "generatedAt": "2026-08-12T00:00:00.000Z",
+  "steps": [
+   {
+    "id": "78c3a4ed-c2c6-4db1-b4c8-0f3fb2653db1",
+    "label": "Open case; NYCEPAS ingests and classifies the document packet",
+    "type": "system-action",
+    "description": "On case creation, NYCEPAS runs OCR, auto-classifies each document (application, birth certificate, service history, beneficiary form), extracts key fields into the case, and builds a tier-specific required-documents checklist.",
+    "systemState": "Case file populated with structured data and a live checklist showing what's present and what's missing.",
+    "branches": [
+     {
+      "condition": "If a required document is missing or illegible",
+      "outcome": "NYCEPAS flags it and drafts a member request for the specific item"
+     },
+     {
+      "condition": "If the packet is complete",
+      "outcome": "The case advances to tier determination with the checklist cleared"
+     }
+    ],
+    "friction": "Denise may distrust extraction accuracy on messy scans",
+    "navContext": "Client Services intake queue \u2192 case file",
+    "errorPath": "Low-confidence extractions are flagged for human confirmation rather than silently accepted"
+   },
+   {
+    "id": "a0bebb10-faf1-4f0f-9c75-6a4361a407cf",
+    "label": "NYCEPAS pre-computes tier and eligibility with a cited explanation",
+    "type": "system-action",
+    "description": "The rules engine determines the member's tier from membership date and title, checks vesting and minimum age/service, and shows the statutory basis for each conclusion.",
+    "systemState": "Proposed tier and eligibility result displayed with citations and confidence, pending specialist approval.",
+    "branches": [
+     {
+      "condition": "If the case is a clean, common pattern",
+      "outcome": "Denise reviews the cited result and approves in one step"
+     },
+     {
+      "condition": "If there's an edge case (transfer, reinstated service)",
+      "outcome": "NYCEPAS surfaces similar prior determinations and routes to supervisor review"
+     }
+    ],
+    "friction": "Denise won't accept a tier she can't see the reasoning for",
+    "navContext": "Case file \u2192 eligibility panel",
+    "errorPath": "If inputs are ambiguous, the engine marks the result provisional instead of guessing"
+   },
+   {
+    "id": "2f0f75da-97bd-42a4-a7a3-001d91ab19ba",
+    "label": "Denise reviews the AI-assisted benefit calculation and options",
+    "type": "user-decision",
+    "description": "NYCEPAS computes final average salary and the allowance, generates single-life and joint-and-survivor option comparisons, and shows every input and factor. Denise verifies and approves or adjusts.",
+    "systemState": "Calculation and option comparison presented with a full, sourced derivation and an approve/override control.",
+    "branches": [
+     {
+      "condition": "If Denise agrees with the calculation",
+      "outcome": "She approves it into the case as the working determination"
+     },
+     {
+      "condition": "If she spots a bad input",
+      "outcome": "She corrects the input; the calculation and its explanation recompute live"
+     }
+    ],
+    "friction": "A single wrong input has lifelong consequences, so she scrutinizes it",
+    "navContext": "Case file \u2192 calculation panel",
+    "errorPath": "Overrides require a reason, captured in the audit trail"
+   },
+   {
+    "id": "f93af350-efd9-49b9-b423-83f28cb36371",
+    "label": "Route the case across units with full context and live status",
+    "type": "system-action",
+    "description": "NYCEPAS routes the case to Finance for calculation/payroll validation and, when applicable, to Legal (QDRO/dispute) or the Medical Board (disability), each receiving the complete case and audit trail. Status is visible to all units and to Denise.",
+    "systemState": "Case shows current holder, pending action, and elapsed time; each reviewer sees relevant statute and history.",
+    "branches": [
+     {
+      "condition": "If a reviewer needs more info",
+      "outcome": "They request a specific item in-case; the member and Denise are notified without a phone chase"
+     },
+     {
+      "condition": "If all reviews clear",
+      "outcome": "The case returns for final approval"
+     }
+    ],
+    "friction": "Units may resist working a case they didn't originate",
+    "navContext": "Cross-unit workflow board",
+    "errorPath": "Stalled cases past a threshold are escalated automatically with the reason"
+   },
+   {
+    "id": "fffa2d5b-f163-4f3f-a4f5-4099592e83fa",
+    "label": "Approve, lock, and schedule the first payment",
+    "type": "user-action",
+    "description": "With reviews cleared, Denise locks the final determination \u2014 creating a reproducible audit record \u2014 and NYCEPAS hands off to payroll to schedule the first pension payment and generate a member confirmation with a transparent breakdown.",
+    "systemState": "Determination locked and versioned; payment scheduled; member confirmation issued.",
+    "branches": [
+     {
+      "condition": "If an audit or appeal occurs later",
+      "outcome": "The locked record reproduces exactly how the determination was reached"
+     },
+     {
+      "condition": "If a late correction is needed",
+      "outcome": "A new versioned determination is created, preserving the original for the trail"
+     }
+    ],
+    "friction": "Denise wants certainty the record will hold up under audit",
+    "navContext": "Case file \u2192 approval \u2192 payroll hand-off",
+    "errorPath": "Locking is blocked if any required approval or citation is missing"
+   }
+  ]
+ },
+ "experienceMap": {
+  "overview": "The end-to-end experience of a NYCERS retirement case, from a member's application through cross-unit administration to first payment \u2014 mapped across the staff and member touchpoints NYCEPAS must serve.",
+  "phases": [
+   {
+    "id": "169df355-4591-4c21-8ed0-e22a39418385",
+    "name": "Application & intake",
+    "channel": "Member portal / mail \u2192 Client Services intake",
+    "touchpoints": [
+     "Member submits application and documents",
+     "Client Services opens a case",
+     "NYCEPAS ingests and classifies the packet",
+     "Missing-item requests to the member"
+    ],
+    "experience": "The packet becomes a structured, checklisted case instead of a pile of scans, and the member is asked once for exactly what's missing.",
+    "emotion": "Anxious member / focused specialist",
+    "insights": [
+     "First impressions of speed are set here; document friction is the biggest early drop-off"
+    ]
+   },
+   {
+    "id": "5b3c771b-21c3-40c2-a7d4-d4580b4bed24",
+    "name": "Determination",
+    "channel": "Client Services \u2192 NYCEPAS rules engine",
+    "touchpoints": [
+     "Tier and eligibility pre-computed with citations",
+     "Edge-case escalation with prior determinations",
+     "Specialist review and approval"
+    ],
+    "experience": "Determinations are proposed with visible reasoning, so specialists approve confidently and edge cases get expert eyes.",
+    "emotion": "Cautious then reassured",
+    "insights": [
+     "Trust hinges on explainability; an unexplained answer is rejected outright"
+    ]
+   },
+   {
+    "id": "4e4bd620-47a4-4e2d-a962-4df041a77dac",
+    "name": "Calculation",
+    "channel": "NYCEPAS calculation \u2192 Finance validation",
+    "touchpoints": [
+     "Final-average-salary and allowance computed",
+     "Option comparisons generated",
+     "Finance validates the numbers"
+    ],
+    "experience": "The math is fast, explainable, and independently validated, replacing manual spreadsheet work.",
+    "emotion": "Relieved and in control",
+    "insights": [
+     "Every number must be traceable to an input to survive Finance and audit"
+    ]
+   },
+   {
+    "id": "8b680cf9-e82c-43ed-a83d-70d679e36056",
+    "name": "Cross-unit review",
+    "channel": "Legal / Medical / Finance workflow board",
+    "touchpoints": [
+     "Case routed with full context",
+     "Specialized review (QDRO, disability, payroll)",
+     "In-case information requests",
+     "Live status visible to all"
+    ],
+    "experience": "Cases move with their history intact and their status visible, ending the phone-chase and re-work loop.",
+    "emotion": "Coordinated instead of siloed",
+    "insights": [
+     "Shared status is what converts four units into one workflow"
+    ]
+   },
+   {
+    "id": "e4a98d78-5859-43a8-976a-f814181e49f9",
+    "name": "Approval & payment",
+    "channel": "NYCEPAS \u2192 payroll \u2192 member",
+    "touchpoints": [
+     "Determination locked with audit record",
+     "First payment scheduled",
+     "Member confirmation with breakdown"
+    ],
+    "experience": "The case closes with a defensible record and the member gets a clear, transparent outcome.",
+    "emotion": "Accountable and confident",
+    "insights": [
+     "A reproducible determination is the difference between a defensible and a fragile audit"
+    ]
+   }
+  ]
+ },
+ "serviceBlueprint": {
+  "overview": "How NYCEPAS coordinates member action, front-line staff, back-office units, and supporting systems to administer a retirement case end-to-end.",
+  "steps": [
+   {
+    "id": "655e8f73-5408-4f3b-bbc8-fb73ce959b55",
+    "name": "Submit application",
+    "customerAction": "Member submits a retirement application and supporting documents",
+    "frontstage": "Client Services acknowledges receipt and opens a case",
+    "backstage": "NYCEPAS creates the case, runs OCR and auto-classification, extracts fields",
+    "support": "Document intake pipeline, OCR/classification model, member portal",
+    "evidence": "Case confirmation and a clear list of any missing items"
+   },
+   {
+    "id": "4a2609b7-f6ee-43ae-82db-a368c7e27cb0",
+    "name": "Determine tier & eligibility",
+    "customerAction": "Member waits for eligibility confirmation",
+    "frontstage": "Specialist reviews the proposed tier and eligibility",
+    "backstage": "Rules engine computes tier, vesting, and service credit with citations",
+    "support": "Governed rules engine, membership/service data, statute library",
+    "evidence": "Eligibility determination with cited reasoning"
+   },
+   {
+    "id": "626e2528-88a4-4ef3-aa1b-cb6ecae5f0cc",
+    "name": "Calculate benefit",
+    "customerAction": "Member reviews the estimate and chooses a payment option",
+    "frontstage": "Specialist presents and explains the calculation and options",
+    "backstage": "NYCEPAS computes FAS, allowance, and option factors, sourced to inputs",
+    "support": "Calculation engine, salary history, actuarial option factors",
+    "evidence": "Estimate with an itemized, transparent breakdown"
+   },
+   {
+    "id": "1c997c75-0031-4cea-b1e5-6944cbe385f0",
+    "name": "Validate & specialized review",
+    "customerAction": "Member responds to any additional information requests",
+    "frontstage": "Finance, Legal, or Medical reviewers work the case in turn",
+    "backstage": "Case routes with full context and audit trail; requests logged in-case",
+    "support": "Cross-unit workflow engine, audit log, role-based access",
+    "evidence": "Validated calculation and cleared specialized reviews"
+   },
+   {
+    "id": "adadb137-7973-4476-879a-3569e6853fd9",
+    "name": "Approve & lock determination",
+    "customerAction": "Member is notified of approval",
+    "frontstage": "Specialist locks the final determination",
+    "backstage": "NYCEPAS versions and locks the determination, creating an audit record",
+    "support": "Determination versioning, audit store, compliance controls",
+    "evidence": "Locked, reproducible determination record"
+   },
+   {
+    "id": "0bf61da5-1e0d-4be4-80c5-fa413c84e178",
+    "name": "Pay & confirm",
+    "customerAction": "Member receives the first pension payment and confirmation",
+    "frontstage": "Client Services confirms the outcome with the member",
+    "backstage": "NYCEPAS hands off to payroll and generates the confirmation",
+    "support": "Payroll integration, member communications",
+    "evidence": "First payment and a transparent confirmation letter"
+   }
+  ]
+ },
+ "storyboard": {
+  "scenario": "Denise processes a service-retirement case for a Tier 4 member with a reinstated-service edge case \u2014 from an anxious member's first call to an approved first payment.",
+  "persona": "Denise Okafor, Retirement Benefits Specialist",
+  "frames": [
+   {
+    "id": "81c18ff5-9c09-448f-832c-745545659779",
+    "panel": 1,
+    "description": "A member calls, worried: he's retiring in three months and his packet is 'somewhere in the system.' Denise can't tell him where.",
+    "dialogue": "\"I promise I'll find out where your case stands and call you back.\"",
+    "emotion": "Frustrated"
+   },
+   {
+    "id": "66cfc6d8-ee91-4e30-82b4-65819e83d5c4",
+    "panel": 2,
+    "description": "Denise opens a NYCEPAS case; the uploaded packet is auto-classified and the required-documents checklist fills in, flagging one missing service record.",
+    "dialogue": "\"It already knows what's missing \u2014 just the reinstated-service proof.\"",
+    "emotion": "Surprised"
+   },
+   {
+    "id": "c1bbb55b-0338-4f42-b9c3-4ea04b45e778",
+    "panel": 3,
+    "description": "NYCEPAS proposes Tier 4 with a citation, but flags the reinstated service as an edge case and surfaces three similar prior determinations.",
+    "dialogue": "\"There's the precedent I'd have spent an hour hunting for.\"",
+    "emotion": "Reassured"
+   },
+   {
+    "id": "30e88803-47cc-4891-ae8c-225eb0fa8eca",
+    "panel": 4,
+    "description": "The calculation panel shows final average salary and joint-and-survivor options with every input sourced. Denise corrects one salary line; the numbers recompute live.",
+    "dialogue": "\"I can actually show him why the number is what it is.\"",
+    "emotion": "Confident"
+   },
+   {
+    "id": "7e18db58-f1ba-44eb-ab0f-35810b92c268",
+    "panel": 5,
+    "description": "The case routes to Finance and Legal; Denise watches the live status board instead of making calls, and a reviewer's info request reaches the member automatically.",
+    "dialogue": "\"No phone tag \u2014 I can see exactly who has it.\"",
+    "emotion": "Relieved"
+   },
+   {
+    "id": "d4cf53d7-12b3-405e-afd0-17241cd58624",
+    "panel": 6,
+    "description": "Determination locked and audit record created; the member gets his first-payment confirmation with a clear breakdown. Denise calls him with a straight answer.",
+    "dialogue": "\"You're approved \u2014 first check is scheduled, and here's exactly how we got there.\"",
+    "emotion": "Proud"
+   }
+  ]
+ },
+ "informationArchitecture": {
+  "overview": "The NYCEPAS information architecture organizes pension administration around a single case file shared across business units, supported by a rules-and-calculation core, cross-unit workflow, and an audit and knowledge layer.",
+  "nodes": [
+   {
+    "id": "n1",
+    "label": "NYCEPAS",
+    "level": 0,
+    "parentId": null,
+    "description": "Root \u2014 AI-powered pension administration and workflow management for NYCERS"
+   },
+   {
+    "id": "n2",
+    "label": "Case File",
+    "level": 1,
+    "parentId": "n1",
+    "description": "The single member case shared across all units \u2014 the heart of the system"
+   },
+   {
+    "id": "n3",
+    "label": "Documents & Intake",
+    "level": 2,
+    "parentId": "n2",
+    "description": "OCR, auto-classification, extraction, and required-documents checklist"
+   },
+   {
+    "id": "n4",
+    "label": "Member Record",
+    "level": 2,
+    "parentId": "n2",
+    "description": "Service history, salary, beneficiaries, and tier membership data"
+   },
+   {
+    "id": "n5",
+    "label": "Case Timeline & Status",
+    "level": 2,
+    "parentId": "n2",
+    "description": "Live status, holder, and history of every action on the case"
+   },
+   {
+    "id": "n6",
+    "label": "Determination Engine",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Governed rules and calculation core"
+   },
+   {
+    "id": "n7",
+    "label": "Tier & Eligibility Rules",
+    "level": 2,
+    "parentId": "n6",
+    "description": "Tiers 1\u20136 eligibility, vesting, and service-credit logic with citations"
+   },
+   {
+    "id": "n8",
+    "label": "Benefit Calculation",
+    "level": 2,
+    "parentId": "n6",
+    "description": "Final-average-salary, allowance, and payment-option computation"
+   },
+   {
+    "id": "n9",
+    "label": "Cross-Unit Workflow",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Routing and coordination across business units"
+   },
+   {
+    "id": "n10",
+    "label": "Client Services",
+    "level": 2,
+    "parentId": "n9",
+    "description": "Intake, counseling, and case ownership"
+   },
+   {
+    "id": "n11",
+    "label": "Finance",
+    "level": 2,
+    "parentId": "n9",
+    "description": "Calculation validation and payroll setup"
+   },
+   {
+    "id": "n12",
+    "label": "Legal",
+    "level": 2,
+    "parentId": "n9",
+    "description": "QDROs, appeals, and pension-code interpretation"
+   },
+   {
+    "id": "n13",
+    "label": "Medical Board",
+    "level": 2,
+    "parentId": "n9",
+    "description": "Disability retirement medical review"
+   },
+   {
+    "id": "n14",
+    "label": "Audit & Compliance",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Reproducible determination records, versioning, and access controls"
+   },
+   {
+    "id": "n15",
+    "label": "Policy Knowledge",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Natural-language pension-code retrieval sourced to statute"
+   }
+  ]
+ },
+ "insights": {
+  "northStar": "Median time from retirement application to accurate first payment, with zero unexplained determinations.",
+  "metrics": [
+   {
+    "id": "2a87fc94-f8f6-464a-84f7-0417d7d42a6e",
+    "category": "Efficiency",
+    "name": "Case cycle time",
+    "description": "Median days from application intake to approved first payment",
+    "target": "Cut by 40% vs. legacy baseline",
+    "measurement": "Case timeline timestamps in NYCEPAS"
+   },
+   {
+    "id": "5049e74b-1cbe-44a6-90f1-36d555140f82",
+    "category": "Quality",
+    "name": "Determination accuracy",
+    "description": "Share of determinations requiring no downstream correction",
+    "target": "\u2265 99%",
+    "measurement": "Corrections/appeals logged against locked determinations"
+   },
+   {
+    "id": "f8ec67f7-f50a-47ce-805c-8adeed45511c",
+    "category": "Adoption",
+    "name": "AI recommendation acceptance",
+    "description": "Rate at which specialists accept AI-assisted results without re-checking the mainframe",
+    "target": "\u2265 80% by end of rollout",
+    "measurement": "Approve vs. override events in the audit trail"
+   },
+   {
+    "id": "0476b3f8-94c0-4df3-b674-1c1911862306",
+    "category": "Coverage",
+    "name": "Cross-unit cases on one file",
+    "description": "Share of multi-unit cases handled entirely within a single NYCEPAS case file",
+    "target": "\u2265 90%",
+    "measurement": "Workflow routing records"
+   },
+   {
+    "id": "510b1e01-5ee0-4566-9239-adf1a43c41ab",
+    "category": "Trust",
+    "name": "Audit reproducibility",
+    "description": "Share of audited determinations reproduced exactly from the locked record",
+    "target": "100%",
+    "measurement": "Audit and appeals outcomes"
+   },
+   {
+    "id": "d0175a41-b03a-4700-a148-30edfed65aa8",
+    "category": "Member experience",
+    "name": "Status transparency",
+    "description": "Reduction in member 'where is my case?' contacts per case",
+    "target": "Down 50%",
+    "measurement": "Client Services contact logs vs. baseline"
+   }
+  ]
+ },
+ "figma": {
+  "fileUrl": "",
+  "fileId": "",
+  "generationStatus": "idle"
+ },
+ "sources": [
+  {
+   "id": "54d91c2c-d2c3-4ad6-9333-d0445b02c9eb",
+   "type": "founder-input",
+   "title": "NYCEPAS case study brief",
+   "content": "The New York City Employees Pension Administration System (NYCEPAS) is a mission-critical web application serving NYCERS staff across diverse business units, including Legal, Finance, Medical, and Client Services. This case study details the modernization of NYCEPAS, leveraging AI to transform legacy pension administration into an intelligent, high-efficiency workflow management system.",
+   "addedAt": "2026-08-12T00:00:00.000Z"
+  },
+  {
+   "id": "b1f0c6a2-7d4e-4c2a-9a51-0e6f3d2a8c11",
+   "type": "archive",
+   "title": "Foundation Hypothesis before the Nov 2026 rework",
+   "content": "PROBLEM: NYCERS staff across Legal, Finance, Medical, and Client Services administer the retirement benefits of over 350,000 members on top of decades-old mainframe systems, paper case files, and siloed unit-specific tools. A single retirement, disability, or death-benefit case is handed off between units with no shared view of its status; tier determination and final-average-salary math is done by hand against a dense, frequently-amended pension code; and members wait months for answers. Errors are expensive and legally consequential, and the institutional knowledge that makes the system work lives in the heads of a retiring workforce.\n\nSOLUTION: NYCEPAS (New York City Employees Pension Administration System) is a mission-critical, AI-powered workflow management system that unifies pension administration across every NYCERS business unit into one intelligent case surface. It ingests member documents, determines tier and eligibility against a codified rules engine, assists benefit calculations, routes and tracks cases across Legal, Finance, Medical, and Client Services, and answers policy questions in natural language \u2014 turning a fragmented legacy process into a transparent, auditable, high-efficiency workflow.\n\nANTI-CUSTOMER: Small private-sector 401(k)/defined-contribution administrators whose plans lack the tiered statutory complexity of a public defined-benefit system, and pension funds already running a modern integrated pension administration platform (PAS) where the workflow and rules layer is not the bottleneck.",
+   "addedAt": "2026-11-06T00:00:00.000Z"
+  },
+  {
+   "id": "c7a3e9d4-2b81-4f6e-8d0c-5e94b1a7f302",
+   "type": "research",
+   "title": "Public research on NYCERS operations (Nov 2026)",
+   "content": "1. NYCERS ACFR, fiscal years ended June 30, 2025 and 2024 (https://cms.nycers.org/app/uploads/2026/05/2025-ACFR-.pdf). Membership at the June 30, 2023 valuation: 180,354 active, 170,396 retirees and beneficiaries receiving benefits, 29,272 terminated vested, 39,184 terminated non-vested (419,206 total). Retirees and beneficiaries added to the rolls: 11,050 in FY2022, 9,654 in FY2023 (Table 14). Legacy Replacement Project started June 2021 as a five-phase program due September 2026; Phase 1 launched January 2023, Phase 2.0 January 2025 after legacy system dependencies forced timeline changes; a re-baseline plan is due to the Board by April 2026. Vision 2027 objective 2: reduce paper and manual processes.\n\n2. Milliman Administrative Review of the NYC Retirement Systems for the NYC Comptroller, Nov 29, 2023 (https://comptroller.nyc.gov/wp-content/uploads/documents/NYCRS-Admin-Review-Report_Final_11292023.pdf). NYCERS splits verification of service, compensation and contributions between workers and checkers by unit; finalized benefits get an automatic revision 15 to 20 months after finalization; new retirees get a partial or advance payment until the Office of the Actuary certifies the benefit; NYCERS phone average speed to answer was 37 minutes, and the Board approved nearly doubling call center staff in May 2022.\n\n3. Segal, Second Administrative Review for the NYC Comptroller, Nov 30, 2006 (https://comptroller.nyc.gov/wp-content/uploads/documents/NYC_ComptrollersAudit_2nd_Engagement__FinalAdministrativeReview.pdf). Paper files of final calculations were couriered weekly from NYCERS to the Office of the Actuary; the process was described as very manual and paper based. Dated; use as background only.\n\nNot found in public sources: days per handoff between units, rework rates, or average time from application to finalized benefit for NYCERS. The 10-90 day figure in the Milliman report is for BERS, and the 85% and 90% estimated payments are for POLICE and FIRE.",
+   "addedAt": "2026-11-06T00:00:00.000Z"
+  }
+ ]
+}

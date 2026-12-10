@@ -1,0 +1,925 @@
+{
+ "id": "4bc72e5e-8204-45a5-ac3c-7f9d36d5ee7d",
+ "name": "Insight AI",
+ "hypothesis": {
+  "problem": "Student data across attendance, achievement, course access, and discipline is fragmented and dense, forcing educators to manually manipulate static spreadsheets with no ability to surface trends or collaborate on interventions.",
+  "solution": "An intelligent data analytics platform that translates raw student metrics into intuitive visual narratives, contextual benchmarks, and shareable reports \u2014 enabling educators to surface key trends, annotate findings, and align on collaborative interventions.",
+  "hook": "Turn fragmented school data into decisions \u2014 without a single spreadsheet.",
+  "antiCustomer": "",
+  "segments": []
+ },
+ "advantage": {
+  "capability": "Real-time aggregation and visualization of multi-source student data (attendance, achievement, course access, discipline) in a single platform with AI-driven trend surfacing and annotation tools",
+  "motivation": "Educators spend hours manually cross-referencing spreadsheets and still miss the patterns that matter \u2014 they need answers, not more data",
+  "insight": "The schools with the best student outcomes do not have more data than others \u2014 they have faster, shared visibility into what the data means"
+ },
+ "principles": [
+  "Clarity over completeness \u2014 show the signal, not the noise",
+  "Context beats raw numbers \u2014 every metric needs a benchmark",
+  "Shared visibility drives shared accountability",
+  "Annotations are decisions \u2014 make them first-class",
+  "Boring reliability > flashy features",
+  "Outcome > Output"
+ ],
+ "clickTest": {
+  "riskiestAssumption": "Principals and teachers will trust AI-surfaced trends enough to act on them without manually verifying the underlying spreadsheet data",
+  "testMethod": "Show 10 NYC school staff a dashboard with 3 pre-loaded trend alerts and ask them to decide on an intervention \u2014 measure how many reference source data vs. act directly from the visual",
+  "successMetric": "70%+ of participants take or discuss an intervention action within 5 minutes without opening a spreadsheet"
+ },
+ "blueprint": {
+  "milestones": [
+   "Data ingestion pipeline: connect to NYC DOE data exports (attendance, grades, discipline, course rosters)",
+   "Core dashboard: per-student and cohort views with trend lines and benchmark overlays",
+   "Annotation layer: educators can flag, comment, and tag any data point or trend",
+   "Report builder: generate shareable PDF/web summaries for parent meetings or district review",
+   "Collaborative workspace: multi-user access with role-based views (principal, teacher, counselor, district)"
+  ],
+  "blockers": [
+   "NYC DOE student data access requires FERPA-compliant data agreements \u2014 legal process may take months",
+   "Data format inconsistency across schools (manual exports, different SIS vendors)",
+   "Educator buy-in \u2014 getting staff to replace their existing spreadsheet workflows"
+  ],
+  "timelineNotes": "Target pilot with 3 schools in one district within 6 months. Full district rollout by end of year 1."
+ },
+ "journey": {
+  "persona": "Maria Santos \u2014 Assistant Principal, PS 147 Bronx",
+  "goal": "Identify at-risk students and align her team on interventions before the monthly district review",
+  "stages": [
+   {
+    "id": "stage-1",
+    "name": "Monday Morning Data Pull",
+    "steps": [
+     "Logs into ATS portal",
+     "Exports attendance CSV",
+     "Exports grade report",
+     "Exports discipline log",
+     "Opens Excel and manually merges all three files"
+    ],
+    "emotion": "frustrated",
+    "painPoints": [
+     "Three separate logins and exports",
+     "Merge takes 45-60 minutes and breaks if column formats changed",
+     "Data is already 1 week behind"
+    ],
+    "opportunities": [
+     "Single-click unified data pull from all sources",
+     "Auto-merge with change detection"
+    ]
+   },
+   {
+    "id": "stage-2",
+    "name": "Trend Identification",
+    "steps": [
+     "Scans merged spreadsheet by eye",
+     "Applies color-coding to flag students",
+     "Compares against last week's file manually"
+    ],
+    "emotion": "curious",
+    "painPoints": [
+     "No automated comparison \u2014 she does it manually week over week",
+     "Easy to miss a pattern across 300+ rows",
+     "No benchmarks \u2014 she judges by gut"
+    ],
+    "opportunities": [
+     "AI-surfaced trend alerts with week-over-week deltas",
+     "Cohort benchmarks from comparable schools"
+    ]
+   },
+   {
+    "id": "stage-3",
+    "name": "Team Meeting Prep",
+    "steps": [
+     "Prints or screenshots her color-coded sheet",
+     "Writes talking points in a Google Doc",
+     "Emails counselor and teachers separately with her summary"
+    ],
+    "emotion": "neutral",
+    "painPoints": [
+     "No shared view \u2014 everyone gets a different snapshot",
+     "Annotations live only in her head or personal files",
+     "Prep takes 2-3 hours she does not have"
+    ],
+    "opportunities": [
+     "Shareable live dashboard with annotations visible to the whole team",
+     "One-click meeting report generation"
+    ]
+   },
+   {
+    "id": "stage-4",
+    "name": "Team Alignment Meeting",
+    "steps": [
+     "Presents her printout",
+     "Counselor shares a different version of the same data",
+     "Team debates which numbers are right",
+     "Eventually agrees on students to flag"
+    ],
+    "emotion": "frustrated",
+    "painPoints": [
+     "10-15 minutes lost reconciling conflicting data versions",
+     "No record of who flagged what and why",
+     "Decisions are made verbally with no documentation"
+    ],
+    "opportunities": [
+     "Single source of truth visible to all roles",
+     "Inline annotation and tagging during the meeting",
+     "Decision log tied to specific students and data points"
+    ]
+   },
+   {
+    "id": "stage-5",
+    "name": "Intervention Follow-Up",
+    "steps": [
+     "Sends follow-up email listing flagged students",
+     "Checks in verbally with teachers over the next week",
+     "Repeats the data pull the following Monday to see if anything changed"
+    ],
+    "emotion": "hopeful",
+    "painPoints": [
+     "No system to track whether interventions were implemented",
+     "Progress check requires another full data pull cycle",
+     "No way to know if early actions are working until grades post"
+    ],
+    "opportunities": [
+     "Intervention tracker linked to student data",
+     "Progress alerts when flagged students show movement in key metrics"
+    ]
+   }
+  ]
+ },
+ "empathyMap": {
+  "says": [
+   "I do not have time to pull all this data every week",
+   "We all see different numbers \u2014 it is hard to get aligned in meetings",
+   "I know something is off with this student but I cannot point to it in the data yet",
+   "The district report does not tell me what I actually need to know"
+  ],
+  "thinks": [
+   "If I could see attendance and grades together I would catch kids earlier",
+   "My teachers are guessing \u2014 they do not have the full picture",
+   "I am probably missing patterns that are obvious if you look at the data the right way",
+   "There has to be a better way than Monday morning spreadsheets"
+  ],
+  "does": [
+   "Manually exports 4 separate reports every Monday and merges them in Excel",
+   "Color-codes cells to flag at-risk students for her own reference",
+   "Prints summaries for team meetings because no one shares a screen",
+   "Relies on hallway conversations to fill gaps the data does not show"
+  ],
+  "feels": [
+   "Overwhelmed by the volume and fragmentation of data",
+   "Frustrated that decisions happen with incomplete or stale information",
+   "Anxious about students falling through the cracks between data cycles",
+   "Hopeful that technology could change this \u2014 but skeptical based on past experience"
+  ],
+  "pains": [
+   "3-4 week lag between a trend forming and it becoming visible in her reports",
+   "No way to annotate or share her data observations with the team in real time",
+   "Different staff members working from different data snapshots",
+   "Compliance-formatted reports that answer the district's questions, not hers"
+  ],
+  "gains": [
+   "One unified view that surfaces attendance, grades, and behavior together",
+   "Early alerts before trends become crises",
+   "Shared visibility so team meetings start from the same facts",
+   "Annotations and intervention logs tied directly to data points"
+  ]
+ },
+ "persona": {
+  "name": "Maria Santos",
+  "role": "Assistant Principal",
+  "age": "41",
+  "location": "Bronx, NY",
+  "quote": "I have all the data I need \u2014 I just have no time to make sense of it before the next meeting.",
+  "bio": "Maria has been at PS 147 for 12 years, the last 4 as assistant principal overseeing curriculum and student support. She manages a team of 8 teachers and collaborates weekly with the school counselor on students flagged for academic or behavioral intervention. She pulls attendance and grade reports manually from the district portal every Monday morning.",
+  "goals": [
+   "Identify at-risk students early enough to intervene before they fall behind",
+   "Prepare for monthly district data reviews without spending a full day on spreadsheets",
+   "Build a shared language around student progress with her teaching team"
+  ],
+  "frustrations": [
+   "Data lives in 4 different systems \u2014 she has to export and merge them manually every week",
+   "By the time a trend is visible in the data, it is often 3-4 weeks old",
+   "Teachers and counselors are looking at different snapshots \u2014 no single source of truth",
+   "District reports are formatted for compliance, not for decision-making"
+  ],
+  "behaviors": [
+   "Checks the district portal every Monday morning and builds her own Excel summaries",
+   "Walks the hallways daily to informally sense-check what the data tells her",
+   "Uses color-coding in spreadsheets to flag students she is worried about",
+   "Shares printed handouts in weekly team meetings because there is no shared digital view"
+  ],
+  "tools": [
+   "NYC DOE ATS portal",
+   "Excel",
+   "Google Sheets",
+   "School Messenger",
+   "Zoom"
+  ],
+  "motivations": [
+   "Every kid who slips through the cracks is a failure she takes personally",
+   "She believes teachers make better decisions when they see the same picture she sees",
+   "Wants to spend less time on data prep and more time with students and staff"
+  ],
+  "personality": [
+   "Detail-oriented",
+   "Protective",
+   "Collaborative",
+   "Time-pressured",
+   "Skeptical of new tools"
+  ]
+ },
+ "personas": [
+  {
+   "id": "780b4ebd-28de-424e-9f5b-b99a07c451ee",
+   "label": "NYC Public School educators \u2014 principals, teachers, counselo",
+   "type": "primary",
+   "description": "NYC Public School educators \u2014 principals, teachers, counselors, and district staff",
+   "painPoint": "Student data across attendance, achievement, course access, and discipline is fragmented and dense, forcing educators to manually manipulate static spreadsheets with no ability to surface trends or collaborate on interventions.",
+   "resolution": "An intelligent data analytics platform that translates raw student metrics into intuitive visual narratives, contextual benchmarks, and shareable reports \u2014 enabling educators to surface key trends, annotate findings, and align on collaborative interventions.",
+   "draft": true,
+   "name": "Maria Santos",
+   "role": "Assistant Principal, PS 147 (NYC public elementary/middle school, Bronx)",
+   "age": "41",
+   "location": "Bronx, NY",
+   "bio": "Maria has worked at PS 147 for 12 years, the last 4 as assistant principal for curriculum and student support, with 8 teachers reporting to her. Every Monday before first bell she exports attendance, grades and discipline from the DOE portals and merges them in Excel, which takes 45 to 60 minutes and gives her data that is already a week old. She then spends 2 to 3 hours turning that sheet into printouts for the Friday team meeting, where the counselor often arrives with a different version of the same numbers.",
+   "adoptionStage": "mainstream",
+   "motivations": [
+    "Catch a student like Marcus in week three of an attendance slide, not at the November progress report",
+    "Get her Monday morning back: less time exporting and merging, more time in classrooms and with staff",
+    "Walk into the Friday meeting with the counselor and teachers already looking at the same numbers",
+    "Have a written record of who flagged which student and what the team agreed to do"
+   ],
+   "techComfort": "Confident in Excel sorting, filtering and color-coding and in the ATS portal after 12 years; not a data analyst and does not write formulas beyond basic lookups. She will judge a new tool on whether it works on a school laptop and her phone after a 15-minute staff-meeting demo, with no IT ticket.",
+   "skills": [
+    "Reads a student's attendance, grade and behavior history together and spots when they line up",
+    "Runs intervention meetings with teachers and the counselor and gets the team to agree on actions",
+    "Knows the DOE monthly data review requirements and what the district report asks for"
+   ],
+   "tools": [
+    "NYC DOE ATS portal (attendance, grade and discipline exports)",
+    "Microsoft Excel (her Monday merge workbook with color-coded flags)",
+    "Google Docs (meeting talking points)",
+    "Printed handouts for the Friday team meeting"
+   ],
+   "activities": [
+    "Monday 7am data pull: three logins, three CSV exports, one manual Excel merge",
+    "Classroom walkthroughs and daily hallway check-ins with teachers",
+    "Weekly student support check-in with the school counselor",
+    "Friday team meeting on flagged students",
+    "Preparing the monthly district data review"
+   ],
+   "scenarios": [
+    "A student misses the same two days a week for three weeks and his math grade drops from B to D, and nothing in her reports shows it until the next progress report",
+    "The merge breaks on a Monday because a column format changed in one export, and she rebuilds the sheet before first bell",
+    "In the Friday meeting the counselor brings a different snapshot, and the team spends 10 to 15 minutes arguing over which numbers are right",
+    "A week after an intervention she has to run the whole data pull again to see whether the student's attendance moved"
+   ],
+   "preconceptions": [
+    "District dashboards answer the district's compliance questions, not hers, and a new analytics tool will be another one of those",
+    "If a tool flags a student, she will still want to check the spreadsheet before she acts on it",
+    "Excel is slow but she controls it and knows its numbers are right",
+    "New tools mean another login and a training day her staff does not have time for"
+   ],
+   "diversity": [
+    "Principals want the school-wide picture and the district review; teachers want their own class list; counselors want the caseload of flagged students. One screen will not serve all three equally",
+    "Schools export from different SIS vendors and formats, so the size of the Monday merge varies a lot from school to school",
+    "Data comfort varies inside every staff: some teachers live in Google Sheets, others never open the portal",
+    "District staff review many schools at once and do not run interventions themselves, so their pain is comparison across schools, not the weekly merge"
+   ],
+   "quote": "I have every report I need. I just can't make sense of them before Friday's meeting.",
+   "behaviors": [
+    "Exports three CSVs from the DOE portals every Monday morning and merges them by hand in Excel",
+    "Color-codes rows to flag students she is worried about and compares against last week's file by eye",
+    "Prints her sheet for the Friday meeting and emails the counselor and teachers separate summaries",
+    "Walks the hallways daily to check what the data tells her against what teachers see"
+   ],
+   "frustrations": [
+    "Attendance, grades, discipline and course access sit in separate systems she has to export and merge every week",
+    "By the time a trend shows in her spreadsheet it is often 3 to 4 weeks old",
+    "The counselor and teachers work from different snapshots, so meetings start with a data argument",
+    "Decisions in meetings are made out loud, with no record of who flagged which student or whether the intervention happened"
+   ],
+   "goals": [
+    "Identify at-risk students early enough to intervene before they fall behind",
+    "Prepare for monthly district data reviews without spending a full day on spreadsheets",
+    "Build a shared language around student progress with her teaching team"
+   ],
+   "personality": [
+    "Detail-oriented",
+    "Protective",
+    "Collaborative",
+    "Time-pressured",
+    "Skeptical of new tools"
+   ]
+  }
+ ],
+ "competitors": [
+  {
+   "id": "comp-1",
+   "name": "PowerSchool",
+   "url": "powerschool.com",
+   "description": "The dominant SIS used by many NYC schools. Comprehensive but built for data entry and compliance, not for trend analysis or educator decision-making.",
+   "strengths": [
+    "Deep integration with school records",
+    "DOE-approved and widely deployed",
+    "Broad feature set across enrollment, grades, attendance"
+   ],
+   "weaknesses": [
+    "UI is dense and non-intuitive",
+    "Reporting requires IT involvement",
+    "No collaborative annotation or intervention tracking",
+    "Not designed for quick visual trend surfacing"
+   ]
+  },
+  {
+   "id": "comp-2",
+   "name": "Panorama Education",
+   "url": "panoramaed.com",
+   "description": "Analytics platform for K-12 with a focus on SEL surveys and student support. Strong on sentiment data, weaker on academic and attendance analytics.",
+   "strengths": [
+    "Clean dashboard UI",
+    "Strong SEL and survey data layer",
+    "Used by large districts"
+   ],
+   "weaknesses": [
+    "Primary focus is SEL \u2014 academic analytics are secondary",
+    "Expensive for cash-strapped public schools",
+    "Limited real-time data \u2014 mostly survey-cycle based"
+   ]
+  },
+  {
+   "id": "comp-3",
+   "name": "Illuminate Education (now Otus)",
+   "url": "otus.com",
+   "description": "Assessment and data platform for K-12. Strong on test data and standards mastery but less focused on attendance and discipline integration.",
+   "strengths": [
+    "Deep assessment analytics",
+    "Standards alignment features",
+    "Teacher-friendly gradebook"
+   ],
+   "weaknesses": [
+    "Attendance and discipline data not a core strength",
+    "Collaborative features limited",
+    "Primarily assessment-focused, not whole-student"
+   ]
+  },
+  {
+   "id": "comp-4",
+   "name": "Tableau / Excel (Status Quo)",
+   "url": "",
+   "description": "Most NYC school staff currently use Excel or Google Sheets to manually aggregate and analyze data. Some schools use Tableau via district IT.",
+   "strengths": [
+    "Free and familiar",
+    "Fully flexible",
+    "No procurement required"
+   ],
+   "weaknesses": [
+    "Manual, time-consuming, error-prone",
+    "No real-time updates",
+    "No shared annotations or collaboration layer",
+    "Requires data literacy most educators do not have"
+   ]
+  }
+ ],
+ "importanceMatrix": {
+  "generatedAt": "2026-08-25T00:00:00.000Z",
+  "items": [
+   {
+    "id": "41d9de30-5670-4e23-b4c2-da96d0b52efa",
+    "label": "Unified multi-source student data view",
+    "description": "Attendance, grades, discipline, and course access in one place instead of four separate exports",
+    "importance": 0.97,
+    "solutionEffectiveness": 0.08
+   },
+   {
+    "id": "83783727-8ddf-40fa-ad9d-9a629503a38c",
+    "label": "Early trend detection before crisis",
+    "description": "Surfacing a declining pattern 3-4 weeks sooner than the current spreadsheet cycle allows",
+    "importance": 0.95,
+    "solutionEffectiveness": 0.06
+   },
+   {
+    "id": "aaead63f-5cd9-4242-a791-622e42a59312",
+    "label": "AI-surfaced alerts with plain-language context",
+    "description": "Flagging students automatically with an explanation of why, so educators act rather than investigate",
+    "importance": 0.92,
+    "solutionEffectiveness": 0.07
+   },
+   {
+    "id": "ad1c51f2-a0b8-4170-8200-6d9b8c620971",
+    "label": "Shared real-time visibility across staff roles",
+    "description": "Principal, teacher, and counselor seeing the same live data instead of different printouts",
+    "importance": 0.9,
+    "solutionEffectiveness": 0.05
+   },
+   {
+    "id": "5b6e3d7b-bb6d-42b0-a137-c7669ab08c67",
+    "label": "Inline annotation and decision logging",
+    "description": "Flagging a student with a note that persists and is visible to the whole team, not buried in a personal spreadsheet",
+    "importance": 0.88,
+    "solutionEffectiveness": 0.04
+   },
+   {
+    "id": "4db6f1a8-9d15-4258-851d-4dd26ada0bfa",
+    "label": "One-click meeting report generation",
+    "description": "Eliminating the 2-3 hours of prep to produce a shareable summary for a district or team meeting",
+    "importance": 0.85,
+    "solutionEffectiveness": 0.1
+   },
+   {
+    "id": "292538b2-79a2-405a-8ac4-04b6ad932198",
+    "label": "Intervention tracking linked to student data",
+    "description": "Logging an action against a student and seeing whether their metrics respond, closing the loop",
+    "importance": 0.88,
+    "solutionEffectiveness": 0.08
+   },
+   {
+    "id": "26cf883d-3313-43e8-923f-dc4ab5fbc7d5",
+    "label": "Cohort and school benchmarks",
+    "description": "Contextualizing a metric against comparable students or schools so educators judge by evidence, not gut",
+    "importance": 0.82,
+    "solutionEffectiveness": 0.12
+   },
+   {
+    "id": "cde6a635-f6da-4372-84f1-34ae2701c84f",
+    "label": "Role-based access and scoped views",
+    "description": "Principals, teachers, and counselors each see data scoped to their responsibility without IT involvement",
+    "importance": 0.75,
+    "solutionEffectiveness": 0.2
+   }
+  ]
+ },
+ "userFlow": {
+  "persona": "Maria Santos \u2014 Assistant Principal",
+  "goal": "Surface at-risk students and share flagged list with her team before Friday meeting",
+  "entryPoint": "Weekly email digest: 3 students flagged by AI for attendance + grade decline",
+  "exitPoint": "Intervention plan saved and shared with counselor and lead teacher",
+  "steps": [
+   {
+    "id": "step-1",
+    "type": "user-action",
+    "label": "Opens weekly digest email",
+    "notes": "Digest arrives Monday 7am with top 3 flagged students",
+    "systemState": ""
+   },
+   {
+    "id": "step-2",
+    "type": "user-action",
+    "label": "Taps into Insight AI dashboard",
+    "notes": "Deep link from email goes directly to flagged students view",
+    "systemState": "loading"
+   },
+   {
+    "id": "step-3",
+    "type": "system-action",
+    "label": "Dashboard loads unified student view",
+    "notes": "Attendance, grades, and discipline shown together with trend indicators",
+    "systemState": "success"
+   },
+   {
+    "id": "step-4",
+    "type": "user-action",
+    "label": "Reviews trend chart for first flagged student",
+    "notes": "Sees attendance drop 3 weeks ago coinciding with grade decline",
+    "systemState": ""
+   },
+   {
+    "id": "step-5",
+    "type": "user-action",
+    "label": "Adds annotation: Family situation \u2014 check in with counselor",
+    "notes": "Annotation is visible to all users with access",
+    "systemState": ""
+   },
+   {
+    "id": "step-6",
+    "type": "user-action",
+    "label": "Repeats review for remaining 2 flagged students",
+    "notes": "",
+    "systemState": ""
+   },
+   {
+    "id": "step-7",
+    "type": "user-action",
+    "label": "Generates shareable report for Friday team meeting",
+    "notes": "One-click report with flagged students, trends, and annotations",
+    "systemState": "loading"
+   },
+   {
+    "id": "step-8",
+    "type": "system-action",
+    "label": "Report link sent to counselor and lead teacher",
+    "notes": "They receive the same live view she is looking at",
+    "systemState": "success"
+   },
+   {
+    "id": "step-9",
+    "type": "user-action",
+    "label": "Logs intervention plan for each student",
+    "notes": "Counselor follow-up, parent contact, and teacher check-in assigned",
+    "systemState": ""
+   }
+  ],
+  "generatedAt": ""
+ },
+ "experienceMap": {
+  "overview": "End-to-end experience of an assistant principal (Maria) and her counselor (James) from the fragmented Monday spreadsheet grind through adopting Insight AI \u2014 detecting a struggling student early, aligning the team in one view, and following through on an intervention that actually closes the loop.",
+  "phases": [
+   {
+    "id": "1accec8a-1c9d-49f7-9ff1-2622296e87c0",
+    "name": "Status Quo \u2014 The Monday Merge",
+    "channel": "NYC DOE portal, Excel, email, printed handouts",
+    "touchpoints": [
+     "ATS portal login",
+     "CSV exports",
+     "Manual Excel merge",
+     "Color-coded printout"
+    ],
+    "experience": "Every Monday morning Maria logs into four separate systems, exports CSVs, and merges them by hand. The process takes 45-60 minutes and the data is already a week old. She flags students in her own spreadsheet and emails snapshots to James, who has already made his own version.",
+    "emotion": "Exhausted and behind before the week starts",
+    "insights": [
+     "The bottleneck is not data access \u2014 it is the manual assembly ritual that consumes the time educators could spend acting on what they find"
+    ]
+   },
+   {
+    "id": "370b33e6-c2f5-46cc-9b1a-fff57e86a9b7",
+    "name": "Onboarding \u2014 First Unified View",
+    "channel": "Insight AI web app, existing DOE data feeds",
+    "touchpoints": [
+     "Data connector setup",
+     "First dashboard load",
+     "AI alert explanation"
+    ],
+    "experience": "Maria connects the DOE data feeds through a guided setup. For the first time she sees attendance, grades, and discipline on one screen with trend lines and a benchmark band. The week-over-week delta she used to calculate manually is already there.",
+    "emotion": "Cautiously impressed, withholding full trust",
+    "insights": [
+     "The trust gate is not features \u2014 it is whether the first AI flag matches a student she already suspected"
+    ]
+   },
+   {
+    "id": "50c8cd5a-84f4-41fe-905c-25582eff3a17",
+    "name": "Detection \u2014 The Flag That Arrives Monday Morning",
+    "channel": "Insight AI weekly digest email, dashboard",
+    "touchpoints": [
+     "Digest email",
+     "Deep-linked student view",
+     "Trend chart",
+     "Benchmark overlay"
+    ],
+    "experience": "A Monday digest arrives at 7am with three flagged students and a one-line reason for each. Maria taps into the dashboard and sees the attendance drop and grade decline layered on one chart with a plain-language summary. She adds an annotation before 8am.",
+    "emotion": "Alert and in control instead of overwhelmed",
+    "insights": [
+     "Delivering the insight to the inbox rather than requiring a login is the adoption unlock \u2014 she acts before opening Excel"
+    ]
+   },
+   {
+    "id": "302cc1f8-9e27-4f6c-87e0-97ce7cc7f167",
+    "name": "Collaboration \u2014 One Room, One View",
+    "channel": "Insight AI shared dashboard, Friday team meeting",
+    "touchpoints": [
+     "Shared report link",
+     "Live collaborative view",
+     "Annotation thread",
+     "Intervention log"
+    ],
+    "experience": "Maria shares a live link before the Friday meeting. James opens it on his laptop. For the first time they are looking at the same numbers, the same trend lines, and the same annotation. The 15 minutes usually lost reconciling versions is spent deciding who calls the parent.",
+    "emotion": "Aligned and efficient",
+    "insights": [
+     "Shared visibility does not just save meeting time \u2014 it changes what the meeting is about, from data debate to decision-making"
+    ]
+   },
+   {
+    "id": "ba7ac934-8cce-4181-9b46-68f83ba8baf1",
+    "name": "Follow-Through \u2014 The Loop That Closes",
+    "channel": "Insight AI intervention tracker, next digest",
+    "touchpoints": [
+     "Intervention log",
+     "Progress alert",
+     "Next digest comparison"
+    ],
+    "experience": "James logs the counselor check-in and parent call in the intervention tracker. The following Monday the digest shows the same student with an attendance uptick flagged green. For the first time Maria can see whether an intervention moved the needle without running another merge.",
+    "emotion": "Hopeful and accountable",
+    "insights": [
+     "Closing the loop between action and outcome is what turns Insight AI from a reporting tool into a decision engine"
+    ]
+   }
+  ]
+ },
+ "serviceBlueprint": {
+  "overview": "Service blueprint for Insight AI covering the full cycle from data ingestion to an educator acting on a flagged student \u2014 showing the school staff experience frontstage and what Insight AI does backstage across data pipelines, AI analysis, and collaboration infrastructure.",
+  "steps": [
+   {
+    "id": "2822043e-4741-4d7b-beb3-a8a820986a0d",
+    "name": "Data Ingestion and Sync",
+    "customerAction": "Administrator connects DOE data sources (ATS, grades portal, discipline log) during initial setup.",
+    "frontstage": "A guided connector shows each source coming online with a data freshness indicator.",
+    "backstage": "Scheduled pull from DOE APIs and export endpoints normalizes attendance, grade, discipline, and course data into a unified student schema.",
+    "support": "Data connectors, normalization pipeline, schema mapper",
+    "evidence": "A live unified student roster with all four data types confirmed as connected"
+   },
+   {
+    "id": "027c17b3-862d-4a8b-9637-f2771768a986",
+    "name": "AI Trend Analysis and Alert Generation",
+    "customerAction": "Educator receives weekly digest email Monday morning with flagged students.",
+    "frontstage": "Digest email listing top flagged students with a one-line plain-language reason per student.",
+    "backstage": "AI model computes week-over-week deltas, compares against cohort benchmarks, and ranks students by severity of combined signals across attendance, grade, and discipline trajectory.",
+    "support": "Trend detection model, cohort benchmark engine, digest scheduler",
+    "evidence": "Digest email with ranked students and a confidence-level indicator"
+   },
+   {
+    "id": "d7abdc24-e2cc-4934-9e4d-cc86c28c23ab",
+    "name": "Educator Review and Annotation",
+    "customerAction": "Maria opens the student unified dashboard from the digest deep link and reviews the trend chart.",
+    "frontstage": "Student profile shows attendance, grades, and discipline layered on one chart with benchmark bands and week-over-week delta.",
+    "backstage": "Dashboard fetches real-time-synced data for the selected student and renders trend overlays against the school-level cohort baseline.",
+    "support": "Student data API, visualization layer, benchmark overlay service",
+    "evidence": "A single chart replacing four separate spreadsheet tabs"
+   },
+   {
+    "id": "1c44d483-0249-4320-834d-290d1e01c687",
+    "name": "Collaborative Sharing and Team Alignment",
+    "customerAction": "Maria generates a shareable report link and sends it to the counselor and lead teacher before the Friday meeting.",
+    "frontstage": "One-click report generation produces a live-linked view of flagged students with annotations visible to all recipients.",
+    "backstage": "Report engine assembles the current flagged list, annotations, and trend state into a shareable, role-scoped URL with real-time data refresh.",
+    "support": "Report generator, role-based access control, live share link service",
+    "evidence": "One link that all staff open to the same live view during the meeting"
+   },
+   {
+    "id": "8c59fcdf-7e1d-40cf-aaae-3e823505fafa",
+    "name": "Intervention Logging",
+    "customerAction": "Team agrees on actions; James logs a counselor check-in and parent call against the student record.",
+    "frontstage": "Intervention form tied to the student profile with assignee, action type, due date, and notes.",
+    "backstage": "Intervention record stored and linked to the student data timeline; progress alerts scheduled based on the assigned follow-up date.",
+    "support": "Intervention data store, notification scheduler",
+    "evidence": "A logged intervention visible to all staff alongside the student name"
+   },
+   {
+    "id": "47dd1ce7-979e-4f90-ad5a-1563f2198ef3",
+    "name": "Progress Monitoring and Loop Closure",
+    "customerAction": "The following Monday, Maria sees the same student in the digest with an attendance uptick flagged green.",
+    "frontstage": "Next digest shows updated student status with a green flag, delta, and a link to the intervention log.",
+    "backstage": "New data pull re-runs the trend model for all previously flagged students; outcomes are compared against pre-intervention baselines and surfaced in the digest.",
+    "support": "Trend model re-run, intervention outcome comparator, digest generator",
+    "evidence": "A green flag on a student who was red last week \u2014 confirmation the loop closed"
+   }
+  ]
+ },
+ "storyboard": {
+  "scenario": "It is the third week of October. A 7th grader named Marcus has been quietly missing school two days a week for three weeks. His math grade has slipped from a B to a D. In the old world, Maria would not see this until the November progress report. In the Insight AI world, it surfaces on a Monday morning before Marcus misses another day.",
+  "persona": "Maria Santos (Assistant Principal) & James Okafor (School Counselor)",
+  "frames": [
+   {
+    "id": "8f99f144-2862-448e-b50f-9bde9f016dd7",
+    "panel": 1,
+    "description": "Maria at her desk at 7am Monday. Laptop open with four browser tabs \u2014 the ATS portal, three CSV exports, and a half-finished Excel merge from last week. Coffee is cold. She has 40 minutes before the first bell.",
+    "dialogue": "\"Same drill. Export, merge, color-code, repeat. If I miss something this week I will not see it until November.\"",
+    "emotion": "Resigned"
+   },
+   {
+    "id": "0a52a1f8-451e-4af6-9653-bd0ba6dd22e8",
+    "panel": 2,
+    "description": "Three weeks into the Insight AI pilot. Her inbox shows the weekly digest at 7:02am. Three students flagged. Marcus is at the top with a plain-language alert: attendance down six days in three weeks with a recurring pattern, math grade dropped from B to D, counselor check-in recommended.",
+    "dialogue": "\"That is Marcus. I had a feeling something was off. The data actually caught it.\"",
+    "emotion": "Alert"
+   },
+   {
+    "id": "0b5f683e-dc2b-43b5-9403-05ffcee71eed",
+    "panel": 3,
+    "description": "Maria taps the deep link. The Insight AI dashboard opens on Marcus's profile. Attendance, math grade, and discipline all layered on one chart with a red trend band below the school benchmark. The recurring absence pattern lines up exactly with the grade drop.",
+    "dialogue": "\"Same two days every week for three weeks. This is not random. Something is happening at home.\"",
+    "emotion": "Focused"
+   },
+   {
+    "id": "759cb6e3-3430-4561-81ec-31960e30824f",
+    "panel": 4,
+    "description": "She types an annotation directly on the chart: possible external schedule conflict, flag for counselor, check in with family. She hits share. James gets a notification and opens the same chart on his phone \u2014 same data, same annotation, in real time.",
+    "dialogue": "James: \"Got it. I will pull him out of advisory tomorrow and make the parent call this afternoon.\"",
+    "emotion": "Coordinated"
+   },
+   {
+    "id": "36362608-e80e-40f0-8720-cad848039300",
+    "panel": 5,
+    "description": "Friday team meeting. The teacher pulls up the shared Insight AI link on the projector. No conflicting spreadsheets, no version debate. The team logs three interventions: counselor session completed, parent call scheduled, teacher check-in assigned for next Tuesday.",
+    "dialogue": "\"We are all looking at the same thing. That argument used to eat the first 20 minutes of every meeting.\"",
+    "emotion": "Aligned"
+   },
+   {
+    "id": "3883dd68-bbd5-4f95-9295-e45805c05cb1",
+    "panel": 6,
+    "description": "The following Monday digest. Marcus appears with a green indicator: full attendance both days last week, math grade holding steady. The intervention log shows all three actions completed. Maria reads it while her coffee is still hot.",
+    "dialogue": "\"He was there all week. We caught it in week three instead of week eight. That is the difference.\"",
+    "emotion": "Satisfied"
+   }
+  ]
+ },
+ "informationArchitecture": {
+  "overview": "Insight AI is organized around the weekly rhythm of an educator's work: a digest that surfaces what matters, a student view that shows the full picture, a collaborative layer for team alignment, and an intervention tracker that closes the loop \u2014 all reading the same live data model.",
+  "nodes": [
+   {
+    "id": "n1",
+    "label": "Insight AI Platform",
+    "level": 0,
+    "parentId": null,
+    "description": "Root \u2014 unified student analytics and intervention platform for NYC educators"
+   },
+   {
+    "id": "n2",
+    "label": "Weekly Digest",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Monday morning email surfacing AI-flagged students with plain-language reasons and severity ranking"
+   },
+   {
+    "id": "n3",
+    "label": "Flagged Students List",
+    "level": 2,
+    "parentId": "n2",
+    "description": "Ranked list of students flagged this week with alert type and change summary"
+   },
+   {
+    "id": "n4",
+    "label": "Alert Deep Link",
+    "level": 2,
+    "parentId": "n2",
+    "description": "One-tap link from email directly to the student unified profile view"
+   },
+   {
+    "id": "n5",
+    "label": "Dashboard Home",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Live overview of the school student population with current at-risk summary and trend indicators"
+   },
+   {
+    "id": "n6",
+    "label": "At-Risk Summary Panel",
+    "level": 2,
+    "parentId": "n5",
+    "description": "Count and trend of flagged students by alert type this week vs. last week"
+   },
+   {
+    "id": "n7",
+    "label": "Cohort View",
+    "level": 2,
+    "parentId": "n5",
+    "description": "Grade-level or class-level breakdown of attendance, academic, and behavioral metrics with benchmark bands"
+   },
+   {
+    "id": "n8",
+    "label": "Student Profile",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Unified view of one student attendance, academic, discipline, and intervention history"
+   },
+   {
+    "id": "n9",
+    "label": "Attendance Timeline",
+    "level": 2,
+    "parentId": "n8",
+    "description": "Week-by-week attendance with pattern detection for recurring absence days"
+   },
+   {
+    "id": "n10",
+    "label": "Academic Progress",
+    "level": 2,
+    "parentId": "n8",
+    "description": "Grade trajectory by subject with benchmark overlay and week-over-week delta"
+   },
+   {
+    "id": "n11",
+    "label": "Discipline Log",
+    "level": 2,
+    "parentId": "n8",
+    "description": "Behavioral incidents with date, type, and correlation to attendance and grade drops"
+   },
+   {
+    "id": "n12",
+    "label": "Annotations and Flags",
+    "level": 2,
+    "parentId": "n8",
+    "description": "Team-visible notes and flags tied to specific data points on the student timeline"
+   },
+   {
+    "id": "n13",
+    "label": "Reports",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Shareable and exportable summaries for team meetings, parent conferences, and district compliance"
+   },
+   {
+    "id": "n14",
+    "label": "Meeting Report",
+    "level": 2,
+    "parentId": "n13",
+    "description": "One-click live-linked report of flagged students with annotations for team meetings"
+   },
+   {
+    "id": "n15",
+    "label": "District Compliance Report",
+    "level": 2,
+    "parentId": "n13",
+    "description": "Formatted export for monthly DOE data review requirements"
+   },
+   {
+    "id": "n16",
+    "label": "Intervention Tracker",
+    "level": 1,
+    "parentId": "n1",
+    "description": "Log and monitor actions taken on flagged students with outcome tracking"
+   },
+   {
+    "id": "n17",
+    "label": "Active Interventions",
+    "level": 2,
+    "parentId": "n16",
+    "description": "Open actions assigned to staff with due date and completion status"
+   },
+   {
+    "id": "n18",
+    "label": "Outcome History",
+    "level": 2,
+    "parentId": "n16",
+    "description": "Closed interventions linked to student metric changes before and after the action"
+   },
+   {
+    "id": "n19",
+    "label": "Admin and Settings",
+    "level": 1,
+    "parentId": "n1",
+    "description": "School configuration, role management, and data source connections"
+   },
+   {
+    "id": "n20",
+    "label": "Data Source Connections",
+    "level": 2,
+    "parentId": "n19",
+    "description": "Configure and monitor DOE ATS, grades portal, and discipline log feeds"
+   },
+   {
+    "id": "n21",
+    "label": "Role and Access Management",
+    "level": 2,
+    "parentId": "n19",
+    "description": "Assign principal, teacher, and counselor roles with appropriate data scoping"
+   }
+  ]
+ },
+ "insights": {
+  "northStar": "Time from a student risk signal forming in the data to an educator taking an informed intervention action \u2014 compressed from 3-4 weeks to 72 hours. Not dashboards viewed, not alerts sent: the moment early visibility converts into a documented action on a student who needed it.",
+  "metrics": [
+   {
+    "id": "87e5fddb-9b52-44fd-ab46-7a21f89b57fb",
+    "category": "Detection",
+    "name": "Mean time to flag",
+    "description": "Elapsed time from a student declining trend beginning to Insight AI surfacing it to an educator",
+    "target": "72 hours or less from trend onset, vs. the current 3-4 week spreadsheet cycle",
+    "measurement": "Trend-onset date (retrospectively confirmed) vs. first AI alert timestamp per student"
+   },
+   {
+    "id": "f74d41f9-6407-4a1a-b649-161ef6790b36",
+    "category": "Action",
+    "name": "Intervention rate on flagged students",
+    "description": "Share of AI-flagged students who have a logged intervention within 5 school days of the alert",
+    "target": "70% or higher intervention rate within 5 days; current estimated baseline near 0% as no tracking exists",
+    "measurement": "Logged interventions divided by total AI flags, measured weekly"
+   },
+   {
+    "id": "776ae016-2a31-4f1c-99bf-d18432b9cc15",
+    "category": "Outcomes",
+    "name": "Metric movement after intervention",
+    "description": "Change in attendance rate or academic grade for students who received a logged intervention vs. those who did not",
+    "target": "Flagged students with logged interventions show measurable improvement vs. unintervened flagged cohort within 4 weeks",
+    "measurement": "Pre/post metric delta for intervened vs. non-intervened flagged students per cohort"
+   },
+   {
+    "id": "17d05ef5-86eb-48e3-8568-6767fd1b3dce",
+    "category": "Adoption",
+    "name": "Platform as primary data surface",
+    "description": "Share of weekly data review events where staff reference Insight AI rather than a manual spreadsheet export",
+    "target": "80% or more of weekly reviews conducted in Insight AI by end of pilot quarter",
+    "measurement": "Dashboard session events on review days vs. reported spreadsheet usage surveyed bi-weekly"
+   },
+   {
+    "id": "d3a6ed7a-ff28-4e9f-9a4e-b5e640feb6df",
+    "category": "Efficiency",
+    "name": "Meeting prep time reduction",
+    "description": "Average hours spent preparing data summaries for weekly team meetings and monthly district reviews",
+    "target": "60% or greater reduction from current 2-3 hour baseline",
+    "measurement": "Self-reported prep time survey at start, mid-point, and end of pilot"
+   },
+   {
+    "id": "43842166-686f-47fb-ab2a-9b97fe5a7154",
+    "category": "Signal quality",
+    "name": "Alert precision",
+    "description": "Share of AI-flagged students confirmed by educators as genuinely at-risk after review",
+    "target": "80% or higher precision \u2014 below this, alert fatigue erodes trust and the platform stops being checked",
+    "measurement": "Educator confirmation rate: flagged students acted on divided by total flags, logged per week"
+   }
+  ]
+ },
+ "figma": {
+  "fileUrl": "https://www.figma.com/design/Z9SBqXxbeecziL7GfIBbAs/Insight-AI--v2-?node-id=0-1&t=jbsM2eBtvJFWHTjS-1",
+  "fileId": "Z9SBqXxbeecziL7GfIBbAs",
+  "generationStatus": "idle"
+ },
+ "sources": []
+}
