@@ -3,8 +3,9 @@ import React from 'react';
 // Shared, data-driven sections for the /work case study pages.
 // Every component takes the page's colour object `c` (cLight / cDark) so it follows the page theme.
 
-// Horizontal page gutter: 20px on phones, 64px from md up (matches the case study pages on desktop)
-export const GUTTER = 'px-5 md:px-16';
+// Page container: same centred 1440px box and side padding as the homepage sections,
+// so case study content lines up with the homepage edges.
+export const GUTTER = 'px-6 md:px-12 lg:px-20 max-w-[1440px] mx-auto w-full';
 
 export const SectionLabel = ({ c, children, muted }) => (
   <span style={{ fontSize: 13, fontWeight: 600, color: muted ? c.muted : c.accent, letterSpacing: '0.26px', textTransform: 'uppercase' }}>
@@ -20,21 +21,20 @@ export const SectionTitle = ({ c, children }) => (
 
 // Section shell: label + title + optional intro, on a plain or tinted band.
 export const Section = ({ c, label, title, intro, tinted, children }) => (
+  // The band (tint + hairlines) runs full width; the content sits in the centred container.
   <section
-    className={`${GUTTER} py-16 md:py-24`}
-    style={{
-      ...(tinted ? { backgroundColor: c.bgSubtle, borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}` } : {}),
-      display: 'flex', flexDirection: 'column', gap: 48,
-    }}
+    style={tinted ? { backgroundColor: c.bgSubtle, borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}` } : undefined}
   >
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <SectionLabel c={c}>{label}</SectionLabel>
-      <SectionTitle c={c}>{title}</SectionTitle>
-      {intro && (
-        <p style={{ fontSize: 18, color: c.secondary, lineHeight: 1.6, margin: 0, maxWidth: 820 }}>{intro}</p>
-      )}
+    <div className={`${GUTTER} py-16 md:py-24`} style={{ display: 'flex', flexDirection: 'column', gap: 48 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <SectionLabel c={c}>{label}</SectionLabel>
+        <SectionTitle c={c}>{title}</SectionTitle>
+        {intro && (
+          <p style={{ fontSize: 18, color: c.secondary, lineHeight: 1.6, margin: 0, maxWidth: 820 }}>{intro}</p>
+        )}
+      </div>
+      {children}
     </div>
-    {children}
   </section>
 );
 
@@ -261,14 +261,13 @@ export const TargetMetricsSection = ({ c, label, title, northStar, items, tinted
 
 export const CaseStudyNav = ({ c, navigate }) => (
   <nav
-    className={`${GUTTER} py-5 md:py-7`}
     style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
       backgroundColor: c.bg,
       borderBottom: `1px solid ${c.border}`,
-      display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16,
     }}
   >
+   <div className={`${GUTTER} py-5 md:py-7`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
     <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
       <button
         onClick={() => navigate('/')}
@@ -298,6 +297,7 @@ export const CaseStudyNav = ({ c, navigate }) => (
         <span style={{ fontSize: 13, fontWeight: 500, color: c.accent, whiteSpace: 'nowrap' }}>Available for Q3 Projects</span>
       </div>
     </div>
+   </div>
   </nav>
 );
 
