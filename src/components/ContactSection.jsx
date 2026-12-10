@@ -18,8 +18,9 @@ const ContactSection = ({
         <footer
             id="section-4"
             style={{
-                backgroundColor: 'var(--bg-inverse)',
-                paddingTop: 100,
+                backgroundColor: 'var(--bg-page)',
+                borderTop: '1px solid var(--border-subtle)',
+                paddingTop: 120,
                 paddingBottom: 40,
             }}
         >
@@ -41,40 +42,46 @@ const ContactSection = ({
                     href={`mailto:${email}`}
                     style={{ textDecoration: 'none', display: 'block' }}
                 >
+                    {/* Elaine Zam template: gray-blue lead-in, navy accent word */}
                     <h2
                         style={{
-                            fontSize: 'clamp(40px, 5.5vw, 64px)',
+                            fontSize: 'clamp(40px, 6.5vw, 88px)',
                             fontWeight: 600,
-                            color: 'var(--text-inverse)',
-                            lineHeight: 1.05,
-                            letterSpacing: '-1.28px',
-                            marginBottom: 20,
-                            transition: 'opacity 0.15s',
+                            color: 'var(--text-tertiary)',
+                            lineHeight: 1.02,
+                            letterSpacing: '-0.03em',
+                            marginBottom: 40,
                         }}
-                        onMouseEnter={e => e.currentTarget.style.opacity = '0.8'}
-                        onMouseLeave={e => e.currentTarget.style.opacity = '1'}
                     >
-                        Let's work<br />together.
+                        Let's work<br /><span style={{ color: 'var(--accent)' }}>together.</span>
                     </h2>
                 </a>
 
-                <p
+                {/* The email address is the call to action: navy button, white text */}
+                <a
+                    href={`mailto:${email}`}
+                    className="hover:underline underline-offset-4"
                     style={{
-                        fontSize: 20,
-                        fontWeight: 400,
-                        color: 'var(--text-inverse)',
-                        lineHeight: 1.5,
-                        marginBottom: 48,
+                        display: 'inline-block',
+                        padding: '14px 28px',
+                        backgroundColor: 'var(--accent)',
+                        color: 'var(--accent-contrast)',
+                        fontSize: 16,
+                        fontWeight: 500,
+                        lineHeight: 1.4,
+                        borderRadius: 999,
+                        maxWidth: '100%',
+                        overflowWrap: 'anywhere',
                     }}
                 >
                     {email}
-                </p>
+                </a>
 
                 {/* Spacer */}
-                <div style={{ height: 48 }} />
+                <div style={{ height: 96 }} />
 
                 {/* Bottom bar */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, borderTop: '1px solid var(--border-subtle)', paddingTop: 28 }}>
                     <p
                         style={{
                             fontSize: 13,
@@ -94,16 +101,12 @@ const ContactSection = ({
                                 href={link.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className="text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)] hover:underline underline-offset-4 transition-colors"
                                 style={{
                                     fontSize: 14,
                                     fontWeight: 500,
-                                    color: 'var(--text-inverse)',
-                                    textDecoration: 'none',
                                     lineHeight: 1.4,
-                                    transition: 'opacity 0.15s',
                                 }}
-                                onMouseEnter={e => e.currentTarget.style.opacity = '0.6'}
-                                onMouseLeave={e => e.currentTarget.style.opacity = '1'}
                             >
                                 {link.label}
                             </a>

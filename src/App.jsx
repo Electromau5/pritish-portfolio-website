@@ -49,11 +49,11 @@ const UXPortfolio = () => {
   };
 
   const handleExploreClick = () => {
-    scrollToSection(1); // Scrolls to AboutSection
+    scrollToSection(3); // "View work" scrolls to Featured Works (DesignJourney)
   };
 
   const handleScrollDown = () => {
-    scrollToSection(1); // Scrolls to AboutSection
+    scrollToSection(3); // Next section after the hero is Featured Works
   };
 
   return (

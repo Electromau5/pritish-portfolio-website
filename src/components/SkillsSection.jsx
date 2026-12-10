@@ -48,7 +48,7 @@ const SkillsSection = () => {
     return (
         <section
             id="section-2"
-            style={{ backgroundColor: 'var(--bg-page)', borderTop: '1px solid var(--border-subtle)', paddingTop: 96, paddingBottom: 96 }}
+            style={{ backgroundColor: 'var(--bg-page)', borderTop: '1px solid var(--border-subtle)', paddingTop: 120, paddingBottom: 120 }}
         >
             <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
                 <div style={{ marginBottom: 64 }}>

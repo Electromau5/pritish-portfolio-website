@@ -1,25 +1,25 @@
 // Colour tokens shared by the case study pages (light / dark).
 
 export const cLight = {
-  primary:      '#1d2029',
-  secondary:    '#494c56',
-  muted:        '#64748b',
-  accent:       '#059669',
-  accentSubtle: '#e6fbf4',
-  border:       '#e2e8f0',
-  borderDark:   '#cbd5e1',
+  primary:      '#14213d',
+  secondary:    '#44557a',
+  muted:        '#7585a6',
+  accent:       '#14213d',
+  accentSubtle: '#eef1f6',
+  border:       '#dbe2ee',
+  borderDark:   '#c3cede',
   bg:           '#ffffff',
-  bgSubtle:     '#f8fafc',
+  bgSubtle:     '#eef1f6',
 };
 
 export const cDark = {
-  primary:      '#f4f4f4',
-  secondary:    '#848484',
-  muted:        '#848484',
-  accent:       '#34d399',
-  accentSubtle: '#1a1919',
-  border:       '#2c2b2b',
-  borderDark:   '#2c2b2b',
-  bg:           '#0f0e0e',
-  bgSubtle:     '#1a1919',
+  primary:      '#eef1f6',
+  secondary:    '#aebbd4',
+  muted:        '#7e90b1',
+  accent:       '#a9bde0',
+  accentSubtle: '#1b2a47',
+  border:       '#263453',
+  borderDark:   '#31456b',
+  bg:           '#0c1425',
+  bgSubtle:     '#152238',
 };

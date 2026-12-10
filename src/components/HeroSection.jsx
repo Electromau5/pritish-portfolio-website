@@ -53,18 +53,17 @@ const HeroSection = ({ onExploreClick }) => {
                         onClick={onExploreClick}
                         style={{
                             padding: '12px 24px',
-                            backgroundColor: 'var(--text-primary)',
-                            color: 'var(--text-inverse)',
+                            backgroundColor: 'var(--accent)',
+                            color: 'var(--accent-contrast)',
                             fontSize: 14,
                             fontWeight: 500,
                             borderRadius: 999,
-                            border: 'none',
+                            border: '1px solid var(--accent)',
                             cursor: 'pointer',
                             lineHeight: 1.4,
-                            transition: 'background-color 0.15s',
                         }}
-                        onMouseEnter={e => e.currentTarget.style.backgroundColor = '#333'}
-                        onMouseLeave={e => e.currentTarget.style.backgroundColor = 'var(--text-primary)'}
+                        className="hover:underline underline-offset-4"
+
                     >
                         View work
                     </button>

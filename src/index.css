@@ -14,25 +14,31 @@
 
 @layer base {
   :root {
-    --bg-page: #fbfbf9;
-    --bg-subtle: #f4f3f0;
-    --bg-inverse: #121212;
-    --text-primary: #1a1a1a;
-    --text-secondary: #6e6e6b;
-    --text-tertiary: #9a9a96;
-    --text-inverse: #fafaf8;
-    --border-subtle: #e7e6e2;
+    /* Elaine Zam template: white page, navy text, light gray-blue panels.
+       Navy is the only colour in the site chrome. */
+    --bg-page: #ffffff;
+    --bg-subtle: #eef1f6;
+    --bg-inverse: #14213d;
+    --text-primary: #14213d;
+    --text-secondary: #44557a;
+    --text-tertiary: #7585a6;
+    --text-inverse: #ffffff;
+    --border-subtle: #dbe2ee;
+    --accent: #14213d;
+    --accent-contrast: #ffffff;
   }
 
   html.dark {
-    --bg-page: #040406;
-    --bg-subtle: #0b0c0f;
-    --bg-inverse: #ededed;
-    --text-primary: #e5e5e5;
-    --text-secondary: #919194;
-    --text-tertiary: #656569;
-    --text-inverse: #050507;
-    --border-subtle: #18191d;
+    --bg-page: #0c1425;
+    --bg-subtle: #152238;
+    --bg-inverse: #eef1f6;
+    --text-primary: #eef1f6;
+    --text-secondary: #aebbd4;
+    --text-tertiary: #7e90b1;
+    --text-inverse: #14213d;
+    --border-subtle: #24334f;
+    --accent: #eef1f6;
+    --accent-contrast: #14213d;
   }
 
   html,

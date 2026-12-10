@@ -17,7 +17,7 @@ const Navigation = ({ onNavigate, name = "Pritish Sai" }) => {
             className="fixed top-0 inset-x-0 z-50"
             style={{ backgroundColor: 'var(--bg-page)', borderBottom: '1px solid var(--border-subtle)' }}
         >
-            <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-[24px] flex items-center justify-between">
+            <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-[18px] flex items-center justify-between gap-4">
                 <button
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                     style={{
