@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import { getDesignSystem, designSystems } from '../data/designSystems';
 import {
   GUTTER, Section, CaseStudyNav, CaseStudyHero, ProblemSection, PrinciplesSection, SolutionSection,
-  NextProjectSection, CaseStudyFooter,
+  NextProjectSection, CaseStudyFooter, CaseMetaRow,
 } from './caseStudySections';
 
 const DraftBanner = ({ c, note }) => (
@@ -49,6 +49,9 @@ const DesignSystemCaseStudyPage = () => {
           ]}
         />
       </div>
+
+      {/* Role is omitted: this file only has the placeholder 'To confirm', not a real role */}
+      <CaseMetaRow c={c} product={ds.product} industry={ds.subtitle} />
 
       <ProblemSection
         c={c}

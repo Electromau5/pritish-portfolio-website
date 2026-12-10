@@ -44,11 +44,13 @@ const expertiseAreas = [
     },
 ];
 
+// "Services": the expertise areas as a numbered list (01, 02, ...).
+// Each row is number / area title / its existing skills joined on one line.
 const SkillsSection = () => {
     return (
         <section
             id="section-2"
-            style={{ backgroundColor: 'var(--bg-page)', borderTop: '1px solid var(--border-subtle)', paddingTop: 96, paddingBottom: 96 }}
+            style={{ backgroundColor: 'var(--bg-page)', borderTop: '1px solid var(--border-subtle)', paddingTop: 120, paddingBottom: 120 }}
         >
             <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
                 <div style={{ marginBottom: 64 }}>
@@ -72,37 +74,45 @@ const SkillsSection = () => {
                     </h2>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px" style={{ backgroundColor: 'var(--border-subtle)' }}>
+                <ol style={{ listStyle: 'none', padding: 0, margin: 0, borderBottom: '1px solid var(--border-subtle)' }}>
                     {expertiseAreas.map((area, index) => (
-                        <div
+                        <li
                             key={index}
-                            style={{ backgroundColor: 'var(--bg-page)', padding: '32px 28px' }}
+                            className="grid grid-cols-[48px_1fr] md:grid-cols-[96px_1fr_1.2fr] gap-x-6 md:gap-x-10 gap-y-2 items-baseline"
+                            style={{ borderTop: '1px solid var(--border-subtle)', padding: '32px 0' }}
                         >
+                            <span
+                                style={{
+                                    fontSize: 'clamp(20px, 2vw, 28px)',
+                                    fontWeight: 600,
+                                    color: 'var(--accent)',
+                                    lineHeight: 1.2,
+                                    fontVariantNumeric: 'tabular-nums',
+                                }}
+                            >
+                                {String(index + 1).padStart(2, '0')}
+                            </span>
                             <h3
                                 style={{
-                                    fontSize: 16,
+                                    fontSize: 'clamp(20px, 2vw, 28px)',
                                     fontWeight: 600,
                                     color: 'var(--text-primary)',
-                                    lineHeight: 1.4,
-                                    marginBottom: 20,
+                                    lineHeight: 1.2,
+                                    letterSpacing: '-0.3px',
+                                    margin: 0,
                                 }}
                             >
                                 {area.title}
                             </h3>
-                            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-                                {area.skills.map((skill, i) => (
-                                    <li
-                                        key={i}
-                                        style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.5, display: 'flex', alignItems: 'flex-start', gap: 10 }}
-                                    >
-                                        <span style={{ color: 'var(--text-tertiary)', marginTop: 1, flexShrink: 0 }}>—</span>
-                                        {skill}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                            <p
+                                className="col-start-2 md:col-start-3"
+                                style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}
+                            >
+                                {area.skills.join(' · ')}
+                            </p>
+                        </li>
                     ))}
-                </div>
+                </ol>
             </div>
         </section>
     );

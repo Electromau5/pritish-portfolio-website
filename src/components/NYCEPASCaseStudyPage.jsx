@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import {
   CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
-  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
+  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote, CaseMetaRow,
 } from './caseStudySections';
 import prototype from '../data/prototypes/nycepas.json';
 import pulse from '../data/pulse/nycepas.json';
@@ -100,6 +100,8 @@ const NYCEPASCaseStudyPage = () => {
         ]}
         visual={<CaseFileDiagram c={c} />}
       />
+
+      <CaseMetaRow c={c} product="NYCEPAS" industry="GovTech · AI Workflow" />
 
       <OverviewSection
         c={c}

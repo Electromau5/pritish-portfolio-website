@@ -37,7 +37,7 @@ const AboutSection = () => {
     return (
         <section
             id="section-1"
-            style={{ backgroundColor: 'var(--bg-subtle)', borderTop: '1px solid var(--border-subtle)', paddingTop: 96, paddingBottom: 96 }}
+            style={{ backgroundColor: 'var(--bg-subtle)', borderTop: '1px solid var(--border-subtle)', paddingTop: 120, paddingBottom: 120 }}
         >
             <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
                 <div className="grid md:grid-cols-[1.4fr_1fr] gap-16 items-start">
@@ -79,24 +79,16 @@ const AboutSection = () => {
                             onClick={() => document.getElementById('section-3')?.scrollIntoView({ behavior: 'smooth' })}
                             style={{
                                 padding: '12px 24px',
-                                backgroundColor: 'transparent',
-                                color: 'var(--text-primary)',
+                                backgroundColor: 'var(--accent)',
+                                color: 'var(--accent-contrast)',
                                 fontSize: 14,
                                 fontWeight: 500,
                                 borderRadius: 999,
-                                border: '1px solid var(--text-primary)',
+                                border: '1px solid var(--accent)',
                                 cursor: 'pointer',
                                 lineHeight: 1.4,
-                                transition: 'background-color 0.15s, color 0.15s',
                             }}
-                            onMouseEnter={e => {
-                                e.currentTarget.style.backgroundColor = 'var(--text-primary)';
-                                e.currentTarget.style.color = 'var(--text-inverse)';
-                            }}
-                            onMouseLeave={e => {
-                                e.currentTarget.style.backgroundColor = 'transparent';
-                                e.currentTarget.style.color = 'var(--text-primary)';
-                            }}
+                            className="hover:underline underline-offset-4"
                         >
                             View my work
                         </button>

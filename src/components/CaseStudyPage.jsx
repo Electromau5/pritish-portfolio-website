@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import {
   CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
-  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
+  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote, CaseMetaRow,
 } from './caseStudySections';
 import prototype from '../data/prototypes/ai-school-decisions.json';
 import pulse from '../data/pulse/ai-school-decisions.json';
@@ -70,6 +70,8 @@ const CaseStudyPage = () => {
         ]}
         visual={<ConceptScreen c={c} />}
       />
+
+      <CaseMetaRow c={c} product="Insight AI" industry="Data & AI Products" />
 
       <OverviewSection
         c={c}

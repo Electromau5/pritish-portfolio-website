@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import {
   CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
-  TargetMetricsSection, NextProjectSection, Section, GUTTER,
+  TargetMetricsSection, NextProjectSection, Section, GUTTER, CaseMetaRow,
 } from './caseStudySections';
 import prototype from '../data/prototypes/hands-ai.json';
 import pulse from '../data/pulse/hands-ai.json';
@@ -76,6 +76,8 @@ const HandsAICaseStudyPage = () => {
           </div>
         }
       />
+
+      <CaseMetaRow c={c} product="HANDS AI" industry="AI Product · Social Services" />
 
       <OverviewSection
         c={c}

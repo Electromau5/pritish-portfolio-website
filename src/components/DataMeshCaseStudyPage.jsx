@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import {
   CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
-  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
+  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote, CaseMetaRow,
 } from './caseStudySections';
 import prototype from '../data/prototypes/data-mesh.json';
 import pulse from '../data/pulse/data-mesh.json';
@@ -96,6 +96,8 @@ const DataMeshCaseStudyPage = () => {
         ]}
         visual={<TopologyDiagram c={c} />}
       />
+
+      <CaseMetaRow c={c} product="Data Mesh" industry="Media Infrastructure · Observability" />
 
       <OverviewSection
         c={c}

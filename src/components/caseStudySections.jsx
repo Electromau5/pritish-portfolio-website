@@ -3,8 +3,9 @@ import React from 'react';
 // Shared, data-driven sections for the /work case study pages.
 // Every component takes the page's colour object `c` (cLight / cDark) so it follows the page theme.
 
-// Horizontal page gutter: 20px on phones, 64px from md up (matches the case study pages on desktop)
-export const GUTTER = 'px-5 md:px-16';
+// Page container: same centred 1440px box and side padding as the homepage sections,
+// so case study content lines up with the homepage edges.
+export const GUTTER = 'px-6 md:px-12 lg:px-20 max-w-[1440px] mx-auto w-full';
 
 export const SectionLabel = ({ c, children, muted }) => (
   <span style={{ fontSize: 13, fontWeight: 600, color: muted ? c.muted : c.accent, letterSpacing: '0.26px', textTransform: 'uppercase' }}>
@@ -20,21 +21,20 @@ export const SectionTitle = ({ c, children }) => (
 
 // Section shell: label + title + optional intro, on a plain or tinted band.
 export const Section = ({ c, label, title, intro, tinted, children }) => (
+  // The band (tint + hairlines) runs full width; the content sits in the centred container.
   <section
-    className={`${GUTTER} py-16 md:py-24`}
-    style={{
-      ...(tinted ? { backgroundColor: c.bgSubtle, borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}` } : {}),
-      display: 'flex', flexDirection: 'column', gap: 48,
-    }}
+    style={tinted ? { backgroundColor: c.bgSubtle, borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}` } : undefined}
   >
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <SectionLabel c={c}>{label}</SectionLabel>
-      <SectionTitle c={c}>{title}</SectionTitle>
-      {intro && (
-        <p style={{ fontSize: 18, color: c.secondary, lineHeight: 1.6, margin: 0, maxWidth: 820 }}>{intro}</p>
-      )}
+    <div className={`${GUTTER} py-16 md:py-24`} style={{ display: 'flex', flexDirection: 'column', gap: 48 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <SectionLabel c={c}>{label}</SectionLabel>
+        <SectionTitle c={c}>{title}</SectionTitle>
+        {intro && (
+          <p style={{ fontSize: 18, color: c.secondary, lineHeight: 1.6, margin: 0, maxWidth: 820 }}>{intro}</p>
+        )}
+      </div>
+      {children}
     </div>
-    {children}
   </section>
 );
 
@@ -261,14 +261,13 @@ export const TargetMetricsSection = ({ c, label, title, northStar, items, tinted
 
 export const CaseStudyNav = ({ c, navigate }) => (
   <nav
-    className={`${GUTTER} py-5 md:py-7`}
     style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
       backgroundColor: c.bg,
       borderBottom: `1px solid ${c.border}`,
-      display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16,
     }}
   >
+   <div className={`${GUTTER} py-5 md:py-7`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
     <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
       <button
         onClick={() => navigate('/')}
@@ -279,27 +278,55 @@ export const CaseStudyNav = ({ c, navigate }) => (
       <span className="hidden sm:inline" style={{ fontSize: 16, fontWeight: 500, color: c.muted }}>/ Systems Architect</span>
     </div>
     <div className="gap-3.5 sm:gap-5" style={{ display: 'flex', alignItems: 'center' }}>
-      {[['Work', '/#section-3'], ['Design Systems', '/design-systems'], ['About', '/#section-1'], ['Resume', '/resume.pdf']].map(([label, href]) => (
+      {[['Portfolio', '/#section-3'], ['Design Systems', '/design-systems'], ['About', '/#section-1'], ['Resume', '/resume.pdf']].map(([label, href]) => (
         <a
           key={label}
-          className={label === 'About' ? 'hidden sm:inline' : undefined}
+          className={`hover:underline underline-offset-4${label === 'About' ? ' hidden sm:inline' : ''}`}
           href={href}
           target={href.startsWith('/resume') ? '_blank' : undefined}
           rel={href.startsWith('/resume') ? 'noopener noreferrer' : undefined}
-          style={{ fontSize: 14, fontWeight: 500, color: c.muted, textDecoration: 'none' }}
+          style={{ fontSize: 14, fontWeight: 500, color: c.secondary, whiteSpace: 'nowrap' }}
           onMouseEnter={e => (e.currentTarget.style.color = c.primary)}
-          onMouseLeave={e => (e.currentTarget.style.color = c.muted)}
+          onMouseLeave={e => (e.currentTarget.style.color = c.secondary)}
         >
           {label}
         </a>
       ))}
-      <div className="hidden md:flex" style={{ backgroundColor: c.accentSubtle, border: `0.5px solid ${c.accent}`, borderRadius: 99, padding: '6px 12px', alignItems: 'center', gap: 8 }}>
+      <div className="hidden md:flex" style={{ backgroundColor: c.accentSubtle, border: `1px solid ${c.border}`, borderRadius: 99, padding: '6px 12px', alignItems: 'center', gap: 8 }}>
         <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: c.accent, flexShrink: 0 }} />
         <span style={{ fontSize: 13, fontWeight: 500, color: c.accent, whiteSpace: 'nowrap' }}>Available for Q3 Projects</span>
       </div>
     </div>
+   </div>
   </nav>
 );
+
+// Visual-led meta row shown right after the hero: Product / Industry / Role.
+// Only the items that are passed are rendered; with none, nothing renders.
+export const CaseMetaRow = ({ c, product, industry, role }) => {
+  const items = [
+    ['Product', product],
+    ['Industry', industry],
+    ['Role', role],
+  ].filter(([, value]) => value);
+  if (items.length === 0) return null;
+
+  return (
+    <section className={`${GUTTER} pb-12 md:pb-16`}>
+      <dl
+        className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-16"
+        style={{ borderTop: `1px solid ${c.primary}`, paddingTop: 24, margin: 0 }}
+      >
+        {items.map(([label, value]) => (
+          <div key={label} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <dt style={{ fontSize: 12, fontWeight: 600, color: c.muted, letterSpacing: '0.24px', textTransform: 'uppercase' }}>{label}</dt>
+            <dd style={{ fontSize: 'clamp(18px, 1.8vw, 24px)', fontWeight: 600, color: c.primary, lineHeight: 1.25, letterSpacing: '-0.2px', margin: 0 }}>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+};
 
 // meta: [{ label, value }], visual: node rendered in the hero frame
 export const CaseStudyHero = ({ c, eyebrow, eyebrowRight, title, lede, meta, visual }) => (
@@ -429,7 +456,7 @@ export const NextProjectSection = ({ c, navigate, title, subtitle, path }) => (
           backgroundColor: c.accent,
           border: 'none', cursor: 'pointer',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 24, color: '#ffffff',
+          fontSize: 24, color: c.bg,
           transition: 'opacity 0.15s',
         }}
         onMouseEnter={e => (e.currentTarget.style.opacity = '0.85')}

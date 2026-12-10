@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import {
   CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
-  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
+  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote, CaseMetaRow,
 } from './caseStudySections';
 import prototype from '../data/prototypes/verizon-project-inbox.json';
 import pulse from '../data/pulse/verizon-project-inbox.json';
@@ -90,6 +90,8 @@ const VerizonProjectInboxPage = () => {
         ]}
         visual={<InboxDiagram c={c} />}
       />
+
+      <CaseMetaRow c={c} product="My Project Inbox" industry="Enterprise · Work Coordination" />
 
       <OverviewSection
         c={c}

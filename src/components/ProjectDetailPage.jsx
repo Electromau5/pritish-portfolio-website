@@ -3,28 +3,31 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useTheme } from '../contexts/ThemeContext';
 
 const cLight = {
-  primary:      '#1d2029',
-  secondary:    '#494c56',
-  muted:        '#64748b',
-  accent:       '#059669',
-  accentSubtle: '#e6fbf4',
-  border:       '#e2e8f0',
-  borderDark:   '#cbd5e1',
+  primary:      '#0a0a0a',
+  secondary:    '#404040',
+  muted:        '#737373',
+  accent:       '#0a0a0a',
+  accentSubtle: '#f5f5f5',
+  border:       '#e5e5e5',
+  borderDark:   '#d4d4d4',
   bg:           '#ffffff',
-  bgSubtle:     '#f8fafc',
+  bgSubtle:     '#f5f5f5',
 };
 
 const cDark = {
-  primary:      '#f4f4f4',
-  secondary:    '#848484',
-  muted:        '#848484',
-  accent:       '#34d399',
-  accentSubtle: '#1a1919',
-  border:       '#2c2b2b',
-  borderDark:   '#2c2b2b',
-  bg:           '#0f0e0e',
-  bgSubtle:     '#1a1919',
+  primary:      '#fafafa',
+  secondary:    '#a3a3a3',
+  muted:        '#8a8a8a',
+  accent:       '#fafafa',
+  accentSubtle: '#1f1f1f',
+  border:       '#262626',
+  borderDark:   '#404040',
+  bg:           '#0a0a0a',
+  bgSubtle:     '#171717',
 };
+
+// Centred page container, matching the homepage (max 1440px, 80px side padding).
+const BOX = { maxWidth: 1440, marginLeft: 'auto', marginRight: 'auto', width: '100%', boxSizing: 'border-box' };
 
 const PROJECTS = {
   3: {
@@ -247,11 +250,12 @@ const ProjectDetailPage = () => {
 
       {/* ── NAV ─────────────────────────────────────────────────── */}
       <nav style={{
+        ...BOX,
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
         backgroundColor: c.bg,
         borderBottom: `1px solid ${c.border}`,
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        padding: '28px 64px',
+        padding: '28px 80px',
       }}>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
           <button
@@ -284,7 +288,7 @@ const ProjectDetailPage = () => {
       </nav>
 
       {/* ── HERO ────────────────────────────────────────────────── */}
-      <section style={{ paddingTop: 96, paddingBottom: 64, paddingLeft: 64, paddingRight: 64, display: 'flex', flexDirection: 'column', gap: 40, marginTop: 73 }}>
+      <section style={{ ...BOX, paddingTop: 96, paddingBottom: 64, paddingLeft: 80, paddingRight: 80, display: 'flex', flexDirection: 'column', gap: 40, marginTop: 73 }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
           <span style={{ fontSize: 13, fontWeight: 600, color: c.accent, letterSpacing: '0.39px', textTransform: 'uppercase' }}>{p.eyebrow}</span>
           <span style={{ fontSize: 13, fontWeight: 500, color: c.muted, textTransform: 'uppercase' }}>{p.date}</span>
@@ -307,7 +311,7 @@ const ProjectDetailPage = () => {
       </section>
 
       {/* ── OVERVIEW ────────────────────────────────────────────── */}
-      <section style={{ borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}`, padding: '80px 64px', display: 'flex', gap: 64, alignItems: 'flex-start' }}>
+      <section style={{ ...BOX, borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}`, padding: '80px 80px', display: 'flex', gap: 64, alignItems: 'flex-start' }}>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 24 }}>
           <span style={{ fontSize: 16, fontWeight: 600, color: c.accent, letterSpacing: '0.32px', textTransform: 'uppercase' }}>(01) Overview</span>
           <h2 style={{ fontSize: 36, fontWeight: 700, color: c.primary, lineHeight: 1.34, margin: 0 }}>{p.overviewH2}</h2>
@@ -327,7 +331,7 @@ const ProjectDetailPage = () => {
       </section>
 
       {/* ── CHALLENGE ───────────────────────────────────────────── */}
-      <section style={{ padding: '96px 64px', display: 'flex', gap: 80, alignItems: 'flex-start' }}>
+      <section style={{ ...BOX, padding: '96px 80px', display: 'flex', gap: 80, alignItems: 'flex-start' }}>
         <div style={{ width: 360, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 20 }}>
           <span style={{ fontSize: 13, fontWeight: 600, color: c.muted, letterSpacing: '0.26px', textTransform: 'uppercase' }}>(02) The Problem Statements</span>
           <h2 style={{ fontSize: 32, fontWeight: 700, color: c.primary, lineHeight: 1.2, margin: 0 }}>The friction points that slowed us down.</h2>
@@ -356,7 +360,7 @@ const ProjectDetailPage = () => {
       </section>
 
       {/* ── DESIGN PRINCIPLES ───────────────────────────────────── */}
-      <section style={{ backgroundColor: c.bgSubtle, borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}`, padding: '96px 64px', display: 'flex', flexDirection: 'column', gap: 48 }}>
+      <section style={{ ...BOX, backgroundColor: c.bgSubtle, borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}`, padding: '96px 80px', display: 'flex', flexDirection: 'column', gap: 48 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <span style={{ fontSize: 13, fontWeight: 600, color: c.accent, letterSpacing: '0.26px', textTransform: 'uppercase' }}>{p.principlesLabel}</span>
           <h2 style={{ fontSize: 40, fontWeight: 700, color: c.primary, margin: 0 }}>{p.principlesH2}</h2>
@@ -375,7 +379,7 @@ const ProjectDetailPage = () => {
       </section>
 
       {/* ── PLATFORM ARCHITECTURE ───────────────────────────────── */}
-      <section style={{ padding: '96px 64px', display: 'flex', flexDirection: 'column', gap: 48 }}>
+      <section style={{ ...BOX, padding: '96px 80px', display: 'flex', flexDirection: 'column', gap: 48 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <span style={{ fontSize: 13, fontWeight: 600, color: c.accent, letterSpacing: '0.26px', textTransform: 'uppercase' }}>{p.archLabel}</span>
           <h2 style={{ fontSize: 40, fontWeight: 700, color: c.primary, margin: 0 }}>{p.archH2}</h2>
@@ -406,7 +410,7 @@ const ProjectDetailPage = () => {
       </section>
 
       {/* ── RESEARCH & DISCOVERY ────────────────────────────────── */}
-      <section style={{ backgroundColor: c.bgSubtle, borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}`, padding: '96px 64px', display: 'flex', flexDirection: 'column', gap: 48 }}>
+      <section style={{ ...BOX, backgroundColor: c.bgSubtle, borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}`, padding: '96px 80px', display: 'flex', flexDirection: 'column', gap: 48 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <span style={{ fontSize: 13, fontWeight: 600, color: c.accent, letterSpacing: '0.26px', textTransform: 'uppercase' }}>{p.showcaseLabel}</span>
           <h2 style={{ fontSize: 40, fontWeight: 700, color: c.primary, margin: 0 }}>{p.showcaseH2}</h2>
@@ -428,7 +432,7 @@ const ProjectDetailPage = () => {
       </section>
 
       {/* ── PROCESS / EXECUTION TIMELINE ────────────────────────── */}
-      <section style={{ padding: '96px 64px', display: 'flex', flexDirection: 'column', gap: 48 }}>
+      <section style={{ ...BOX, padding: '96px 80px', display: 'flex', flexDirection: 'column', gap: 48 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <span style={{ fontSize: 13, fontWeight: 600, color: c.accent, letterSpacing: '0.26px', textTransform: 'uppercase' }}>{p.processLabel}</span>
           <h2 style={{ fontSize: 40, fontWeight: 700, color: c.primary, margin: 0 }}>{p.processH2}</h2>
@@ -454,7 +458,7 @@ const ProjectDetailPage = () => {
       </section>
 
       {/* ── IMPACT & METRICS ────────────────────────────────────── */}
-      <section style={{ backgroundColor: c.bgSubtle, borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}`, padding: '96px 64px', display: 'flex', flexDirection: 'column', gap: 48 }}>
+      <section style={{ ...BOX, backgroundColor: c.bgSubtle, borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}`, padding: '96px 80px', display: 'flex', flexDirection: 'column', gap: 48 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <span style={{ fontSize: 13, fontWeight: 600, color: c.accent, letterSpacing: '0.26px', textTransform: 'uppercase' }}>{p.metricsLabel}</span>
           <h2 style={{ fontSize: 40, fontWeight: 700, color: c.primary, margin: 0 }}>{p.metricsH2}</h2>
@@ -471,7 +475,7 @@ const ProjectDetailPage = () => {
       </section>
 
       {/* ── NEXT PROJECT TEASER ─────────────────────────────────── */}
-      <section style={{ padding: '110px 64px', display: 'flex', flexDirection: 'column', gap: 24, overflow: 'hidden' }}>
+      <section style={{ ...BOX, padding: '110px 80px', display: 'flex', flexDirection: 'column', gap: 24, overflow: 'hidden' }}>
         <span style={{ fontSize: 13, fontWeight: 600, color: c.muted, letterSpacing: '0.26px', textTransform: 'uppercase' }}>
           (Next Project Design Spec)
         </span>
@@ -486,7 +490,7 @@ const ProjectDetailPage = () => {
               width: 72, height: 72, borderRadius: 36, flexShrink: 0,
               backgroundColor: c.accent, border: 'none', cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 24, color: '#ffffff', transition: 'opacity 0.15s',
+              fontSize: 24, color: c.bg, transition: 'opacity 0.15s',
             }}
             onMouseEnter={e => (e.currentTarget.style.opacity = '0.85')}
             onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
@@ -498,7 +502,7 @@ const ProjectDetailPage = () => {
       </section>
 
       {/* ── FOOTER ──────────────────────────────────────────────── */}
-      <footer style={{ borderTop: `1px solid ${c.border}`, paddingTop: 80, paddingBottom: 44, paddingLeft: 64, paddingRight: 64, display: 'flex', flexDirection: 'column', gap: 48 }}>
+      <footer style={{ ...BOX, borderTop: `1px solid ${c.border}`, paddingTop: 80, paddingBottom: 44, paddingLeft: 80, paddingRight: 80, display: 'flex', flexDirection: 'column', gap: 48 }}>
         <h2 style={{ fontSize: 60, fontWeight: 600, color: c.primary, letterSpacing: '-0.6px', lineHeight: 1.18, margin: 0 }}>
           Let's build the next intelligent system together.
         </h2>

@@ -5,10 +5,11 @@ import db from '../services/db';
 const Tag = ({ label }) => (
     <span
         style={{
-            padding: '8px 14px',
+            padding: '6px 12px',
+            backgroundColor: 'var(--bg-subtle)',
             border: '1px solid var(--border-subtle)',
             borderRadius: 999,
-            fontSize: 14,
+            fontSize: 13,
             fontWeight: 500,
             color: 'var(--text-secondary)',
             lineHeight: 1.4,
@@ -22,14 +23,18 @@ const Tag = ({ label }) => (
 const ProjectCard = ({ project, onClick }) => (
     <article
         onClick={onClick}
-        style={{ display: 'flex', flexDirection: 'column', gap: 24, cursor: (project.hasCaseStudy || project.caseStudyPath) ? 'pointer' : 'default' }}
+        className="group"
+        style={{ display: 'flex', flexDirection: 'column', gap: 28, cursor: (project.hasCaseStudy || project.caseStudyPath) ? 'pointer' : 'default' }}
     >
+        {/* Screenshot first and large: 3:2 frame that scales with the column */}
         <div
             style={{
                 backgroundColor: 'var(--bg-subtle)',
-                borderRadius: 16,
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 12,
                 overflow: 'hidden',
-                height: 420,
+                aspectRatio: '3 / 2',
+                width: '100%',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -57,12 +62,13 @@ const ProjectCard = ({ project, onClick }) => (
             </div>
 
             <h3
+                className="group-hover:underline underline-offset-4"
                 style={{
-                    fontSize: 24,
-                    fontWeight: 500,
+                    fontSize: 'clamp(22px, 2vw, 28px)',
+                    fontWeight: 600,
                     color: 'var(--text-primary)',
-                    lineHeight: 1.24,
-                    letterSpacing: '-0.12px',
+                    lineHeight: 1.2,
+                    letterSpacing: '-0.3px',
                     margin: 0,
                 }}
             >
@@ -218,7 +224,7 @@ const DesignJourney = () => {
     return (
         <section
             id="section-3"
-            style={{ backgroundColor: 'var(--bg-page)', borderTop: '1px solid var(--border-subtle)', paddingTop: 96, paddingBottom: 96 }}
+            style={{ backgroundColor: 'var(--bg-page)', borderTop: '1px solid var(--border-subtle)', paddingTop: 120, paddingBottom: 120 }}
         >
             <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
                 <div style={{ marginBottom: 64 }}>
@@ -242,7 +248,7 @@ const DesignJourney = () => {
                     </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-20">
                     {projects.map((project) => (
                         <ProjectCard
                             key={project.id}
