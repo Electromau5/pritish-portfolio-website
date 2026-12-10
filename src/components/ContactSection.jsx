@@ -18,7 +18,8 @@ const ContactSection = ({
         <footer
             id="section-4"
             style={{
-                backgroundColor: 'var(--bg-inverse)',
+                backgroundColor: 'var(--bg-subtle)',
+                borderTop: '1px solid var(--border-subtle)',
                 paddingTop: 100,
                 paddingBottom: 40,
             }}
@@ -29,12 +30,12 @@ const ContactSection = ({
                     style={{
                         fontSize: 13,
                         fontWeight: 500,
-                        color: 'var(--text-tertiary)',
+                        color: 'var(--accent)',
                         letterSpacing: '1.04px',
                         lineHeight: 1.2,
                     }}
                 >
-                    Get in touch
+                    04 · Contact
                 </p>
 
                 <a
@@ -45,7 +46,7 @@ const ContactSection = ({
                         style={{
                             fontSize: 'clamp(40px, 5.5vw, 64px)',
                             fontWeight: 600,
-                            color: 'var(--text-inverse)',
+                            color: 'var(--text-primary)',
                             lineHeight: 1.05,
                             letterSpacing: '-1.28px',
                             marginBottom: 20,
@@ -54,7 +55,7 @@ const ContactSection = ({
                         onMouseEnter={e => e.currentTarget.style.opacity = '0.8'}
                         onMouseLeave={e => e.currentTarget.style.opacity = '1'}
                     >
-                        Let's work<br />together.
+                        Let's work<br /><span style={{ color: 'var(--accent)' }}>together.</span>
                     </h2>
                 </a>
 
@@ -62,7 +63,7 @@ const ContactSection = ({
                     style={{
                         fontSize: 20,
                         fontWeight: 400,
-                        color: 'var(--text-inverse)',
+                        color: 'var(--text-secondary)',
                         lineHeight: 1.5,
                         marginBottom: 48,
                     }}
@@ -97,7 +98,7 @@ const ContactSection = ({
                                 style={{
                                     fontSize: 14,
                                     fontWeight: 500,
-                                    color: 'var(--text-inverse)',
+                                    color: 'var(--text-primary)',
                                     textDecoration: 'none',
                                     lineHeight: 1.4,
                                     transition: 'opacity 0.15s',

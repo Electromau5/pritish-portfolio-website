@@ -54,9 +54,9 @@ const SkillsSection = () => {
                 <div style={{ marginBottom: 64 }}>
                     <p
                         className="uppercase mb-4"
-                        style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-tertiary)', letterSpacing: '1.04px', lineHeight: 1.2 }}
+                        style={{ fontSize: 13, fontWeight: 500, color: 'var(--accent)', letterSpacing: '1.04px', lineHeight: 1.2 }}
                     >
-                        Expertise
+                        01 · How I Work
                     </p>
                     <h2
                         style={{
@@ -68,7 +68,7 @@ const SkillsSection = () => {
                             margin: 0,
                         }}
                     >
-                        Core Capabilities
+                        How I Work
                     </h2>
                 </div>
 
@@ -78,6 +78,9 @@ const SkillsSection = () => {
                             key={index}
                             style={{ backgroundColor: 'var(--bg-page)', padding: '32px 28px' }}
                         >
+                            <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--accent)', marginBottom: 12, display: 'block' }}>
+                                {String(index + 1).padStart(2, '0')}
+                            </span>
                             <h3
                                 style={{
                                     fontSize: 16,

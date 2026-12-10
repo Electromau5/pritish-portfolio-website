@@ -32,7 +32,7 @@ const HeroSection = ({ onExploreClick }) => {
                         maxWidth: 900,
                     }}
                 >
-                    Founding Product Designer and Design Systems Architect
+                    Founding Product Designer and <span style={{ color: 'var(--accent)' }}>Design Systems Architect</span>
                 </h1>
 
                 <p
@@ -53,8 +53,8 @@ const HeroSection = ({ onExploreClick }) => {
                         onClick={onExploreClick}
                         style={{
                             padding: '12px 24px',
-                            backgroundColor: 'var(--text-primary)',
-                            color: 'var(--text-inverse)',
+                            backgroundColor: 'var(--accent)',
+                            color: '#ffffff',
                             fontSize: 14,
                             fontWeight: 500,
                             borderRadius: 999,
@@ -63,8 +63,8 @@ const HeroSection = ({ onExploreClick }) => {
                             lineHeight: 1.4,
                             transition: 'background-color 0.15s',
                         }}
-                        onMouseEnter={e => e.currentTarget.style.backgroundColor = '#333'}
-                        onMouseLeave={e => e.currentTarget.style.backgroundColor = 'var(--text-primary)'}
+                        onMouseEnter={e => e.currentTarget.style.backgroundColor = 'var(--accent-hover)'}
+                        onMouseLeave={e => e.currentTarget.style.backgroundColor = 'var(--accent)'}
                     >
                         View work
                     </button>
@@ -95,6 +95,26 @@ const HeroSection = ({ onExploreClick }) => {
                     >
                         Get in touch
                     </a>
+                </div>
+
+                <div
+                    className="flex flex-wrap"
+                    style={{ gap: 48, borderTop: '1px solid var(--border-subtle)', paddingTop: 40, marginTop: 64 }}
+                >
+                    {[
+                        { number: '6', label: 'Years — enterprise systems to shipped AI products' },
+                        { number: '3', label: 'Shipped AI products — GuardRail AI, Token Intelligence, Bakufu' },
+                        { number: '5', label: 'Enterprise employers — Verizon, NBCUniversal, NYC Public Schools, CMA Global, NYCERS' },
+                    ].map((stat) => (
+                        <div key={stat.label}>
+                            <div style={{ fontSize: 40, fontWeight: 600, color: 'var(--accent)', lineHeight: 1.1, marginBottom: 8 }}>
+                                {stat.number}
+                            </div>
+                            <div style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.5, maxWidth: 260 }}>
+                                {stat.label}
+                            </div>
+                        </div>
+                    ))}
                 </div>
             </div>
         </section>

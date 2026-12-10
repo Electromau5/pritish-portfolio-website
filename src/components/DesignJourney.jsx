@@ -224,9 +224,9 @@ const DesignJourney = () => {
                 <div style={{ marginBottom: 64 }}>
                     <p
                         className="uppercase mb-4"
-                        style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-tertiary)', letterSpacing: '1.04px', lineHeight: 1.2 }}
+                        style={{ fontSize: 13, fontWeight: 500, color: 'var(--accent)', letterSpacing: '1.04px', lineHeight: 1.2 }}
                     >
-                        Selected Work
+                        02 · Selected Work
                     </p>
                     <h2
                         style={{

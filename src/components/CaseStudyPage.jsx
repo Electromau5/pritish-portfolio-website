@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import {
   CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
-  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
+  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote, BottomLineSection,
 } from './caseStudySections';
 import prototype from '../data/prototypes/ai-school-decisions.json';
 import pulse from '../data/pulse/ai-school-decisions.json';
@@ -69,6 +69,16 @@ const CaseStudyPage = () => {
           { label: 'PLATFORM', value: 'Web app · analytics dashboard' },
         ]}
         visual={<ConceptScreen c={c} />}
+      />
+
+      <BottomLineSection
+        c={c}
+        items={[
+          { label: 'The problem', value: 'Educators have the data. They lack a shared way to read it.' },
+          { label: 'USERS',       value: 'Principals, teachers, counselors, district staff' },
+          { label: 'STATUS',      value: 'Concept, not yet validated or shipped' },
+          { label: 'PLATFORM',    value: 'Web app · analytics dashboard' },
+        ]}
       />
 
       <OverviewSection

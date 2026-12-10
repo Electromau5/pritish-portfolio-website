@@ -328,6 +328,26 @@ export const CaseStudyHero = ({ c, eyebrow, eyebrowRight, title, lede, meta, vis
   </section>
 );
 
+// At-a-glance summary box under the hero. items: [{ label, value }]
+export const BottomLineSection = ({ c, items }) => {
+  if (!items || items.length === 0) return null;
+  return (
+    <section className={`${GUTTER} pb-12 md:pb-16`}>
+      <div style={{ backgroundColor: c.bgSubtle, border: `1px solid ${c.border}`, borderRadius: 16, padding: 28, display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <span style={{ fontSize: 12, fontWeight: 600, color: c.accent, letterSpacing: '1.04px', textTransform: 'uppercase' }}>BOTTOM LINE</span>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {items.map(({ label, value }) => (
+            <div key={label} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <span style={{ fontSize: 12, color: c.muted, textTransform: 'uppercase' }}>{label}</span>
+              <span style={{ fontSize: 15, color: c.primary, lineHeight: 1.6 }}>{value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 // paragraphs: [string], stats: [{ stat, label, desc }]
 export const OverviewSection = ({ c, label, title, paragraphs, stats }) => (
   <section className={`${GUTTER} py-16 md:py-20 flex flex-col lg:flex-row gap-12 lg:gap-16`} style={{ borderTop: `1px solid ${c.border}`, borderBottom: `1px solid ${c.border}` }}>

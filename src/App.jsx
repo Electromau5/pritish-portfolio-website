@@ -43,13 +43,14 @@ const UXPortfolio = () => {
   }, []);
 
   const scrollToSection = (sectionIndex) => {
-    // 0: Hero, 1: About, 2: Skills, 3: Featured Work, 4: Contact
+    // Section ids (looked up by id, so render order does not matter):
+    // section-0: Hero, section-1: About, section-2: Skills, section-3: Work, section-4: Contact
     const section = document.getElementById(`section-${sectionIndex}`);
     section?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleExploreClick = () => {
-    scrollToSection(1); // Scrolls to AboutSection
+    scrollToSection(3); // "View work" button — scrolls to Selected Work (DesignJourney)
   };
 
   const handleScrollDown = () => {
@@ -67,9 +68,9 @@ const UXPortfolio = () => {
               <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-page)', color: 'var(--text-primary)' }}>
                 <Navigation onNavigate={scrollToSection} name="Pritish Sai" />
                 <HeroSection onExploreClick={handleExploreClick} />
+                <SkillsSection />
                 <DesignJourney />
                 <AboutSection />
-                <SkillsSection />
                 <ContactSection
                   email="pritish@example.com"
                   linkedinUrl="https://linkedin.com/in/pritishpatel"

@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import {
   CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
-  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
+  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote, BottomLineSection,
 } from './caseStudySections';
 import prototype from '../data/prototypes/nycepas.json';
 import pulse from '../data/pulse/nycepas.json';
@@ -99,6 +99,16 @@ const NYCEPASCaseStudyPage = () => {
           { label: 'PLATFORM', value: 'Web app over the legacy mainframe, paper files & unit tools' },
         ]}
         visual={<CaseFileDiagram c={c} />}
+      />
+
+      <BottomLineSection
+        c={c}
+        items={[
+          { label: 'The problem', value: 'Four business units, one member, and no shared view of the case.' },
+          { label: 'USERS',       value: 'Client Services · Finance · Legal · Medical Board' },
+          { label: 'SCALE',       value: '419,206 members · retirement, disability & death benefits' },
+          { label: 'PLATFORM',    value: 'Web app over the legacy mainframe, paper files & unit tools' },
+        ]}
       />
 
       <OverviewSection

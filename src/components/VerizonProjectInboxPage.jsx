@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import {
   CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
-  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
+  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote, BottomLineSection,
 } from './caseStudySections';
 import prototype from '../data/prototypes/verizon-project-inbox.json';
 import pulse from '../data/pulse/verizon-project-inbox.json';
@@ -89,6 +89,16 @@ const VerizonProjectInboxPage = () => {
           { label: 'SYSTEMS', value: 'Jira · Confluence · Spreadsheets · Email & Slack' },
         ]}
         visual={<InboxDiagram c={c} />}
+      />
+
+      <BottomLineSection
+        c={c}
+        items={[
+          { label: 'The problem', value: 'The teams had the talent. They lacked a shared way to see who owned what.' },
+          { label: 'USERS',       value: 'Software & systems engineers · Engineering managers & project leads' },
+          { label: 'SCOPE',       value: 'Engineers contributing to several concurrent projects' },
+          { label: 'SYSTEMS',     value: 'Jira · Confluence · Spreadsheets · Email & Slack' },
+        ]}
       />
 
       <OverviewSection

@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import {
   CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
-  TargetMetricsSection, NextProjectSection, Section, GUTTER,
+  TargetMetricsSection, NextProjectSection, Section, GUTTER, BottomLineSection,
 } from './caseStudySections';
 import prototype from '../data/prototypes/hands-ai.json';
 import pulse from '../data/pulse/hands-ai.json';
@@ -75,6 +75,16 @@ const HandsAICaseStudyPage = () => {
             </div>
           </div>
         }
+      />
+
+      <BottomLineSection
+        c={c}
+        items={[
+          { label: 'The problem', value: 'Risk was in the data. Nobody could see it in time.' },
+          { label: 'USERS',       value: 'Family support specialists · Supervisors & program managers' },
+          { label: 'PRODUCT',     value: 'Emma, an AI assistant for risk prediction and natural-language search' },
+          { label: 'STATUS',      value: 'Concept and validation plan' },
+        ]}
       />
 
       <OverviewSection

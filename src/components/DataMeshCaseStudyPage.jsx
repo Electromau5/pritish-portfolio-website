@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import {
   CaseStudyNav, CaseStudyHero, OverviewSection, ProblemSection, AudienceSection,
   PrinciplesSection, SolutionSection, LandscapeSection, ValidationSection,
-  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote,
+  TargetMetricsSection, NextProjectSection, CaseStudyFooter, ConceptNote, BottomLineSection,
 } from './caseStudySections';
 import prototype from '../data/prototypes/data-mesh.json';
 import pulse from '../data/pulse/data-mesh.json';
@@ -95,6 +95,16 @@ const DataMeshCaseStudyPage = () => {
           { label: 'SUPPLY CHAIN', value: 'Ingest → Transcode → Packaging → CDN → Last mile' },
         ]}
         visual={<TopologyDiagram c={c} />}
+      />
+
+      <BottomLineSection
+        c={c}
+        items={[
+          { label: 'The problem',  value: 'The signal was always there — scattered across a dozen tools.' },
+          { label: 'USERS',        value: 'NOC engineers · Broadcast & streaming operations' },
+          { label: 'SCOPE',        value: 'Linear, cable & streaming delivery to millions of concurrent viewers' },
+          { label: 'SUPPLY CHAIN', value: 'Ingest → Transcode → Packaging → CDN → Last mile' },
+        ]}
       />
 
       <OverviewSection

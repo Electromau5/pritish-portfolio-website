@@ -46,9 +46,9 @@ const AboutSection = () => {
                     <div>
                         <p
                             className="uppercase mb-5"
-                            style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-tertiary)', letterSpacing: '1.04px', lineHeight: 1.2 }}
+                            style={{ fontSize: 13, fontWeight: 500, color: 'var(--accent)', letterSpacing: '1.04px', lineHeight: 1.2 }}
                         >
-                            About
+                            03 · About
                         </p>
                         <h2
                             style={{

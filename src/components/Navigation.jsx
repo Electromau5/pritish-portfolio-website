@@ -76,6 +76,24 @@ const Navigation = ({ onNavigate, name = "Pritish Sai" }) => {
                             </button>
                         )
                     )}
+                    <a
+                        href="mailto:pritish@example.com"
+                        style={{
+                            padding: '10px 20px',
+                            backgroundColor: 'var(--accent)',
+                            color: '#ffffff',
+                            fontSize: 14,
+                            fontWeight: 500,
+                            borderRadius: 999,
+                            textDecoration: 'none',
+                            whiteSpace: 'nowrap',
+                            transition: 'background-color 0.15s',
+                        }}
+                        onMouseEnter={e => e.currentTarget.style.backgroundColor = 'var(--accent-hover)'}
+                        onMouseLeave={e => e.currentTarget.style.backgroundColor = 'var(--accent)'}
+                    >
+                        Get in touch
+                    </a>
                 </div>
             </div>
         </nav>

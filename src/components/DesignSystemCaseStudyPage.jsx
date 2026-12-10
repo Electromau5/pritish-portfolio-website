@@ -4,7 +4,7 @@ import { cLight } from './caseStudyTheme';
 import { getDesignSystem, designSystems } from '../data/designSystems';
 import {
   GUTTER, Section, CaseStudyNav, CaseStudyHero, ProblemSection, PrinciplesSection, SolutionSection,
-  NextProjectSection, CaseStudyFooter,
+  NextProjectSection, CaseStudyFooter, BottomLineSection,
 } from './caseStudySections';
 
 const DraftBanner = ({ c, note }) => (
@@ -49,6 +49,16 @@ const DesignSystemCaseStudyPage = () => {
           ]}
         />
       </div>
+
+      <BottomLineSection
+        c={c}
+        items={[
+          { label: 'The problem', value: ds.why.title },
+          { label: 'PRODUCT',     value: ds.product },
+          { label: 'CLIENT',      value: ds.client },
+          { label: 'STATUS',      value: 'Draft case study' },
+        ]}
+      />
 
       <ProblemSection
         c={c}
